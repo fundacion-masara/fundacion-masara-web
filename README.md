@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Web de la Fundación Masara Karuna
 
-## Getting Started
+Sustituye a la web de Wix (fundacionmasara.org). Next.js 16 + Tailwind 4, formularios en Supabase, despliegue en Vercel.
 
-First, run the development server:
+## Arrancar en local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Dónde se cambia cada cosa
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Textos de las páginas**: `src/content/*.ts` (un archivo por sección). No hace falta tocar el diseño para cambiar un texto.
+- **Noticias**: `src/content/noticias.ts`. `publicada: false` oculta una noticia sin borrarla.
+- **Email, teléfono, IBAN, redes, colaboradores**: `src/content/sitio.ts`.
+- **Imágenes**: `public/img/`. Las originales se bajaron de Wix con `node scripts/descargar-imagenes.mjs`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Supabase (formularios)
 
-## Learn More
+1. Crear proyecto en supabase.com (región UE).
+2. SQL Editor → pegar y ejecutar `supabase/esquema.sql`.
+3. Copiar `.env.example` a `.env.local` con la URL y la anon key (Project Settings → API).
 
-To learn more about Next.js, take a look at the following resources:
+Los mensajes, inscripciones y suscriptores se ven en Table Editor. La web solo puede insertar, no leer.
+Sin Supabase configurado los formularios muestran un aviso con el email de contacto.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Despliegue
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Importar el repo en Vercel, añadir las dos variables de entorno y apuntar el dominio `fundacionmasara.org`.
+Las URLs antiguas de Wix (`/actualidad/<uuid>`, `/programas/:id`) redirigen a las nuevas.
