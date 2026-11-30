@@ -40,3 +40,13 @@ Los textos y datos están separados del diseño. Un cambio de contenido se hace 
 - Nunca pongas claves, contraseñas ni tokens en el código. Las variables van en Vercel (ver `.env.example`).
 - No añadas analítica, píxeles de seguimiento ni scripts de terceros sin que lo pidan expresamente: la web no tiene aviso de cookies porque no usa ninguna.
 - Antes de proponer el cambio, comprueba que compila: `npm run build` sin errores.
+- **No publicar hasta pulir.** Es una decisión tomada, no una opinión: no despliegues por tu cuenta.
+
+## Hay dos cuentas de Claude
+
+Desde el 30 de noviembre de 2026 hay **dos cuentas de Claude** trabajando sobre los mismos proyectos, este incluido. Lo que comparten es este repositorio; lo que **no** comparten es la memoria de Claude, que vive en el ordenador atada a la cuenta y a la ruta. Así que lo que la otra cuenta necesite saber se escribe aquí, no solo en la memoria.
+
+- El remoto es `fundacion-masara/fundacion-masara-web`, **en la organización `fundacion-masara`**, no en `Ponchardoklk`: una cuenta sin invitación a esa organización no puede empujar.
+- Una rama por cuenta cuando trabajen a la vez, reparto de ficheros antes de empezar y nunca `git add -A`. Antes de `git push`, `git log --oneline origin/main..HEAD`: si hay commits que no son tuyos, pregunta.
+- **Esta web es de una fundación que atiende a personas.** Nada de datos de las personas atendidas en el código, en los commits ni en este fichero: la gestión de todo eso vive en Consta, no aquí.
+- El protocolo completo está fuera del repositorio, en `..\cuenta-nueva-claude\COMO-TRABAJAR-CON-DOS-CUENTAS.md`.
