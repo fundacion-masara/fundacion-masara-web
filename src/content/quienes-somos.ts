@@ -23,6 +23,7 @@ export const equipo = [
   { nombre: 'Lourdes Soriano Samper', cargo: 'Psicóloga', foto: '/img/equipo/lourdes-soriano.webp' },
   { nombre: 'Roser Duran Bada', cargo: 'Facilitadora terapéutica | Grafóloga', foto: '/img/equipo/roser-duran-bada.jpg' },
   { nombre: 'Adriana Patricia Zapata Ortega', cargo: 'Formadora de procesos de confección; diseño, patronaje, corte y confección.', foto: '/img/equipo/adriana-zapata.jpg' },
+  { nombre: 'Olga Serantes Fernández', cargo: 'Docente certificada de grado C en ensamblaje de materiales', foto: '/img/equipo/olga-serantes.webp' },
   { nombre: 'Erola Coma', cargo: 'Diseñadora Textil y Gráfica', foto: '/img/equipo/erola-coma.jpg' },
   { nombre: 'Dina Burlis', cargo: 'Filmmaker', foto: '/img/equipo/dina-burlis.webp' },
 ]
