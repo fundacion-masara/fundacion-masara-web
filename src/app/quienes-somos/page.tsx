@@ -63,13 +63,13 @@ export default function QuienesSomos() {
           <ul className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
             {equipo.map((p, i) => (
               <Revelar as="li" key={p.nombre} retraso={(i % 4) * 80} className={`group flex h-full flex-col overflow-hidden rounded-3xl border-4 bg-background shadow-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl ${bordes[i % bordes.length]}`}>
-                  <div className="relative aspect-square bg-primary-foreground">
+                  <div className="relative isolate aspect-square bg-retrato-fondo">
                     <Image
                       src={p.foto}
                       alt={`Retrato de ${p.nombre}`}
                       fill
                       sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                      className="object-cover object-[50%_30%]"
+                      className={`object-cover ${['Lina Hernández Pareja', 'Sonia Marín', 'Dina Burlis'].includes(p.nombre) ? 'object-top' : 'object-[50%_30%]'} ${['Alba del Cid Sainz', 'Lourdes Soriano Samper'].includes(p.nombre) ? '' : 'mix-blend-multiply'}`}
                     />
                   </div>
                   <div className="flex-1 border-t-2 border-foreground/20 bg-background p-4">
