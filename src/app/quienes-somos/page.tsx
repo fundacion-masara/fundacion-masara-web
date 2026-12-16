@@ -98,7 +98,7 @@ export default function QuienesSomos() {
                     <Image src={m.foto} alt={m.nombre} fill sizes="160px" className="object-cover" />
                   </div>
                   <h3 className="mt-4 text-center font-heading text-base leading-snug text-primary md:text-lg">{m.nombre}</h3>
-                  <p className="mt-1 text-center font-paragraph text-sm font-semibold uppercase tracking-wider text-foreground/60">
+                  <p className="mt-1 text-center font-paragraph text-sm font-semibold tracking-wider text-foreground/60">
                     {m.cargo}
                   </p>
                 </Revelar>
