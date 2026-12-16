@@ -3,7 +3,7 @@ export const inicio = {
     antetitulo: 'Fundación Masara',
     titulo: 'Educamos, creamos y acompañamos para reducir desigualdades, fomentar autonomía y tejer comunidad.',
     texto:
-      'Junto a personas que afrontan desigualdades, especialmente mujeres, niñas, niños y jóvenes, impulsamos oportunidades de desarrollo, autonomía y participación comunitaria.',
+      'Junto a mujeres, niñas, niños, jóvenes y personas mayores que afrontan desigualdades, impulsamos oportunidades de aprendizaje, autonomía y participación comunitaria.',
     imagen: '/img/inicio/hero.jpg',
   },
   quienes: {
