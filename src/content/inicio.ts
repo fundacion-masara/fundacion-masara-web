@@ -1,9 +1,9 @@
 export const inicio = {
   hero: {
     antetitulo: 'Fundación Masara',
-    titulo: 'Transformamos vidas a través del arte, la educación y el acompañamiento emocional.',
+    titulo: 'Creamos oportunidades. Tejemos comunidad.',
     texto:
-      'Apoyamos a mujeres, infancia y jóvenes en situación vulnerable a través de programas de educación, arte y acompañamiento emocional que generan nuevas oportunidades de vida.',
+      'Educación, creatividad y acompañamiento para impulsar la transformación personal y comunitaria.',
     imagen: '/img/inicio/hero.jpg',
   },
   quienes: {
