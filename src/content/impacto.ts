@@ -55,7 +55,7 @@ export const impacto = {
   ],
   // Cifras tal cual estaban en Wix. Ojo: "2 ciudades" no cuadra con los 4 lugares de arriba.
   cifras: [
-    { valor: '2', texto: 'Ciudades' },
+    { valor: '4', texto: 'Ciudades' },
     { valor: '40+', texto: 'Talleres' },
     { valor: '200+', texto: 'Personas' },
     { valor: '5+', texto: 'Entidades colaboradoras' },
