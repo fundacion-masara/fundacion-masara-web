@@ -5,7 +5,7 @@ import { colaboradores } from '@/content/sitio'
 /** Franja de logos que cerraba todas las páginas en la web original. */
 export function Colaboradores() {
   return (
-    <section className="flex w-full justify-center bg-background py-8 md:py-12">
+    <section id="colaboradores" className="flex w-full justify-center bg-background py-8 md:py-12">
       <div className="max-w-[100rem] px-8 md:px-16 lg:px-24">
         <div className="mb-8 text-center">
           <h2 className="mb-1 font-heading text-base font-bold text-primary">Nuestros Colaboradores</h2>
