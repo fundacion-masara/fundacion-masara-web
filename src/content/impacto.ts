@@ -52,6 +52,7 @@ export const impacto = {
     { nombre: 'Badalona', texto: 'Programas comunitarios en barrios vulnerables' },
     { nombre: 'Santa Coloma de Gramenet', texto: 'Talleres de educación emocional y creatividad' },
     { nombre: 'Barcelona', texto: 'Colaboraciones con entidades y centros educativos' },
+    { nombre: 'Terrassa', texto: 'Formación digital y bienestar para personas mayores' },
     { nombre: 'Girona', texto: 'Proyectos de transformación social y empoderamiento comunitario' },
   ],
   cifras: [
