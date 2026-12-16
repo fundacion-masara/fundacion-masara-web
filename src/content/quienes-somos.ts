@@ -29,7 +29,7 @@ export const equipo = [
 export const patronato = {
   texto: 'Órgano de gobierno que vela por el cumplimiento de la misión de la fundación',
   miembros: [
-    { nombre: 'Magín Pont Clemente', cargo: 'Presidente', foto: '/img/patronato/magin-pont.jpg' },
+    { nombre: 'Magín Pont Clemente', cargo: 'Presidente y fundador', foto: '/img/patronato/magin-pont.jpg' },
     { nombre: 'Sara Compte Durán', cargo: 'Secretaria y fundadora', foto: '/img/patronato/sara-compte.jpg' },
     { nombre: 'Antonio Bononad Compte', cargo: 'Tesorero', foto: '/img/patronato/toni-bononad.jpg' },
     { nombre: 'María Olga Carte Iturbide', cargo: 'Vocal', foto: '/img/patronato/olga-carte.jpg' },
