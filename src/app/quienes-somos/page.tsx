@@ -69,7 +69,7 @@ export default function QuienesSomos() {
                       alt={`Retrato de ${p.nombre}`}
                       fill
                       sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                      className="object-cover object-[50%_30%]"
+                      className={`object-cover object-[50%_30%] ${p.nombre === 'Dina Burlis' ? 'scale-[0.88]' : ''}`}
                     />
                   </div>
                   <div className="flex-1 border-t-2 border-foreground/20 bg-background p-4">
