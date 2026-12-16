@@ -12,10 +12,11 @@ export function Colaboradores() {
         </div>
         <ul className="flex flex-wrap justify-center gap-6 px-4 py-6">
           {colaboradores.map((c) => {
+            const logoCuadrado = c.nombre === 'La CIBA' || c.nombre === 'Unió Segones Oportunitats'
             const logo = (
-              <Image src={c.logo} alt={c.nombre} width={160} height={64} className="h-auto max-h-16 w-auto object-contain" />
+              <Image src={c.logo} alt={c.nombre} width={160} height={96} className={`h-auto w-auto object-contain ${logoCuadrado ? 'max-h-20' : 'max-h-16'}`} />
             )
-            const caja = 'flex h-24 w-48 items-center justify-center rounded-lg p-4 transition-shadow duration-300 hover:shadow-md'
+            const caja = 'flex h-24 w-48 items-center justify-center rounded-lg p-2 transition-shadow duration-300 hover:shadow-md'
             return (
               <li key={c.nombre}>
                 {c.url ? (
