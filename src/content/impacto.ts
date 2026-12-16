@@ -59,7 +59,7 @@ export const impacto = {
     { valor: '6', texto: 'Proyectos', icono: 'proyectos' },
     { valor: '89', texto: 'Sesiones realizadas', icono: 'sesiones' },
     { valor: '178', texto: 'Horas de formación', icono: 'formacion' },
-    { valor: '3', texto: 'Entidades colaboradoras', icono: 'entidades' },
+    { valor: '5', texto: 'Entidades colaboradoras', icono: 'entidades' },
     { valor: '5', texto: 'Profesionales participantes', icono: 'profesionales' },
     { valor: '8', texto: 'Personas voluntarias', icono: 'voluntariado' },
     { valor: '78', texto: 'Horas de voluntariado', icono: 'horas' },

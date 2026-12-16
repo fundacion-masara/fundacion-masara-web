@@ -105,7 +105,7 @@ export default function Impacto() {
         </div>
       </section>
 
-      <section className="w-full bg-background py-24 md:py-32">
+      <section id="cifras" className="w-full scroll-mt-24 bg-background py-24 md:py-32">
         <div className="mx-auto max-w-[100rem] px-6 md:px-16 lg:px-24">
           <Revelar className="mb-2 flex justify-center">
             <Image
@@ -117,10 +117,14 @@ export default function Impacto() {
               className="h-auto w-full max-w-3xl"
             />
           </Revelar>
-          <p className="mb-14 text-center font-heading text-2xl text-foreground">{impacto.anioCifras}</p>
+          <div className="mb-14 flex items-center justify-center gap-4 text-primary">
+            <span className="h-0.5 w-12 -rotate-6 bg-current" aria-hidden="true" />
+            <p className="font-heading text-4xl font-bold tracking-widest">{impacto.anioCifras}</p>
+            <span className="h-0.5 w-12 rotate-6 bg-current" aria-hidden="true" />
+          </div>
           <dl className="grid grid-cols-2 gap-12 md:grid-cols-4">
             {impacto.cifras.map((c, i) => (
-              <Revelar key={c.texto} retraso={i * 100} className="flex flex-col-reverse text-center">
+              <Revelar key={c.texto} retraso={i * 100} className="flex flex-col-reverse justify-end text-center">
                 <dt className="font-paragraph text-lg text-secondary-foreground md:text-xl">{c.texto}</dt>
                 <dd className={`mb-4 flex items-center justify-center gap-2 font-heading text-5xl md:text-6xl ${coloresCifras[i % coloresCifras.length]}`}>
                   <IconoImpacto tipo={c.icono} className="size-9 shrink-0 -rotate-6 md:size-11" />
