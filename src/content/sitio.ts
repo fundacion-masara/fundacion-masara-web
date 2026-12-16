@@ -70,6 +70,9 @@ export const navegacionPie = [
 export const colaboradores = [
   { nombre: 'ALFFO', logo: '/img/colaboradores/alffo.png', url: 'https://www.alfahogar.com/' },
   { nombre: 'Casal dels Infants', logo: '/img/colaboradores/casal-dels-infants.png' },
+  { nombre: 'La CIBA', logo: '/img/colaboradores/la-ciba.jpg', url: 'https://laciba.gramenet.cat/' },
+  { nombre: 'Unió Segones Oportunitats', logo: '/img/colaboradores/unio-segones-oportunitats.jpg', url: 'https://uniosegonesoportunitats.com/' },
+  { nombre: 'LaFACT Zona 60', logo: '/img/colaboradores/lafact.png', url: 'https://lafact.cat/zona60/' },
   {
     nombre: 'Magín Pont - Abogados y Asesores Tributarios',
     logo: '/img/colaboradores/magin-pont.png',
