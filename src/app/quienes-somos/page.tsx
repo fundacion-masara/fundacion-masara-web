@@ -66,7 +66,7 @@ export default function QuienesSomos() {
                   <div className="relative aspect-square bg-primary-foreground">
                     <Image
                       src={p.foto}
-                      alt={p.nombre}
+                      alt={`Retrato de ${p.nombre}`}
                       fill
                       sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
                       className="object-cover object-[50%_30%]"
