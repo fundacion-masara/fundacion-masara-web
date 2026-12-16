@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { MapPin } from 'lucide-react'
 import { Colaboradores } from '@/components/colaboradores'
+import { IconoImpacto } from '@/components/icono-impacto'
 import { Revelar } from '@/components/revelar'
 import { impacto } from '@/content/impacto'
 
@@ -104,9 +105,9 @@ export default function Impacto() {
         </div>
       </section>
 
-      <section className="w-full bg-background py-24 md:py-32">
+      <section id="cifras" className="w-full scroll-mt-24 bg-background py-24 md:py-32">
         <div className="mx-auto max-w-[100rem] px-6 md:px-16 lg:px-24">
-          <Revelar className="mb-16 flex justify-center">
+          <Revelar className="mb-2 flex justify-center">
             <Image
               src={impacto.mapa}
               alt="Nuestro impacto en números"
@@ -116,11 +117,21 @@ export default function Impacto() {
               className="h-auto w-full max-w-3xl"
             />
           </Revelar>
+          <div className="mb-14 flex items-center justify-center gap-4 text-primary">
+            <span className="h-0.5 w-12 -rotate-6 bg-current" aria-hidden="true" />
+            <p className="font-heading text-4xl font-bold tracking-widest">{impacto.anioCifras}</p>
+            <span className="h-0.5 w-12 rotate-6 bg-current" aria-hidden="true" />
+          </div>
           <dl className="grid grid-cols-2 gap-12 md:grid-cols-4">
             {impacto.cifras.map((c, i) => (
-              <Revelar key={c.texto} retraso={i * 100} className="flex flex-col-reverse text-center">
+              <Revelar key={c.texto} retraso={i * 100} className="flex flex-col-reverse justify-end text-center">
                 <dt className="font-paragraph text-lg text-secondary-foreground md:text-xl">{c.texto}</dt>
-                <dd className={`mb-4 font-heading text-5xl md:text-6xl ${coloresCifras[i]}`}>{c.valor}</dd>
+                <dd className={`mb-4 flex flex-col items-center justify-center gap-2 font-heading text-5xl md:text-6xl ${coloresCifras[i % coloresCifras.length]}`}>
+                  <span className="flex size-14 -rotate-6 items-center justify-center rounded-full border-2 border-current/50">
+                    <IconoImpacto tipo={c.icono} className="size-9" />
+                  </span>
+                  <span>{c.valor}</span>
+                </dd>
               </Revelar>
             ))}
           </dl>
