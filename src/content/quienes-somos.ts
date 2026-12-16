@@ -20,7 +20,7 @@ export const equipo = [
   { nombre: 'Lina Hernández Pareja', cargo: 'Coordinadora de Proyectos | Gestión Operativa', foto: '/img/equipo/lina-hernandez-pareja.jpg' },
   { nombre: 'Sonia Marín', cargo: 'Abogado [Magín Pont Abogados y Asesores Tributarios]', foto: '/img/equipo/sonia-marin.jpg' },
   { nombre: 'Carlos Eduardo Mogollón Espitia', cargo: 'Psicólogo clínico', foto: '/img/equipo/carlos-mogollon.jpg' },
-  { nombre: 'Lourdes Soriano Samper', cargo: 'Psicóloga', foto: '/img/equipo/lourdes-soriano.webp' },
+  { nombre: 'Lourdes Soriano Samper', cargo: 'Psicóloga', foto: '/img/equipo/lourdes-soriano-v2.webp' },
   { nombre: 'Alba del Cid Sainz', cargo: 'Psicoterapia EMDR y Perinatal', foto: '/img/equipo/alba-del-cid.webp' },
   { nombre: 'Roser Duran Bada', cargo: 'Facilitadora terapéutica | Grafóloga', foto: '/img/equipo/roser-duran-bada.jpg' },
   { nombre: 'Adriana Patricia Zapata Ortega', cargo: 'Formadora de procesos de confección; diseño, patronaje, corte y confección.', foto: '/img/equipo/adriana-zapata.jpg' },
