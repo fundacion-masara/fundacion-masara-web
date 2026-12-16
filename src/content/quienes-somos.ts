@@ -21,6 +21,7 @@ export const equipo = [
   { nombre: 'Sonia Marín', cargo: 'Abogado [Magín Pont Abogados y Asesores Tributarios]', foto: '/img/equipo/sonia-marin.jpg' },
   { nombre: 'Carlos Eduardo Mogollón Espitia', cargo: 'Psicólogo clínico', foto: '/img/equipo/carlos-mogollon.jpg' },
   { nombre: 'Lourdes Soriano Samper', cargo: 'Psicóloga', foto: '/img/equipo/lourdes-soriano.webp' },
+  { nombre: 'Alba del Cid Sainz', cargo: 'Psicoterapia EMDR y Perinatal', foto: '/img/equipo/alba-del-cid.webp' },
   { nombre: 'Roser Duran Bada', cargo: 'Facilitadora terapéutica | Grafóloga', foto: '/img/equipo/roser-duran-bada.jpg' },
   { nombre: 'Adriana Patricia Zapata Ortega', cargo: 'Formadora de procesos de confección; diseño, patronaje, corte y confección.', foto: '/img/equipo/adriana-zapata.jpg' },
   { nombre: 'Olga Serantes Fernández', cargo: 'Docente certificada de grado C en ensamblaje de materiales', foto: '/img/equipo/olga-serantes.webp' },
