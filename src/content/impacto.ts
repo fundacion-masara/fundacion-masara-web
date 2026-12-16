@@ -47,17 +47,21 @@ export const impacto = {
   tituloDonde: 'Dónde Trabajamos',
   subtituloDonde: 'Nuestra presencia en Cataluña nos permite llegar a comunidades diversas.',
   mapa: '/img/impacto/mapa.png',
+  anioCifras: '2026',
   lugares: [
     { nombre: 'Badalona', texto: 'Programas comunitarios en barrios vulnerables' },
     { nombre: 'Santa Coloma de Gramenet', texto: 'Talleres de educación emocional y creatividad' },
     { nombre: 'Barcelona', texto: 'Colaboraciones con entidades y centros educativos' },
     { nombre: 'Girona', texto: 'Proyectos de transformación social y empoderamiento comunitario' },
   ],
-  // Cifras tal cual estaban en Wix. Ojo: "2 ciudades" no cuadra con los 4 lugares de arriba.
   cifras: [
-    { valor: '4', texto: 'Ciudades' },
-    { valor: '40+', texto: 'Talleres' },
-    { valor: '200+', texto: 'Personas' },
-    { valor: '5+', texto: 'Entidades colaboradoras' },
+    { valor: '492', texto: 'Personas participantes únicas', icono: 'personas' },
+    { valor: '6', texto: 'Proyectos', icono: 'proyectos' },
+    { valor: '89', texto: 'Sesiones realizadas', icono: 'sesiones' },
+    { valor: '178', texto: 'Horas de formación', icono: 'formacion' },
+    { valor: '3', texto: 'Entidades colaboradoras', icono: 'entidades' },
+    { valor: '5', texto: 'Profesionales participantes', icono: 'profesionales' },
+    { valor: '8', texto: 'Personas voluntarias', icono: 'voluntariado' },
+    { valor: '78', texto: 'Horas de voluntariado', icono: 'horas' },
   ],
 }
