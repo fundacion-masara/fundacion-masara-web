@@ -214,10 +214,10 @@ export default function Inicio() {
             {[
               {
                 titulo: 'Bizum',
-                texto: 'Donación rápida y segura a través de Bizum.',
-                nota: 'Disponible en tu app bancaria',
+                texto: 'Consulta cómo colaborar a través de Bizum.',
+                nota: 'Contacta con nosotros para confirmar los datos',
                 img: '/img/donar/qr-bizum.png',
-                alt: 'Código QR Bizum',
+                alt: 'Ilustración de un teléfono móvil',
               },
               {
                 titulo: 'Transferencia bancaria',

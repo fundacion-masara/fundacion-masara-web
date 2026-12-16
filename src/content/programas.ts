@@ -5,6 +5,7 @@ export type Programa = {
   etiquetas: string
   resumen: string
   imagen: string
+  imagenAlt?: string
   detalle: string
   imagenDetalle: string
   puntos: string[]
@@ -48,7 +49,8 @@ export const programas: Programa[] = [
     etiquetas: 'Inclusión · Autoestima · Oportunidades sociolaborales',
     resumen:
       'Los oficios —costura, textil, artesanía, carpintería creativa— como herramientas de inclusión, autoestima y oportunidades sociolaborales. El programa principal es Tejiendo Futuros, del que nacen proyectos derivados: Tejiendo Lazos, Costura Terapéutica, Chaqueta Trofeo y Formación en Costura.',
-    imagen: '/img/programas/escuela-oficios.png',
+    imagen: '/img/programas/escuela-oficios-taller.jpg',
+    imagenAlt: 'Participantes sentados alrededor de mesas durante una sesión formativa con una ponente y una pantalla.',
     detalle:
       'La Escuela de Oficios Creativos es el corazón de nuestra propuesta formativa. Creemos que los oficios no son solo técnicas, sino caminos hacia la autonomía, la dignidad y la transformación personal. Integramos formación técnica rigurosa con procesos creativos, acompañamiento emocional y desarrollo comunitario. Cada taller es un espacio donde las manos crean, el corazón sana y la comunidad se fortalece.',
     imagenDetalle: '/img/programas/detalle-escuela-oficios.jpg',

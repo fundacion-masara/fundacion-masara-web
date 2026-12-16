@@ -56,21 +56,24 @@ export default function Donaciones() {
               style={{ backgroundImage: 'url(/img/donar/fondo-bizum.png)' }}
             >
               <div className="flex flex-col items-center justify-center gap-12 md:flex-row">
-                <Image
+                {sitio.bizumConfirmado && <Image
                   src={d.bizum.qr}
-                  alt="Código QR de Bizum de la Fundación"
+                  alt="Ilustración de un teléfono móvil"
                   width={220}
                   height={220}
                   className="shrink-0 rounded-2xl border-2 border-primary/30 bg-white"
-                />
+                />}
                 <div className="w-full flex-1 space-y-6">
-                  <div>
+                  {sitio.bizumConfirmado ? <div>
                     <p className="mb-3 font-paragraph text-sm text-foreground/60">Número de Bizum</p>
                     <div className="flex items-center justify-between gap-4 rounded-xl border border-primary/20 bg-white p-4">
                       <p className="font-heading text-xl font-semibold text-primary">{sitio.bizum}</p>
                       <Copiar valor={sitio.bizum} etiqueta="número de Bizum" />
                     </div>
-                  </div>
+                  </div> : <p className="font-paragraph text-base text-foreground">
+                    Para donar por Bizum, escribe a{' '}
+                    <a href={`mailto:${sitio.email}`} className="underline text-primary">{sitio.email}</a> y confirma los datos de pago.
+                  </p>}
                   <p className="rounded-2xl border border-secondary/30 bg-secondary/20 p-4 font-paragraph text-sm text-foreground/70">
                     <span className="font-semibold text-secondary">✓ Ventajas: </span>
                     {d.bizum.ventajas}
@@ -98,13 +101,16 @@ export default function Donaciones() {
               className="space-y-6 rounded-3xl border-2 border-primary/20 bg-background bg-cover bg-center bg-no-repeat p-8"
               style={{ backgroundImage: 'url(/img/donar/fondo-transferencia.png)' }}
             >
-              <div>
+              {sitio.iban ? <div>
                 <p className="mb-2 font-paragraph text-sm text-foreground/60">IBAN</p>
                 <div className="flex items-center justify-between gap-4">
                   <p className="break-all font-heading text-xl font-semibold text-primary">{sitio.iban}</p>
                   <Copiar valor={sitio.iban} etiqueta="IBAN" />
                 </div>
-              </div>
+              </div> : <p className="font-paragraph text-base text-foreground">
+                Solicita los datos bancarios a{' '}
+                <a href={`mailto:${sitio.email}`} className="underline text-primary">{sitio.email}</a> antes de realizar la transferencia.
+              </p>}
               <div className="border-t border-foreground/10 pt-6">
                 <p className="mb-2 font-paragraph text-sm text-foreground/60">Beneficiario</p>
                 <p className="font-paragraph text-base font-semibold text-foreground">{sitio.beneficiario}</p>

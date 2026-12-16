@@ -3,7 +3,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Calendar } from 'lucide-react'
 import { Colaboradores } from '@/components/colaboradores'
-import { FormularioNewsletter } from '@/components/formularios'
 import { Revelar } from '@/components/revelar'
 import { formatearFecha, noticiasPublicadas } from '@/content/noticias'
 
@@ -67,22 +66,6 @@ export default function Actualidad() {
             </Revelar>
           ))}
         </ul>
-      </section>
-
-      {/* En Wix este bloque decía "suscríbete" pero solo enlazaba a Contacto; ahora suscribe de verdad. */}
-      <section
-        className="fondo-fijo relative w-full overflow-hidden py-24 text-background md:py-32"
-        style={{ backgroundImage: 'url(/img/actualidad/fondo-newsletter.png)' }}
-      >
-        <div className="absolute inset-0 bg-black/30" />
-        <Revelar className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-8 text-center">
-          <h2 className="mb-6 font-heading text-4xl md:text-5xl">Mantente informado</h2>
-          <p className="mb-8 font-paragraph text-base text-background/90">
-            Suscríbete a nuestra newsletter para recibir las últimas novedades sobre nuestros programas, eventos y el impacto
-            de nuestro trabajo en las comunidades.
-          </p>
-          <FormularioNewsletter />
-        </Revelar>
       </section>
 
       <Colaboradores />

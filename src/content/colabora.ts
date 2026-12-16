@@ -66,10 +66,10 @@ export const colabora = {
   fiscal: {
     titulo: 'Ventajas Fiscales por Donar',
     texto:
-      'Como fundación registrada, tus donaciones ofrecen beneficios fiscales significativos. Descubre cómo tu generosidad también beneficia tu situación tributaria.',
+      'Consulta con la Fundación si tu aportación puede tener derecho a deducción y qué documentación necesitas según tu situación tributaria.',
     puntos: [
-      'Deducción fiscal en tu declaración de impuestos',
-      'Certificado de donación automático',
+      'Información sobre los requisitos de deducción fiscal',
+      'Consulta cómo solicitar el certificado de donación',
       'Transparencia total en el uso de fondos',
     ],
     imagen: '/img/colabora/ventajas-fiscales.png',

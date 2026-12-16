@@ -115,6 +115,13 @@ export default function Privacidad() {
         <li>Plataformas externas de captación de fondos, en caso de gestión de donaciones a través de dichas entidades.</li>
         <li>Prestadores de servicios de almacenamiento de datos personales y de gestión y comunicación empresarial.</li>
       </ul>
+      <p>
+        La web se aloja en Vercel y los formularios se almacenan en Supabase, en una base de datos situada en la Unión
+        Europea. Estos servicios intervienen en el alojamiento y tratamiento técnico de los formularios.
+        Consulta las condiciones de tratamiento de{' '}
+        <a href="https://vercel.com/legal/dpa" target="_blank" rel="noopener noreferrer">Vercel</a> y{' '}
+        <a href="https://supabase.com/legal/dpa" target="_blank" rel="noopener noreferrer">Supabase</a>.
+      </p>
 
       <h2>5. Transferencias internacionales de datos</h2>
       <p>Se comunica que están previstas las siguientes transferencias internacionales de datos:</p>

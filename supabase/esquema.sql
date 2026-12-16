@@ -51,4 +51,9 @@ drop policy if exists "web inserta suscriptores" on public.suscriptores;
 create policy "web inserta suscriptores" on public.suscriptores
   for insert to anon with check (baja = false);
 
-grant insert on public.mensajes, public.colaboraciones, public.suscriptores to anon;
+-- No exponer lectura ni modificación, incluso si existen privilegios por defecto.
+revoke all on public.mensajes, public.colaboraciones, public.suscriptores from anon, authenticated;
+grant insert (nombre, email, asunto, mensaje) on public.mensajes to anon;
+grant insert (tipo, nombre, email, telefono, organizacion, mensaje) on public.colaboraciones to anon;
+grant insert (email) on public.suscriptores to anon;
+grant usage on sequence public.mensajes_id_seq, public.colaboraciones_id_seq, public.suscriptores_id_seq to anon;

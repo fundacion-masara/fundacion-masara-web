@@ -31,7 +31,7 @@ export default function Programas() {
                 <div className="relative h-48 overflow-hidden bg-foreground/5 md:h-56">
                   <Image
                     src={p.imagen}
-                    alt={p.nombre}
+                    alt={p.imagenAlt ?? p.nombre}
                     fill
                     sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                     className="object-cover transition-transform duration-300 group-hover:scale-105"

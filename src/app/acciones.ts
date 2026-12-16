@@ -1,6 +1,7 @@
 'use server'
 
 import { supabase } from '@/lib/supabase'
+import { sitio } from '@/content/sitio'
 
 export type EstadoFormulario = { ok: boolean; mensaje: string } | null
 
@@ -13,13 +14,18 @@ function texto(datos: FormData, campo: string, max = 2000) {
 async function guardar(tabla: string, fila: Record<string, unknown>): Promise<EstadoFormulario> {
   const db = supabase()
   if (!db) {
-    console.warn(`[${tabla}] Supabase sin configurar; no se ha guardado:`, fila)
-    return { ok: false, mensaje: 'El formulario aún no está conectado. Escríbenos a info@fundacionmasara.org.' }
+    console.warn(`[${tabla}] Supabase sin configurar; no se han guardado datos.`)
+    return { ok: false, mensaje: `El formulario aún no está conectado. Escríbenos a ${sitio.email}.` }
   }
-  const { error } = await db.from(tabla).insert(fila)
-  if (error) {
-    console.error(`[${tabla}]`, error)
-    return { ok: false, mensaje: 'No hemos podido enviarlo. Inténtalo de nuevo o escríbenos a info@fundacionmasara.org.' }
+  try {
+    const { error } = await db.from(tabla).insert(fila)
+    if (error) {
+      console.error(`[${tabla}] Error al guardar`, error.code)
+      return { ok: false, mensaje: `No hemos podido enviarlo. Inténtalo de nuevo o escríbenos a ${sitio.email}.` }
+    }
+  } catch {
+    console.error(`[${tabla}] No se pudo conectar con la base de datos.`)
+    return { ok: false, mensaje: `No hemos podido enviarlo. Inténtalo de nuevo o escríbenos a ${sitio.email}.` }
   }
   return null
 }
@@ -54,6 +60,9 @@ export async function inscribirVoluntario(_: EstadoFormulario, datos: FormData):
   }
   if (!fila.nombre) return { ok: false, mensaje: 'Indica tu nombre.' }
   if (!EMAIL.test(fila.email)) return { ok: false, mensaje: 'Revisa el email.' }
+  if (!['voluntariado', 'empresa', 'centro-educativo', 'entidad'].includes(fila.tipo)) {
+    return { ok: false, mensaje: 'Selecciona cómo quieres colaborar.' }
+  }
   if (datos.get('privacidad') !== 'on') return { ok: false, mensaje: 'Debes aceptar la política de privacidad.' }
 
   return (
@@ -62,20 +71,4 @@ export async function inscribirVoluntario(_: EstadoFormulario, datos: FormData):
       mensaje: '¡Gracias por sumarte! Nos pondremos en contacto contigo muy pronto.',
     }
   )
-}
-
-export async function suscribirNewsletter(_: EstadoFormulario, datos: FormData): Promise<EstadoFormulario> {
-  if (esBot(datos)) return { ok: true, mensaje: 'Gracias.' }
-  const email = texto(datos, 'email', 200).toLowerCase()
-  if (!EMAIL.test(email)) return { ok: false, mensaje: 'Revisa el email.' }
-
-  const db = supabase()
-  if (!db) return guardar('suscriptores', { email }) as Promise<EstadoFormulario>
-  const { error } = await db.from('suscriptores').insert({ email })
-  // 23505 = ya estaba suscrito; para quien escribe es lo mismo.
-  if (error && error.code !== '23505') {
-    console.error('[suscriptores]', error)
-    return { ok: false, mensaje: 'No hemos podido suscribirte. Inténtalo de nuevo.' }
-  }
-  return { ok: true, mensaje: '¡Listo! Te avisaremos de las novedades.' }
 }

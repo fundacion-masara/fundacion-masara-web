@@ -6,7 +6,6 @@ import { CheckCircle2, Loader2 } from 'lucide-react'
 import {
   enviarContacto,
   inscribirVoluntario,
-  suscribirNewsletter,
   type EstadoFormulario,
 } from '@/app/acciones'
 
@@ -153,45 +152,6 @@ export function FormularioColabora({ tipoInicial = 'voluntariado' }: { tipoInici
         <Enviar pendiente={pendiente}>Enviar</Enviar>
         <Resultado estado={estado} />
       </div>
-    </form>
-  )
-}
-
-export function FormularioNewsletter() {
-  const [estado, accion, pendiente] = useActionState(suscribirNewsletter, null)
-  if (estado?.ok) return <p role="status" className="text-lg font-medium text-background">{estado.mensaje}</p>
-  return (
-    <form action={accion} className="relative w-full max-w-md">
-      <Trampa />
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <label className="sr-only" htmlFor="newsletter-email">
-          Email
-        </label>
-        <input
-          id="newsletter-email"
-          name="email"
-          type="email"
-          required
-          autoComplete="email"
-          placeholder="tu@email.com"
-          className="flex-1 rounded-full border-0 bg-background px-5 py-3 text-foreground placeholder:text-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/40"
-        />
-        <button
-          type="submit"
-          disabled={pendiente}
-          className="rounded-full bg-primary px-6 py-3 font-semibold text-white hover:bg-primary/90 disabled:opacity-60"
-        >
-          Suscribirme
-        </button>
-      </div>
-      <p className="mt-3 text-xs text-background/70">
-        Al suscribirte aceptas la{' '}
-        <Link href="/privacy" className="underline">
-          política de privacidad
-        </Link>
-        . Puedes darte de baja cuando quieras.
-      </p>
-      {estado && !estado.ok && <p role="status" className="mt-2 text-sm text-groc">{estado.mensaje}</p>}
     </form>
   )
 }

@@ -3,15 +3,17 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { navegacion } from '@/content/sitio'
 
 export function Cabecera() {
   const ruta = usePathname()
-  const [abierto, setAbierto] = useState(false)
+  return <CabeceraRuta key={ruta} ruta={ruta} />
+}
 
-  useEffect(() => setAbierto(false), [ruta])
+function CabeceraRuta({ ruta }: { ruta: string }) {
+  const [abierto, setAbierto] = useState(false)
 
   const activa = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(href))
   const enlace = (href: string) =>
@@ -89,14 +91,14 @@ export function Cabecera() {
           <ul className="space-y-1 px-6 py-4">
             {navegacion.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className={`block ${enlace(item.href)}`}>
+                <Link href={item.href} onClick={() => setAbierto(false)} className={`block ${enlace(item.href)}`}>
                   {item.texto}
                 </Link>
                 {item.hijos && (
                   <ul className="mb-2 ml-4 border-l border-foreground/10 pl-3">
                     {item.hijos.map((hijo) => (
                       <li key={hijo.href}>
-                        <Link href={hijo.href} className="block px-4 py-2 font-paragraph text-sm text-foreground/70 hover:text-primary">
+                        <Link href={hijo.href} onClick={() => setAbierto(false)} className="block px-4 py-2 font-paragraph text-sm text-foreground/70 hover:text-primary">
                           {hijo.texto}
                         </Link>
                       </li>
