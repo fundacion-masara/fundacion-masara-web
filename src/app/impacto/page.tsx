@@ -15,6 +15,9 @@ export const metadata: Metadata = {
 
 const coloresCifras = ['text-terracota', 'text-verde-oscuro', 'text-blau', 'text-granate']
 
+// Color de cada nota de testimonio
+const notas = ['nota--rojo', 'nota--verde', 'nota--azul', 'nota--granate', 'nota--amarillo']
+
 export default function Impacto() {
   const [destacado, ...resto] = [...impacto.testimonios].sort((a, b) => b.texto.length - a.texto.length)
 
@@ -78,16 +81,23 @@ export default function Impacto() {
             </figcaption>
           </figure>
 
-          <ul className="mt-2xl grid gap-x-2xl gap-y-xl border-t border-rule pt-xl md:grid-cols-2">
+          {/* El resto, como notas de papel cosidas, cada una con su color de la marca */}
+          <ul className="mt-2xl grid items-start gap-xl md:grid-cols-2 lg:grid-cols-3">
             {resto.map((t, i) => (
-              <Revelar as="li" key={t.nombre} retraso={(i % 2) * 80}>
-                <figure>
+              <Revelar as="li" key={t.nombre} retraso={(i % 3) * 80}>
+                <figure className={`nota-testimonio ${notas[i % notas.length]}`}>
+                  <span className="nota-comillas" aria-hidden="true">“</span>
                   <blockquote>
-                    <p className="text-ink">“<TextoVivo texto={t.texto} />”</p>
+                    <p className="text-ink">
+                      <TextoVivo texto={t.texto} />
+                    </p>
                   </blockquote>
-                  <figcaption className="mt-md">
-                    <span className="block font-bold text-ink">{t.nombre}</span>
-                    <span className="text-sm text-ink-2">{t.rol}</span>
+                  <figcaption className="mt-lg flex items-center gap-sm">
+                    <span className="nota-inicial" aria-hidden="true">{t.nombre.charAt(0)}</span>
+                    <span>
+                      <span className="block font-bold text-ink">{t.nombre}</span>
+                      <span className="text-sm text-ink-2">{t.rol}</span>
+                    </span>
                   </figcaption>
                 </figure>
               </Revelar>

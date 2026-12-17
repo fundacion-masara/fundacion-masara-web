@@ -609,3 +609,56 @@ figure:has(> .foto--cosida):hover {
   .retal { rotate: none; }
   .retal:is(:hover, :focus-visible) { translate: none; }
 }
+
+/* Testimonios: notas de papel cosidas, cada una con su color; al señalarlas se enderezan. */
+.nota-testimonio {
+  position: relative;
+  padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-lg);
+  background: var(--color-paper);
+  border-radius: var(--radius-card);
+  border-top: 6px solid var(--nota-color);
+  rotate: var(--nota-giro, -1deg);
+  box-shadow: 0 16px 36px -26px color-mix(in oklab, var(--color-ink) 50%, transparent);
+  transition: rotate 350ms cubic-bezier(0.3, 1.4, 0.5, 1), translate 350ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+li:nth-child(even) > .nota-testimonio { --nota-giro: 1.2deg; }
+li:nth-child(3n) > .nota-testimonio { --nota-giro: -0.4deg; }
+.nota-testimonio::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 2px dashed var(--color-rule);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.nota-testimonio > * { position: relative; z-index: 1; }
+.nota-testimonio:hover { rotate: 0deg; translate: 0 -6px; }
+.nota-comillas {
+  display: block;
+  height: 2.4rem;
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--nota-color);
+}
+.nota-inicial {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--nota-color);
+  color: var(--nota-tinta, var(--color-paper));
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+}
+.nota--rojo { --nota-color: var(--color-accent); }
+.nota--verde { --nota-color: var(--color-verde-oscuro); }
+.nota--azul { --nota-color: var(--color-blau); }
+.nota--granate { --nota-color: var(--color-granate); }
+.nota--amarillo { --nota-color: var(--color-groc); --nota-tinta: var(--color-ink); }
+@media (prefers-reduced-motion: reduce) {
+  .nota-testimonio { transition: none; rotate: none; }
+  .nota-testimonio:hover { translate: none; }
+}
