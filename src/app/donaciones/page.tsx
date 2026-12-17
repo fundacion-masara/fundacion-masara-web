@@ -6,6 +6,7 @@ import { Rotulo } from '@/components/rotulo'
 import { donaciones as d } from '@/content/donaciones'
 import { sitio } from '@/content/sitio'
 import { TituloVivo } from '@/components/titulo-vivo'
+import { CalculadoraFiscal } from '@/components/calculadora-fiscal'
 
 export const metadata: Metadata = {
   title: 'Dona',
@@ -117,6 +118,9 @@ export default function Donaciones() {
                 </ul>
               </div>
             ))}
+            <div className="md:col-span-2">
+              <CalculadoraFiscal />
+            </div>
             <div className="md:col-span-2">
               <Nota titulo="Nota">{d.fiscal.nota}</Nota>
             </div>

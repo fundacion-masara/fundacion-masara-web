@@ -3,7 +3,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { CabeceraPagina } from '@/components/cabecera-pagina'
 import { Colaboradores } from '@/components/colaboradores'
-import { NotaMano } from '@/components/costura'
+import { Cruz, NotaMano } from '@/components/costura'
+import { CalculadoraFiscal } from '@/components/calculadora-fiscal'
 import { FormularioColabora } from '@/components/formularios'
 import { colabora as c } from '@/content/colabora'
 import { TextoVivo, TituloVivo } from '@/components/titulo-vivo'
@@ -13,19 +14,30 @@ export const metadata: Metadata = {
   description: 'Voluntariado, alianzas con empresas, centros educativos y entidades: súmate a la Fundación Masara Karuna.',
 }
 
-/** Lista de modalidades en una rejilla de líneas finas. */
-function Modalidades({ items, columnas }: { items: { titulo: string; texto: string }[]; columnas: string }) {
+/** Las maneras de colaborar dentro de cada opción, como notas de papel cosidas de colores. */
+const coloresNota = ['nota--rojo', 'nota--verde', 'nota--azul', 'nota--granate', 'nota--amarillo']
+function Modalidades({ items, columnas, desde = 0 }: { items: { titulo: string; texto: string }[]; columnas: string; desde?: number }) {
   return (
-    <ul className={`mt-2xl grid gap-x-xl border-t border-rule ${columnas}`}>
-      {items.map((m) => (
-        <li key={m.titulo} className="border-b border-rule py-lg">
-          <h3 className="text-2xl"><TituloVivo texto={m.titulo} /></h3>
-          <p className="mt-xs max-w-[40ch] text-ink-2">{m.texto}</p>
+    <ul className={`mt-2xl grid items-start gap-xl ${columnas}`}>
+      {items.map((m, i) => (
+        <li key={m.titulo}>
+          <div className={`nota-testimonio ${coloresNota[(i + desde) % coloresNota.length]}`}>
+            <h3 className="text-2xl"><TituloVivo texto={m.titulo} /></h3>
+            <p className="mt-sm text-ink-2">{m.texto}</p>
+          </div>
         </li>
       ))}
     </ul>
   )
 }
+
+/** Las cuatro opciones de la portada de Colabora: color de cada retal y frase corta. */
+const opciones = [
+  { id: 'voluntariado', clase: 'retal--rojo', texto: c.voluntariado.titulo },
+  { id: 'empresas', clase: 'retal--verde', texto: c.empresas.titulo },
+  { id: 'centro-educativo', clase: 'retal--azul', texto: 'Proyectos educativos y actividades solidarias para tu escuela o instituto.' },
+  { id: 'entidad', clase: 'retal--granate', texto: c.entidad.subtitulo },
+]
 
 export default function Colabora() {
   return (
@@ -36,18 +48,29 @@ export default function Colabora() {
         </Link>
       </CabeceraPagina>
 
-      {/* Las cuatro maneras de colaborar, como índice */}
-      <nav aria-label="Formas de colaborar" className="w-full border-b border-rule">
-        <ul className="container flex flex-wrap gap-x-xs gap-y-2xs py-md">
-          {c.pestanas.map((p) => (
-            <li key={p.id}>
-              <a href={`#${p.id}`} className="enlace-nav">
-                {p.texto}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      {/* Las cuatro maneras de colaborar, como cuatro retales de colores que llevan a cada apartado */}
+      <section aria-labelledby="cuatro-maneras" className="w-full py-section-gap-s">
+        <div className="container">
+          <h2 id="cuatro-maneras"><TituloVivo texto="Cuatro maneras de sumarte" /></h2>
+          <ul className="mt-2xl grid gap-lg sm:grid-cols-2 lg:grid-cols-4">
+            {opciones.map((o) => {
+              const p = c.pestanas.find((x) => x.id === o.id)
+              return (
+                <li key={o.id} className="flex">
+                  <a href={`#${o.id}`} className={`retal retal--abierto w-full ${o.clase}`}>
+                    <Cruz className="retal-cruz" />
+                    <span>
+                      <span className="retal-nombre block">{p?.texto}</span>
+                      <span className="retal-texto block">{o.texto}</span>
+                    </span>
+                    <span className="retal-ir">Ver cómo</span>
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      </section>
 
       <section id="voluntariado" className="w-full scroll-mt-24 py-section-gap">
         <div className="container">
@@ -71,33 +94,16 @@ export default function Colabora() {
             </div>
             <p className="lead text-ink-2">{c.empresas.texto}</p>
           </div>
-          <Modalidades items={c.empresas.modalidades} columnas="md:grid-cols-3" />
+          <Modalidades items={c.empresas.modalidades} columnas="md:grid-cols-3" desde={2} />
           <Link href="#inscripcion" className="boton mt-xl">
             Más Información
           </Link>
         </div>
       </section>
 
-      <section className="w-full py-section-gap">
-        <div className="container">
-          <h2><TituloVivo texto={c.testimonios.titulo} /></h2>
-          <ul className="mt-2xl grid gap-2xl md:grid-cols-2">
-            {c.testimonios.lista.map((t) => (
-              <li key={t.nombre}>
-                <figure className="border-l-4 border-terracota pl-lg">
-                  <blockquote>
-                    <p className="text-lead text-ink">“<TextoVivo texto={t.texto} />”</p>
-                  </blockquote>
-                  <figcaption className="mt-md">
-                    <span className="block font-bold text-ink">{t.nombre}</span>
-                    <span className="text-sm text-ink-2">{t.rol}</span>
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* Testimonios de colaboradores: ocultos. Los dos de src/content/colabora.ts parecen texto de
+          ejemplo de la plantilla de Wix (TechCorp España, Fundación Sostenible). Se vuelven a mostrar
+          cuando la Fundación confirme testimonios reales. */}
 
       <section id="centro-educativo" className="w-full scroll-mt-24 border-t border-rule py-section-gap">
         <div className="container grid items-center gap-2xl lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
@@ -155,7 +161,7 @@ export default function Colabora() {
         </div>
       </section>
 
-      <section className="w-full bg-paper-2 py-section-gap">
+      <section id="ventajas-fiscales" className="w-full scroll-mt-24 bg-paper-2 py-section-gap">
         <div className="container grid items-center gap-2xl lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <div>
             <h2><TituloVivo texto={c.fiscal.titulo} /></h2>
@@ -176,12 +182,7 @@ export default function Colabora() {
               </Link>
             </div>
           </div>
-          <figure className="lg:rotate-1">
-            <div className="foto foto--cosida relative aspect-[4/3] w-full">
-              <Image src={c.fiscal.imagen} alt={c.fiscal.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
-            </div>
-            <NotaMano className="text-right">{c.fiscal.nota}</NotaMano>
-          </figure>
+          <CalculadoraFiscal />
         </div>
       </section>
 
