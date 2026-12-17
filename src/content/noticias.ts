@@ -16,6 +16,7 @@ export type Noticia = {
   titulo: string
   resumen: string
   imagen: string
+  imagenAlt?: string
   cuerpo: Bloque[]
   publicada: boolean
   etiquetas?: string[]
@@ -26,6 +27,24 @@ const h2 = (texto: string): Bloque => ({ tipo: 'h2', texto })
 const lista = (...items: string[]): Bloque => ({ tipo: 'lista', items })
 
 export const noticias: Noticia[] = [
+  {
+    slug: 'costura-y-acompanamiento-con-jovenes-de-superaccio',
+    wixId: '',
+    fecha: '2026-12-17',
+    titulo: 'Costura y acompañamiento con jóvenes de Superacció',
+    resumen:
+      'Cada martes, el espacio ESPAI reúne a veinte jóvenes y tres acompañantes para aprender costura, crear proyectos textiles y compartir un proceso de aprendizaje en grupo.',
+    imagen: '/img/actualidad/costura-jovenes-superaccio.jpg',
+    imagenAlt: 'Manos cortando tela con unas tijeras durante una sesión de costura',
+    publicada: true,
+    etiquetas: ['Juventud', 'Costura', 'Aprendizaje', 'Superaccio'],
+    cuerpo: [
+      p('Telas, hilos, agujas y muchas ideas se encuentran cada martes en ESPAI. Veinte jóvenes y tres acompañantes participan en sesiones de costura en las que elaboran pequeños proyectos textiles y aprenden haciendo.'),
+      p('Cada joven llega con su propio ritmo, sus preguntas y su manera de crear. El equipo acompaña el proceso con escucha y atención a cada persona. La costura ofrece una oportunidad para practicar un oficio, expresarse y ganar confianza junto al grupo.'),
+      p('Esta colaboración con Superacció refleja cómo entendemos el aprendizaje en la Fundación Masara Karunâ: un espacio compartido en el que las capacidades de cada persona tienen lugar y el trabajo colectivo también construye vínculos.'),
+      p('La fotografía y los datos de las sesiones proceden de una publicación de Fundación Masara en Instagram del 23 de noviembre de 2026.'),
+    ],
+  },
   {
     slug: 'cuando-un-hombre-cose',
     wixId: '1c703639-11de-444f-9d31-623b62a8b0b0',
