@@ -13,6 +13,9 @@ import * as es from '@/content/programas'
 import * as ca from '@/content/ca/programas'
 import { textos } from '@/content/textos'
 import { idiomaDe } from '@/lib/idioma'
+import * as noticiasEs from '@/content/noticias'
+import * as noticiasCa from '@/content/ca/noticias'
+import { GaleriaCosida } from '@/components/galeria-cosida'
 
 // Una página propia por programa. Las direcciones viejas de Wix (/programas/:id…) que no
 // corresponden a ningún programa visible van a la lista de programas.
@@ -43,6 +46,9 @@ export default async function Programa(props: PageProps<'/[lang]/programas/[slug
   const anterior = programas[(i - 1 + programas.length) % programas.length]
   const siguiente = programas[(i + 1) % programas.length]
   const color = tono(i)
+  const n = lang === 'ca' ? noticiasCa : noticiasEs
+  const noticia = p.noticia ? n.noticiaPorSlug(p.noticia) : undefined
+  const t2 = textos(lang).programas2
 
   return (
     <>
@@ -123,6 +129,27 @@ export default async function Programa(props: PageProps<'/[lang]/programas/[slug
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+      )}
+
+      {/* Del taller: las fotos reales del programa que salieron en Actualidad, y la historia completa */}
+      {noticia && (
+        <section className="w-full py-section-gap">
+          <div className="container">
+            <h2><TituloVivo texto={t2.delTaller} /></h2>
+            {noticia.galeria && <GaleriaCosida fotos={noticia.galeria} className="mt-2xl" />}
+            <Link
+              href={`/actualidad/${noticia.slug}`}
+              className="group mt-2xl block rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+            >
+              <span className="nota-testimonio nota--granate block">
+                <span className="block text-sm text-muted">{n.formatearFecha(noticia.fecha)}</span>
+                <span className="mt-xs block font-subtitulo text-2xl font-bold text-ink group-hover:text-accent">{noticia.titulo}</span>
+                <span className="mt-sm block max-w-[60ch] text-ink-2">{noticia.resumen}</span>
+                <span className="mt-md inline-block text-sm font-semibold text-accent underline underline-offset-4">{t2.historia}</span>
+              </span>
+            </Link>
           </div>
         </section>
       )}

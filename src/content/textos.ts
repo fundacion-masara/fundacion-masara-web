@@ -161,6 +161,10 @@ const es = {
     direccion: "Dirección",
     redes: "Síguenos en redes sociales",
   },
+  programas2: {
+    delTaller: "Del taller",
+    historia: "Lee la historia completa",
+  },
 }
 
 export type Textos = typeof es
@@ -321,6 +325,10 @@ const ca: Textos = {
     telefono: "Telèfon",
     direccion: "Adreça",
     redes: "Segueix-nos a les xarxes socials",
+  },
+  programas2: {
+    delTaller: "Del taller",
+    historia: "Llegeix la història completa",
   },
 }
 

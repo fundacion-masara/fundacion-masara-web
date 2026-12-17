@@ -32,6 +32,7 @@ export const introProgramas: typeof es.introProgramas = {
 const todosLosProgramas: Programa[] = [
   {
     slug: 'escuela-de-oficios-creativos',
+    noticia: 'cuando-un-hombre-cose',
     numero: '01',
     nombre: 'Escuela de Oficios Creativos',
     etiquetas: 'Inclusió · Autoestima · Oportunitats sociolaborals',
