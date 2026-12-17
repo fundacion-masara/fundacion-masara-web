@@ -7,6 +7,7 @@ import { Hilo, NotaMano } from '@/components/costura'
 import { Rotulo } from '@/components/rotulo'
 import { inicio } from '@/content/inicio'
 import { sitio } from '@/content/sitio'
+import { TituloVivo } from '@/components/titulo-vivo'
 
 // Colores de la marca para identificar cada línea y cada eje (los del logo).
 const mitades = ['bg-granate', 'bg-blau']
@@ -62,14 +63,20 @@ export default function Inicio() {
           </h2>
         </div>
         <div className="container mt-2xl">
-          {/* Texto centrado bajo el rótulo */}
-          <div className="mx-auto flex max-w-[62ch] flex-col items-center gap-md text-center">
-            <p className="lead text-ink">{hero.texto}</p>
-            {quienes.parrafos.map((p) => (
-              <p key={p.slice(0, 24)} className="text-ink-2">
-                {p}
-              </p>
+          {/* La frase principal centrada bajo el rótulo, y debajo dos columnas con su propio título */}
+          <p className="lead mx-auto max-w-[44ch] text-center text-2xl text-ink">{hero.texto}</p>
+          <div className="mx-auto mt-2xl grid max-w-[64rem] gap-xl md:grid-cols-2 md:gap-2xl">
+            {quienes.parrafos.map((p, i) => (
+              <div key={p.slice(0, 24)} className="relative border-t-2 border-dashed border-rule pt-lg">
+                <h3 className={`text-xl ${i ? 'text-blau' : 'text-granate'}`}>{i ? 'En qué creemos' : 'Quiénes somos'}</h3>
+                <p className="mt-sm text-ink-2">{p}</p>
+              </div>
             ))}
+          </div>
+          <div className="mt-xl flex justify-center">
+            <Link href="/quienes-somos" className="boton boton--discreto">
+              Conoce la Fundación
+            </Link>
           </div>
         </div>
       </section>
@@ -92,7 +99,7 @@ export default function Inicio() {
       <section className="dual w-full py-section-gap">
         <div className="container">
           <div className="flex max-w-[48rem] flex-col gap-md">
-            <h2>{modeloDual.titulo}</h2>
+            <h2><TituloVivo texto={modeloDual.titulo} /></h2>
             <p className="lead text-ink-2">{modeloDual.subtitulo}</p>
           </div>
         </div>
@@ -131,7 +138,7 @@ export default function Inicio() {
       <section className="w-full bg-paper-2 py-section-gap-s">
         <div className="container grid gap-2xl lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2>{innovacion.titulo}</h2>
+            <h2><TituloVivo texto={innovacion.titulo} /></h2>
             <p className="mt-lg text-ink-2">{innovacion.texto}</p>
           </div>
           <dl className="flex flex-col divide-y divide-rule border-y border-rule lg:col-span-6 lg:col-start-7">
@@ -150,7 +157,7 @@ export default function Inicio() {
       <section className="w-full py-section-gap">
         <div className="container grid gap-2xl lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <h2>{seParte.titulo}</h2>
+            <h2><TituloVivo texto={seParte.titulo} /></h2>
             <p className="mt-lg text-ink-2">{seParte.subtitulo}</p>
           </div>
           <ul className="border-t border-rule lg:col-span-8">
@@ -176,7 +183,7 @@ export default function Inicio() {
       >
         <div className="container grid items-center gap-2xl lg:grid-cols-12">
           <div className="flex flex-col gap-md lg:col-span-6">
-            <h2 className="text-display-s">{apoya.titulo}</h2>
+            <h2 className="text-display-s"><TituloVivo texto={apoya.titulo} /></h2>
             <p className="mano text-3xl text-granate">{apoya.subtitulo}</p>
           </div>
           <div className="etiqueta lg:col-span-5 lg:col-start-8">

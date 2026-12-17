@@ -6,6 +6,7 @@ import { Colaboradores } from '@/components/colaboradores'
 import { NotaMano } from '@/components/costura'
 import { FormularioColabora } from '@/components/formularios'
 import { colabora as c } from '@/content/colabora'
+import { TextoVivo, TituloVivo } from '@/components/titulo-vivo'
 
 export const metadata: Metadata = {
   title: 'Colabora',
@@ -18,7 +19,7 @@ function Modalidades({ items, columnas }: { items: { titulo: string; texto: stri
     <ul className={`mt-2xl grid gap-x-xl border-t border-rule ${columnas}`}>
       {items.map((m) => (
         <li key={m.titulo} className="border-b border-rule py-lg">
-          <h3 className="text-2xl">{m.titulo}</h3>
+          <h3 className="text-2xl"><TituloVivo texto={m.titulo} /></h3>
           <p className="mt-xs max-w-[40ch] text-ink-2">{m.texto}</p>
         </li>
       ))}
@@ -51,7 +52,7 @@ export default function Colabora() {
       <section id="voluntariado" className="w-full scroll-mt-24 py-section-gap">
         <div className="container">
           <div className="flex max-w-[48rem] flex-col gap-md">
-            <h2>Sé Voluntario</h2>
+            <h2><TituloVivo texto={'Sé Voluntario'} /></h2>
             <p className="lead text-ink-2">{c.voluntariado.texto}</p>
           </div>
           <Modalidades items={c.voluntariado.modalidades} columnas="md:grid-cols-2" />
@@ -65,7 +66,7 @@ export default function Colabora() {
         <div className="container">
           <div className="flex max-w-[48rem] flex-col gap-md">
             <div>
-              <h2>Alianzas con Empresas</h2>
+              <h2><TituloVivo texto={'Alianzas con Empresas'} /></h2>
               <p className="mt-md text-lg font-semibold text-verde-oscuro">{c.empresas.titulo}</p>
             </div>
             <p className="lead text-ink-2">{c.empresas.texto}</p>
@@ -79,13 +80,13 @@ export default function Colabora() {
 
       <section className="w-full py-section-gap">
         <div className="container">
-          <h2>{c.testimonios.titulo}</h2>
+          <h2><TituloVivo texto={c.testimonios.titulo} /></h2>
           <ul className="mt-2xl grid gap-2xl md:grid-cols-2">
             {c.testimonios.lista.map((t) => (
               <li key={t.nombre}>
                 <figure className="border-l-4 border-terracota pl-lg">
                   <blockquote>
-                    <p className="text-lead text-ink">“{t.texto}”</p>
+                    <p className="text-lead text-ink">“<TextoVivo texto={t.texto} />”</p>
                   </blockquote>
                   <figcaption className="mt-md">
                     <span className="block font-bold text-ink">{t.nombre}</span>
@@ -101,7 +102,7 @@ export default function Colabora() {
       <section id="centro-educativo" className="w-full scroll-mt-24 border-t border-rule py-section-gap">
         <div className="container grid items-center gap-2xl lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <div>
-            <h2>{c.centroEducativo.titulo}</h2>
+            <h2><TituloVivo texto={c.centroEducativo.titulo} /></h2>
             <p className="mt-lg max-w-[52ch] text-ink-2">{c.centroEducativo.texto}</p>
             <ul className="lista-cruz mt-xl border-t border-rule">
               {c.centroEducativo.puntos.map((pt) => (
@@ -143,7 +144,7 @@ export default function Colabora() {
       <section id="inscripcion" className="w-full scroll-mt-24 py-section-gap">
         <div className="container grid gap-2xl lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <h2>Súmate</h2>
+            <h2><TituloVivo texto={'Súmate'} /></h2>
             <p className="mt-lg max-w-[34ch] text-ink-2">
               Cuéntanos cómo quieres colaborar y te escribiremos para conocernos. Sin compromiso.
             </p>
@@ -157,7 +158,7 @@ export default function Colabora() {
       <section className="w-full bg-paper-2 py-section-gap">
         <div className="container grid items-center gap-2xl lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <div>
-            <h2>{c.fiscal.titulo}</h2>
+            <h2><TituloVivo texto={c.fiscal.titulo} /></h2>
             <p className="mt-lg max-w-[52ch] text-ink-2">{c.fiscal.texto}</p>
             <ul className="lista-cruz mt-xl border-t border-rule">
               {c.fiscal.puntos.map((pt) => (

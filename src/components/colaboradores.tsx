@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { colaboradores } from '@/content/sitio'
+import { TituloVivo } from '@/components/titulo-vivo'
 
 /**
  * Los logos reales de las entidades que colaboran con la Fundación, en una cinta
@@ -47,7 +48,7 @@ export function Colaboradores() {
   return (
     <section id="colaboradores" className="w-full border-t border-rule bg-paper py-section-gap-s">
       <div className="container flex flex-wrap items-end justify-between gap-md">
-        <h2 className="text-section">Nuestros Colaboradores</h2>
+        <h2 className="text-section"><TituloVivo texto={'Nuestros Colaboradores'} /></h2>
         <p className="text-ink-2">
           ¿Quieres colaborar con nosotros?{' '}
           <Link

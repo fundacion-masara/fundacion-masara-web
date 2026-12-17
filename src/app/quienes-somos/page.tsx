@@ -4,6 +4,7 @@ import { CabeceraPagina } from '@/components/cabecera-pagina'
 import { Colaboradores } from '@/components/colaboradores'
 import { Revelar } from '@/components/revelar'
 import { equipo, patronato, quienesSomos, transparencia, valores } from '@/content/quienes-somos'
+import { TituloVivo } from '@/components/titulo-vivo'
 
 export const metadata: Metadata = {
   title: 'Quiénes Somos',
@@ -36,7 +37,7 @@ export default function QuienesSomos() {
       {/* Valores: seis en una rejilla de líneas finas */}
       <section id="valores" className="w-full bg-paper-2 py-section-gap">
         <div className="container">
-          <h2>Nuestros Valores</h2>
+          <h2><TituloVivo texto={'Nuestros Valores'} /></h2>
           <ul className="mt-2xl grid border-t border-rule md:grid-cols-2 lg:grid-cols-3">
             {valores.map((v, i) => (
               <li key={v.nombre} className="border-b border-rule py-xl md:pr-xl">
@@ -51,7 +52,7 @@ export default function QuienesSomos() {
       {/* Equipo: retratos limpios, nombre y cargo debajo */}
       <section id="equipo" className="w-full py-section-gap">
         <div className="container">
-          <h2>Equipo y Colaboradores</h2>
+          <h2><TituloVivo texto={'Equipo y Colaboradores'} /></h2>
           <ul className="mt-2xl grid grid-cols-2 gap-x-lg gap-y-xl md:grid-cols-3 lg:grid-cols-4">
             {equipo.map((p, i) => (
               <Revelar as="li" key={p.nombre} retraso={(i % 4) * 60}>
@@ -66,7 +67,7 @@ export default function QuienesSomos() {
                     }`}
                   />
                 </div>
-                <h3 className="mt-md text-lg">{p.nombre}</h3>
+                <h3 className="mt-md text-lg"><TituloVivo texto={p.nombre} /></h3>
                 <p className="mt-2xs text-sm text-ink-2">{p.cargo}</p>
               </Revelar>
             ))}
@@ -77,7 +78,7 @@ export default function QuienesSomos() {
       {/* Patronato */}
       <section id="patronato" className="w-full border-t border-rule py-section-gap">
         <div className="container">
-          <h2>Patronato</h2>
+          <h2><TituloVivo texto={'Patronato'} /></h2>
           <p className="lead mt-md text-ink-2">{patronato.texto}</p>
           {/* Las cinco personas del patronato en una fila (en móvil, de dos en dos) */}
           <ul className="mt-2xl grid grid-cols-2 gap-x-lg gap-y-xl sm:grid-cols-3 lg:grid-cols-5">
@@ -86,7 +87,7 @@ export default function QuienesSomos() {
                 <div className="foto relative aspect-[4/5]">
                   <Image src={m.foto} alt={`Retrato de ${m.nombre}`} fill sizes="(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 45vw" className="object-cover object-top" />
                 </div>
-                <h3 className="mt-md text-lg">{m.nombre}</h3>
+                <h3 className="mt-md text-lg"><TituloVivo texto={m.nombre} /></h3>
                 <p className="mt-2xs text-sm text-ink-2">{m.cargo}</p>
               </li>
             ))}

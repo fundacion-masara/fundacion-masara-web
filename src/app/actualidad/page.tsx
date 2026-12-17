@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { CabeceraPagina } from '@/components/cabecera-pagina'
 import { Colaboradores } from '@/components/colaboradores'
+import { GaleriaCosida } from '@/components/galeria-cosida'
 import { formatearFecha, noticiasPublicadas } from '@/content/noticias'
 
 const subtitulo =
@@ -26,16 +27,20 @@ export default function Actualidad() {
           {principal && (
             <Link href={`/actualidad/${principal.slug}`} className={enlaceTarjeta}>
               <article className="grid gap-xl lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center">
-                <div className="foto relative aspect-[3/2]">
-                  <Image
-                    src={principal.imagen}
-                    alt={principal.titulo}
-                    fill
-                    priority
-                    sizes="(min-width: 1024px) 58vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
+                {principal.galeria ? (
+                  <GaleriaCosida fotos={principal.galeria} className="py-md" />
+                ) : (
+                  <div className="foto relative aspect-[3/2]">
+                    <Image
+                      src={principal.imagen}
+                      alt={principal.titulo}
+                      fill
+                      priority
+                      sizes="(min-width: 1024px) 58vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
                 <div>
                   <time dateTime={principal.fecha} className="text-sm text-muted">
                     {formatearFecha(principal.fecha)}

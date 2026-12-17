@@ -3,6 +3,7 @@ import { CabeceraPagina } from '@/components/cabecera-pagina'
 import { FormularioContacto } from '@/components/formularios'
 import { Redes } from '@/components/redes'
 import { sitio } from '@/content/sitio'
+import { TituloVivo } from '@/components/titulo-vivo'
 
 export const metadata: Metadata = {
   title: 'Contacto',
@@ -20,14 +21,14 @@ export default function Contacto() {
       <section className="w-full border-t border-rule pb-section-gap-s pt-2xl">
         <div className="container grid gap-2xl lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h2 className="text-3xl">Envíanos un mensaje</h2>
+            <h2 className="text-3xl"><TituloVivo texto={'Envíanos un mensaje'} /></h2>
             <div className="mt-xl">
               <FormularioContacto />
             </div>
           </div>
 
           <div className="lg:col-span-4 lg:col-start-9">
-            <h2 className="text-3xl">Información de contacto</h2>
+            <h2 className="text-3xl"><TituloVivo texto={'Información de contacto'} /></h2>
             <dl className="mt-xl border-t border-rule">
               <div className="border-b border-rule py-md">
                 <dt className="text-sm text-muted">Email</dt>
@@ -50,7 +51,7 @@ export default function Contacto() {
                 <dd className="mt-2xs text-lg text-ink">{sitio.direccion}</dd>
               </div>
             </dl>
-            <h3 className="mt-xl text-lg">Síguenos en redes sociales</h3>
+            <h3 className="mt-xl text-lg"><TituloVivo texto={'Síguenos en redes sociales'} /></h3>
             <Redes className="mt-md text-ink" fondo="bg-paper-2" />
           </div>
         </div>

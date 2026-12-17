@@ -1,0 +1,76 @@
+'use client'
+
+import { useState } from 'react'
+
+type Lugar = { nombre: string; texto: string; lon: number; lat: number }
+
+/* Contorno simplificado de Cataluña (longitud, latitud), dibujado a mano alzada como un hilo. */
+const contorno: [number, number][] = [
+  [0.52, 40.52], [0.6, 40.6], [0.75, 40.66], [0.87, 40.72], [0.83, 40.8], [0.9, 40.95], [1.05, 41.06],
+  [1.25, 41.11], [1.5, 41.18], [1.75, 41.23], [2.0, 41.27], [2.17, 41.37], [2.25, 41.45], [2.45, 41.55],
+  [2.8, 41.67], [2.95, 41.72], [3.2, 41.9], [3.2, 42.05], [3.12, 42.15], [3.32, 42.32], [3.17, 42.43],
+  [2.7, 42.4], [2.3, 42.42], [2.0, 42.4], [1.8, 42.45], [1.72, 42.5], [1.45, 42.44], [1.42, 42.6],
+  [1.0, 42.7], [0.85, 42.84], [0.7, 42.86], [0.65, 42.6], [0.75, 42.35], [0.6, 42.2], [0.55, 41.95],
+  [0.33, 41.68], [0.38, 41.48], [0.35, 41.2], [0.23, 41.0], [0.17, 40.73], [0.52, 40.52],
+]
+const x = (lon: number) => (lon - 0.05) * 150
+const y = (lat: number) => (42.95 - lat) * 200
+const trazo = contorno.map(([lo, la], i) => `${i ? 'L' : 'M'}${x(lo).toFixed(1)} ${y(la).toFixed(1)}`).join(' ') + 'Z'
+
+/* Dónde va el nombre de cada ciudad en el mapa (desplazamiento desde el punto), para que no se pisen. */
+const etiquetas: Record<string, { dx: number; dy: number; ancla: 'start' | 'end' }> = {
+  Badalona: { dx: 40, dy: -16, ancla: 'start' },
+  'Santa Coloma de Gramenet': { dx: -6, dy: -62, ancla: 'end' },
+  Barcelona: { dx: 36, dy: 26, ancla: 'start' },
+  Terrassa: { dx: -16, dy: 18, ancla: 'end' },
+  Girona: { dx: 14, dy: -12, ancla: 'start' },
+}
+
+export function MapaCatalunya({ lugares }: { lugares: Lugar[] }) {
+  const [activo, setActivo] = useState<string | null>(null)
+
+  return (
+    <div className="grid items-center gap-2xl lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+      <svg viewBox="0 0 500 490" role="img" aria-label="Mapa de Cataluña con las cinco ciudades donde trabaja la Fundación" className="mapa h-auto w-full">
+        <path d={trazo} className="mapa-tierra" />
+        {lugares.map((l) => {
+          const cx = x(l.lon)
+          const cy = y(l.lat)
+          const e = etiquetas[l.nombre] ?? { dx: 14, dy: -10, ancla: 'start' as const }
+          const on = activo === l.nombre
+          return (
+            <g
+              key={l.nombre}
+              className={`mapa-lugar ${on ? 'is-on' : ''}`}
+              onMouseEnter={() => setActivo(l.nombre)}
+              onMouseLeave={() => setActivo(null)}
+            >
+              <circle cx={cx} cy={cy} r={26} className="mapa-zona" />
+              <line x1={cx} y1={cy} x2={cx + e.dx * 0.8} y2={cy + e.dy * 0.8} className="mapa-guia" />
+              <circle cx={cx} cy={cy} r={5} className="mapa-punto" />
+              <text x={cx + e.dx} y={cy + e.dy} textAnchor={e.ancla} className="mapa-nombre">
+                {l.nombre}
+              </text>
+            </g>
+          )
+        })}
+      </svg>
+      <ol className="border-t border-rule">
+        {lugares.map((l) => (
+          <li
+            key={l.nombre}
+            tabIndex={0}
+            onMouseEnter={() => setActivo(l.nombre)}
+            onMouseLeave={() => setActivo(null)}
+            onFocus={() => setActivo(l.nombre)}
+            onBlur={() => setActivo(null)}
+            className={`mapa-fila border-b border-rule py-md outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${activo === l.nombre ? 'is-on' : ''}`}
+          >
+            <h3 className="text-2xl">{l.nombre}</h3>
+            <p className="mt-2xs text-ink-2">{l.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}

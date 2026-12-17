@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import { GaleriaCosida } from '@/components/galeria-cosida'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { formatearFecha, noticiaPorSlug, noticiasPublicadas, type Bloque } from '@/content/noticias'
@@ -65,9 +66,13 @@ export default async function Noticia(props: PageProps<'/actualidad/[slug]'>) {
             <h1 className="mt-sm text-display-s">{n.titulo}</h1>
             <p className="lead mt-lg text-ink-2">{n.resumen}</p>
           </header>
-          <figure className="foto relative mt-2xl aspect-[16/9] max-h-[640px] w-full">
-            <Image src={n.imagen} alt={n.titulo} fill priority sizes="(min-width: 1440px) 1312px, 100vw" className="object-cover" />
-          </figure>
+          {n.galeria ? (
+            <GaleriaCosida fotos={n.galeria} className="mt-2xl" />
+          ) : (
+            <figure className="foto relative mt-2xl aspect-[16/9] max-h-[640px] w-full">
+              <Image src={n.imagen} alt={n.titulo} fill priority sizes="(min-width: 1440px) 1312px, 100vw" className="object-cover" />
+            </figure>
+          )}
           <div className="mx-auto mt-2xl max-w-[42rem] text-lg leading-relaxed text-ink-2">
             {n.cuerpo.map((b, i) => (
               <Contenido key={i} bloque={b} />

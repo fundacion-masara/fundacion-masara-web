@@ -5,6 +5,7 @@ import { Copiar } from '@/components/copiar'
 import { Rotulo } from '@/components/rotulo'
 import { donaciones as d } from '@/content/donaciones'
 import { sitio } from '@/content/sitio'
+import { TituloVivo } from '@/components/titulo-vivo'
 
 export const metadata: Metadata = {
   title: 'Dona',
@@ -64,7 +65,7 @@ export default function Donaciones() {
         <div className="container">
           <div id="bizum" className="grid scroll-mt-24 gap-2xl border-t-4 border-terracota pt-lg lg:grid-cols-2">
             <div>
-            <h2 className="text-3xl">{d.bizum.titulo}</h2>
+            <h2 className="text-3xl"><TituloVivo texto={d.bizum.titulo} /></h2>
             <p className="mt-sm text-ink-2">{d.bizum.texto}</p>
             {sitio.bizumConfirmado ? (
               <div className="mt-lg">
@@ -99,7 +100,7 @@ export default function Donaciones() {
       {/* Ventajas fiscales */}
       <section id="ventajas" className="w-full scroll-mt-24 bg-paper-2 py-section-gap">
         <div className="container grid gap-2xl lg:grid-cols-12">
-          <h2 className="lg:col-span-4">{d.fiscal.titulo}</h2>
+          <h2 className="lg:col-span-4"><TituloVivo texto={d.fiscal.titulo} /></h2>
           <div className="grid gap-xl md:grid-cols-2 lg:col-span-8">
             {[
               { titulo: 'Para Particulares', puntos: d.fiscal.particulares, color: 'text-terracota' },
@@ -126,7 +127,7 @@ export default function Donaciones() {
       {/* Preguntas frecuentes */}
       <section className="w-full py-section-gap">
         <div className="container grid gap-2xl lg:grid-cols-12">
-          <h2 className="lg:col-span-4">Preguntas Frecuentes</h2>
+          <h2 className="lg:col-span-4"><TituloVivo texto={'Preguntas Frecuentes'} /></h2>
           <dl className="border-t border-rule lg:col-span-8">
             {d.faq.map((f) => (
               <div key={f.pregunta} className="grid gap-xs border-b border-rule py-lg md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-lg">

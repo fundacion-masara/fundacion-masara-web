@@ -6,6 +6,7 @@ import { Crecimiento } from '@/components/crecimiento'
 import { Revelar } from '@/components/revelar'
 import { tono } from '@/components/tonos'
 import { introProgramas, programas } from '@/content/programas'
+import { TituloVivo } from '@/components/titulo-vivo'
 
 export const metadata: Metadata = {
   title: introProgramas.tituloDetalle,
@@ -20,7 +21,7 @@ export default function DetalleProgramas() {
       {/* El poder de la transformación y los cuatro pilares */}
       <section className="w-full border-t border-rule pb-section-gap pt-2xl">
         <div className="container grid gap-2xl lg:grid-cols-12">
-          <h2 className="lg:col-span-4">El Poder de la Transformación</h2>
+          <h2 className="lg:col-span-4"><TituloVivo texto={'El Poder de la Transformación'} /></h2>
           <div className="flex flex-col gap-md text-ink-2 lg:col-span-7 lg:col-start-6">
             {introProgramas.parrafos.map((p, i) => (
               <p key={p.slice(0, 24)} className={i === 0 ? 'lead text-ink' : ''}>
@@ -50,7 +51,7 @@ export default function DetalleProgramas() {
               <div className="grid items-center gap-xl lg:grid-cols-2 lg:gap-2xl">
                 <div className={invertido ? 'lg:order-2' : ''}>
                   <p className={`font-display text-5xl leading-none ${color}`}>{p.numero}</p>
-                  <h2 className="mt-sm">{p.nombre}</h2>
+                  <h2 className="mt-sm"><TituloVivo texto={p.nombre} /></h2>
                   <p className="mt-lg max-w-[56ch] text-ink-2">{p.detalle}</p>
                   <ul className="lista-cruz mt-lg grid border-t border-rule sm:grid-cols-2">
                     {p.puntos.map((pt) => (
@@ -74,7 +75,7 @@ export default function DetalleProgramas() {
               {p.insignia && (
                 <div className="mt-2xl border-t border-rule pt-xl">
                   <p className={`text-sm font-semibold ${color}`}>Programa insignia</p>
-                  <h3 className="mt-xs text-3xl">{p.insignia.nombre}</h3>
+                  <h3 className="mt-xs text-3xl"><TituloVivo texto={p.insignia.nombre} /></h3>
                   <p className="mt-md max-w-[60ch] text-ink-2">{p.insignia.texto}</p>
                   <ul className="mt-xl grid gap-x-lg md:grid-cols-2 lg:grid-cols-4">
                     {p.insignia.derivados.map((d) => (

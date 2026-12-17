@@ -16,6 +16,8 @@ export type Noticia = {
   titulo: string
   resumen: string
   imagen: string
+  /** Fotos pequeñas para mostrar sueltas en lugar de la imagen grande (cuando la imagen es una tira de poca resolución). */
+  galeria?: { src: string; alt: string; ancho: number; alto: number }[]
   cuerpo: Bloque[]
   publicada: boolean
   etiquetas?: string[]
@@ -34,6 +36,14 @@ export const noticias: Noticia[] = [
     resumen:
       'Un innovador taller de costura en Madrid está empoderando a jóvenes migrantes africanos, no solo enseñándoles un oficio, sino también fomentando la integración social y el desarrollo personal a través de la creatividad y el trabajo en comunidad.',
     imagen: '/img/actualidad/cuando-un-hombre-cose.png',
+    // La imagen original es una tira de cinco fotos muy pequeñas; se muestran sueltas para que no se vean pixeladas.
+    galeria: [
+      { src: '/img/actualidad/cuando-un-hombre-cose-1.png', alt: 'Unas manos cosen una prenda de punto verde', ancho: 95, alto: 173 },
+      { src: '/img/actualidad/cuando-un-hombre-cose-2.png', alt: 'Manga de una chaqueta gris con el puño forrado de tela de cuadros', ancho: 129, alto: 173 },
+      { src: '/img/actualidad/cuando-un-hombre-cose-3.png', alt: 'Unas manos cosen a mano una tela de cuadros con aguja e hilo', ancho: 97, alto: 173 },
+      { src: '/img/actualidad/cuando-un-hombre-cose-4.png', alt: 'Interior de una chaqueta con forro estampado y una etiqueta de cuero', ancho: 96, alto: 173 },
+      { src: '/img/actualidad/cuando-un-hombre-cose-5.png', alt: 'Un joven trabaja en el taller junto a una formadora', ancho: 98, alto: 173 },
+    ],
     publicada: true,
     etiquetas: [
       'FundacionMasara', 'BienestarEmocional', 'InnovacionSocial', 'ImpactoSocial', 'InclusionSocial',

@@ -50,12 +50,13 @@ export const impacto = {
   subtituloDonde: 'Nuestra presencia en Cataluña nos permite llegar a comunidades diversas.',
   mapa: '/img/impacto/mapa.png',
   anioCifras: '2026',
+  // lon/lat: posición de cada ciudad en el mapa de Cataluña de la página de Impacto.
   lugares: [
-    { nombre: 'Badalona', texto: 'Programas comunitarios en barrios vulnerables' },
-    { nombre: 'Santa Coloma de Gramenet', texto: 'Talleres de educación emocional y creatividad' },
-    { nombre: 'Barcelona', texto: 'Colaboraciones con entidades y centros educativos' },
-    { nombre: 'Terrassa', texto: 'Formación digital y bienestar para personas mayores' },
-    { nombre: 'Girona', texto: 'Proyectos de transformación social y empoderamiento comunitario' },
+    { nombre: 'Badalona', lon: 2.247, lat: 41.45, texto: 'Programas comunitarios en barrios vulnerables' },
+    { nombre: 'Santa Coloma de Gramenet', lon: 2.209, lat: 41.452, texto: 'Talleres de educación emocional y creatividad' },
+    { nombre: 'Barcelona', lon: 2.17, lat: 41.387, texto: 'Colaboraciones con entidades y centros educativos' },
+    { nombre: 'Terrassa', lon: 2.008, lat: 41.563, texto: 'Formación digital y bienestar para personas mayores' },
+    { nombre: 'Girona', lon: 2.821, lat: 41.979, texto: 'Proyectos de transformación social y empoderamiento comunitario' },
   ],
   cifras: [
     { valor: '492', texto: 'Personas participantes únicas', icono: 'personas' },

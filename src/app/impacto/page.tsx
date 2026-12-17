@@ -5,6 +5,8 @@ import { Contador } from '@/components/contador'
 import { IconoImpacto } from '@/components/icono-impacto'
 import { Revelar } from '@/components/revelar'
 import { impacto } from '@/content/impacto'
+import { TextoVivo, TituloVivo } from '@/components/titulo-vivo'
+import { MapaCatalunya } from '@/components/mapa-catalunya'
 
 export const metadata: Metadata = {
   title: 'Impacto e Historias',
@@ -45,21 +47,16 @@ export default function Impacto() {
         </div>
       </section>
 
-      {/* Dónde trabajamos: las cinco ciudades en filas */}
+      {/* Dónde trabajamos: mapa de Cataluña; al señalar una ciudad, su zona se marca en rojo */}
       <section className="w-full bg-paper-2 py-section-gap">
-        <div className="container grid gap-2xl lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2>{impacto.tituloDonde}</h2>
-            <p className="mt-lg max-w-[34ch] text-ink-2">{impacto.subtituloDonde}</p>
+        <div className="container">
+          <div className="flex max-w-[48rem] flex-col gap-md">
+            <h2><TituloVivo texto={impacto.tituloDonde} /></h2>
+            <p className="lead text-ink-2">{impacto.subtituloDonde}</p>
           </div>
-          <ol className="border-t border-rule lg:col-span-8">
-            {impacto.lugares.map((l) => (
-              <li key={l.nombre} className="grid gap-2xs border-b border-rule py-lg md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-lg">
-                <h3 className="text-2xl">{l.nombre}</h3>
-                <p className="text-ink-2">{l.texto}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="mt-2xl">
+            <MapaCatalunya lugares={impacto.lugares} />
+          </div>
         </div>
       </section>
 
@@ -67,13 +64,13 @@ export default function Impacto() {
       <section className="w-full py-section-gap">
         <div className="container">
           <div className="flex max-w-[48rem] flex-col gap-md">
-            <h2>{impacto.tituloTestimonios}</h2>
+            <h2><TituloVivo texto={impacto.tituloTestimonios} /></h2>
             <p className="lead text-ink-2">{impacto.subtituloTestimonios}</p>
           </div>
 
           <figure className="mt-2xl border-l-4 border-terracota pl-lg md:pl-xl">
             <blockquote>
-              <p className="max-w-[60ch] text-lead text-ink">“{destacado.texto}”</p>
+              <p className="max-w-[60ch] text-lead text-ink">“<TextoVivo texto={destacado.texto} />”</p>
             </blockquote>
             <figcaption className="mt-lg">
               <span className="block font-bold text-ink">{destacado.nombre}</span>
@@ -86,7 +83,7 @@ export default function Impacto() {
               <Revelar as="li" key={t.nombre} retraso={(i % 2) * 80}>
                 <figure>
                   <blockquote>
-                    <p className="text-ink">“{t.texto}”</p>
+                    <p className="text-ink">“<TextoVivo texto={t.texto} />”</p>
                   </blockquote>
                   <figcaption className="mt-md">
                     <span className="block font-bold text-ink">{t.nombre}</span>
