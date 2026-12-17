@@ -20,9 +20,9 @@ const trazo = contorno.map(([lo, la], i) => `${i ? 'L' : 'M'}${x(lo).toFixed(1)}
 /* Dónde va el nombre de cada ciudad en el mapa (desplazamiento desde el punto), para que no se pisen. */
 const etiquetas: Record<string, { dx: number; dy: number; ancla: 'start' | 'end' }> = {
   Badalona: { dx: 74, dy: -6, ancla: 'start' },
-  'Santa Coloma de Gramenet': { dx: -40, dy: -78, ancla: 'end' },
+  'Santa Coloma de Gramenet': { dx: -48, dy: 34, ancla: 'end' },
   Barcelona: { dx: 62, dy: 48, ancla: 'start' },
-  Terrassa: { dx: -62, dy: 24, ancla: 'end' },
+  Terrassa: { dx: -16, dy: -64, ancla: 'end' },
   Girona: { dx: -30, dy: -74, ancla: 'end' },
 }
 /* Radio de la zona de cada ciudad: el área donde llegan los programas, no solo el punto. */
@@ -33,7 +33,9 @@ export function MapaCatalunya({ lugares }: { lugares: Lugar[] }) {
 
   return (
     <div className="grid items-center gap-2xl lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
-      <svg viewBox="0 0 500 490" role="img" aria-label="Mapa de Cataluña con las cinco ciudades donde trabaja la Fundación" className="mapa h-auto w-full">
+      {/* El mapa se acerca a la zona donde trabaja la Fundación (Barcelona y Girona);
+          en la esquina, Cataluña entera con el recuadro de la zona ampliada. */}
+      <svg viewBox="170 60 340 330" role="img" aria-label="Mapa de la zona de Barcelona y Girona, en Cataluña, con las cinco ciudades donde trabaja la Fundación" className="mapa h-auto w-full overflow-hidden">
         <path d={trazo} className="mapa-tierra" />
         {lugares.map((l) => {
           const cx = x(l.lon)
@@ -51,11 +53,23 @@ export function MapaCatalunya({ lugares }: { lugares: Lugar[] }) {
               <line x1={cx} y1={cy} x2={cx + e.dx * 0.9} y2={cy + e.dy * 0.9} className="mapa-guia" />
               <circle cx={cx} cy={cy} r={5} className="mapa-punto" />
               <text x={cx + e.dx} y={cy + e.dy} textAnchor={e.ancla} className="mapa-nombre">
-                {l.nombre}
+                {/* Los nombres largos, en dos líneas (Santa Coloma / de Gramenet) */}
+                {l.nombre.includes(' de ')
+                  ? l.nombre.split(/ (?=de )/).map((parte, k) => (
+                      <tspan key={k} x={cx + e.dx} dy={k ? 18 : 0}>
+                        {parte}
+                      </tspan>
+                    ))
+                  : l.nombre}
               </text>
             </g>
           )
         })}
+        <g transform="translate(428 66) scale(0.15)" aria-hidden="true" className="mapa-mini">
+          <rect x="-20" y="-20" width="540" height="530" rx="30" className="mapa-mini-fondo" />
+          <path d={trazo} className="mapa-mini-tierra" />
+          <rect x="170" y="60" width="340" height="330" className="mapa-mini-zona" />
+        </g>
       </svg>
       <ol className="border-t border-rule">
         {lugares.map((l) => (

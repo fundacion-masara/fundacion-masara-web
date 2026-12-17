@@ -662,3 +662,6 @@ li:nth-child(3n) > .nota-testimonio { --nota-giro: -0.4deg; }
   .nota-testimonio { transition: none; rotate: none; }
   .nota-testimonio:hover { translate: none; }
 }
+.mapa-mini-fondo { fill: var(--color-paper-2); stroke: var(--color-rule); stroke-width: 8; }
+.mapa-mini-tierra { fill: var(--color-paper); stroke: var(--color-blau); stroke-width: 10; }
+.mapa-mini-zona { fill: none; stroke: var(--color-granate); stroke-width: 14; }
