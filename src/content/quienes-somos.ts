@@ -27,6 +27,7 @@ export const equipo = [
   { nombre: 'Olga Serantes Fernández', cargo: 'Docente certificada de grado C en ensamblaje de materiales', foto: '/img/equipo/olga-serantes.webp' },
   { nombre: 'Erola Coma', cargo: 'Diseñadora Textil y Gráfica', foto: '/img/equipo/erola-coma.jpg' },
   { nombre: 'Dina Burlis', cargo: 'Filmmaker', foto: '/img/equipo/dina-burlis.webp' },
+  { nombre: 'Tatiana González Martínez', cargo: 'Socióloga y formadora en perspectiva de género y liderazgo femenino', foto: '/img/equipo/tatiana-gonzalez-martinez.webp' },
 ]
 
 export const patronato = {
