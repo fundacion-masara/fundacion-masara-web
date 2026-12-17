@@ -670,14 +670,14 @@ li:nth-child(3n) > .nota-testimonio { --nota-giro: -0.4deg; }
 .mapa-mini-zona { fill: none; stroke: var(--color-granate); stroke-width: 14; }
 
 /* Calculadora de ventajas fiscales, como una etiqueta de papel cosida */
-.calculadora {
+.calculadora, .papel-cosido {
   position: relative;
   padding: var(--spacing-xl);
   background: var(--color-paper);
   border-radius: var(--radius-card);
   box-shadow: 0 18px 40px -26px color-mix(in oklab, var(--color-ink) 45%, transparent);
 }
-.calculadora::after {
+.calculadora::after, .papel-cosido::after {
   content: '';
   position: absolute;
   inset: 10px;
@@ -685,7 +685,7 @@ li:nth-child(3n) > .nota-testimonio { --nota-giro: -0.4deg; }
   border-radius: 3px;
   pointer-events: none;
 }
-.calculadora > * { position: relative; z-index: 1; }
+.calculadora > *, .papel-cosido > * { position: relative; z-index: 1; }
 .calculadora-barra { accent-color: var(--color-accent); }
 .calculadora-hacienda { transform-origin: left; transition: transform 300ms ease; }
 @media (prefers-reduced-motion: reduce) {
@@ -745,3 +745,22 @@ li:nth-child(3n) > .nota-testimonio { --nota-giro: -0.4deg; }
   .boton-coser { transition: none; }
   .boton-coser-grupo:is(:hover, :focus-visible) .boton-coser { rotate: none; translate: none; }
 }
+
+/* Preguntas frecuentes desplegables: la cruz de punto de cruz gira al abrir */
+.pregunta { border-bottom: 2px dashed var(--color-rule); }
+.pregunta summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg) 0;
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--radius-card);
+}
+.pregunta summary::-webkit-details-marker { display: none; }
+.pregunta summary:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
+.pregunta-cruz { flex: none; width: 1.5rem; height: 1.5rem; color: var(--color-accent); transition: rotate 300ms ease; }
+.pregunta[open] .pregunta-cruz { rotate: 45deg; }
+.pregunta summary:hover .pregunta-texto { color: var(--color-accent); }
+@media (prefers-reduced-motion: reduce) { .pregunta-cruz { transition: none; } }

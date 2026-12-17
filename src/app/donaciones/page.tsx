@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import type { CSSProperties } from 'react'
 import { Colaboradores } from '@/components/colaboradores'
 import { Copiar } from '@/components/copiar'
@@ -6,6 +7,7 @@ import { Rotulo } from '@/components/rotulo'
 import { donaciones as d } from '@/content/donaciones'
 import { sitio } from '@/content/sitio'
 import { TituloVivo } from '@/components/titulo-vivo'
+import { Cruz } from '@/components/costura'
 import { CalculadoraFiscal } from '@/components/calculadora-fiscal'
 
 export const metadata: Metadata = {
@@ -64,37 +66,50 @@ export default function Donaciones() {
       {/* Bizum: el número grande y las notas al lado (la Fundación solo recibe donaciones por Bizum) */}
       <section className="w-full py-section-gap-s">
         <div className="container">
-          <div id="bizum" className="grid scroll-mt-24 gap-2xl border-t-4 border-terracota pt-lg lg:grid-cols-2">
-            <div>
-            <h2 className="text-3xl"><TituloVivo texto={d.bizum.titulo} /></h2>
-            <p className="mt-sm text-ink-2">{d.bizum.texto}</p>
-            {sitio.bizumConfirmado ? (
-              <div className="mt-lg">
-                <p className="text-sm text-muted">Número de Bizum</p>
-                <div className="mt-2xs flex items-center gap-sm">
-                  <p className="font-display text-display-s font-bold leading-none text-terracota tabular-nums">
-                    {sitio.bizum.replace('+34 ', '')}
-                  </p>
-                  <Copiar valor={sitio.bizum} etiqueta="número de Bizum" />
+          <div id="bizum" className="grid scroll-mt-24 items-center gap-2xl lg:grid-cols-2">
+            <div className="etiqueta">
+              <div className="flex items-start justify-between gap-md">
+                <div>
+                  <h2 className="text-3xl"><TituloVivo texto={d.bizum.titulo} /></h2>
+                  <p className="mt-sm text-ink-2">{d.bizum.texto}</p>
                 </div>
-                <p className="mt-xs text-sm text-ink-2">A nombre de la {sitio.beneficiario}</p>
+                <Image src="/img/marca/isotipo-rojo.png" alt="" width={480} height={457} className="isotipo h-auto w-16 shrink-0" />
               </div>
-            ) : (
-              <p className="mt-lg text-ink">
-                Para donar por Bizum, escribe a{' '}
-                <a href={`mailto:${sitio.email}`} className={enlace}>
-                  {sitio.email}
-                </a>{' '}
-                y confirma los datos de pago.
-              </p>
-            )}
+              {sitio.bizumConfirmado ? (
+                <div className="mt-lg">
+                  <p className="text-sm text-muted">Número de Bizum</p>
+                  <div className="mt-2xs flex items-center gap-sm">
+                    <p className="whitespace-nowrap font-display text-display-s leading-none text-terracota tabular-nums">
+                      {sitio.bizum.replace('+34 ', '')}
+                    </p>
+                    <Copiar valor={sitio.bizum} etiqueta="número de Bizum" />
+                  </div>
+                  <p className="mt-xs text-sm text-ink-2">A nombre de la {sitio.beneficiario}</p>
+                </div>
+              ) : (
+                <p className="mt-lg text-ink">
+                  Para donar por Bizum, escribe a{' '}
+                  <a href={`mailto:${sitio.email}`} className={enlace}>
+                    {sitio.email}
+                  </a>{' '}
+                  y confirma los datos de pago.
+                </p>
+              )}
             </div>
-            <div className="flex flex-col gap-md lg:pt-sm">
-              <Nota titulo="Ventajas">{d.bizum.ventajas}</Nota>
-              <Nota titulo="Consejo">{d.bizum.consejo}</Nota>
-            </div>
+            <ul className="grid gap-lg">
+              {[
+                { titulo: 'Ventajas', texto: d.bizum.ventajas, color: 'nota--verde' },
+                { titulo: 'Consejo', texto: d.bizum.consejo, color: 'nota--azul' },
+              ].map((n) => (
+                <li key={n.titulo}>
+                  <div className={`nota-testimonio ${n.color}`}>
+                    <h3 className="text-2xl"><TituloVivo texto={n.titulo} /></h3>
+                    <p className="mt-sm text-ink-2">{n.texto}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
-
         </div>
       </section>
 
@@ -132,14 +147,17 @@ export default function Donaciones() {
       <section className="w-full py-section-gap">
         <div className="container grid gap-2xl lg:grid-cols-12">
           <h2 className="lg:col-span-4"><TituloVivo texto={'Preguntas Frecuentes'} /></h2>
-          <dl className="border-t border-rule lg:col-span-8">
+          <div className="lg:col-span-8">
             {d.faq.map((f) => (
-              <div key={f.pregunta} className="grid gap-xs border-b border-rule py-lg md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-lg">
-                <dt className="font-subtitulo text-title font-bold text-ink">{f.pregunta}</dt>
-                <dd className="text-ink-2">{f.respuesta}</dd>
-              </div>
+              <details key={f.pregunta} className="pregunta">
+                <summary>
+                  <span className="pregunta-texto font-subtitulo text-title font-bold text-ink">{f.pregunta}</span>
+                  <Cruz className="pregunta-cruz" />
+                </summary>
+                <p className="max-w-[60ch] pb-lg text-ink-2">{f.respuesta}</p>
+              </details>
             ))}
-          </dl>
+          </div>
         </div>
       </section>
 

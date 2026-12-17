@@ -1,4 +1,6 @@
+import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import { CabeceraPagina } from '@/components/cabecera-pagina'
 import { FormularioContacto } from '@/components/formularios'
 import { Redes } from '@/components/redes'
@@ -18,19 +20,26 @@ export default function Contacto() {
     <>
       <CabeceraPagina titulo="Contacto" frase="Estamos aquí para escucharte. Escríbenos y te responderemos lo antes posible." />
 
-      <section className="w-full border-t border-rule pb-section-gap-s pt-2xl">
-        <div className="container grid gap-2xl lg:grid-cols-12">
-          <div className="lg:col-span-7">
+      {/* El formulario en un papel cosido y, al lado, los datos en una etiqueta con el isotipo, sobre la acuarela */}
+      <section
+        className="acuarela w-full py-section-gap"
+        style={{ '--acuarela': 'url(/img/acuarelas/rosada.webp)', '--acuarela-op': 1 } as CSSProperties}
+      >
+        <div className="container grid items-start gap-2xl lg:grid-cols-12">
+          <div className="papel-cosido lg:col-span-7">
             <h2 className="text-3xl"><TituloVivo texto={'Envíanos un mensaje'} /></h2>
             <div className="mt-xl">
               <FormularioContacto />
             </div>
           </div>
 
-          <div className="lg:col-span-4 lg:col-start-9">
-            <h2 className="text-3xl"><TituloVivo texto={'Información de contacto'} /></h2>
-            <dl className="mt-xl border-t border-rule">
-              <div className="border-b border-rule py-md">
+          <div className="etiqueta lg:col-span-4 lg:col-start-9">
+            <div className="flex items-start justify-between gap-md">
+              <h2 className="min-w-0 text-2xl"><TituloVivo texto={'Información de contacto'} /></h2>
+              <Image src="/img/marca/isotipo-azul.png" alt="" width={480} height={457} className="isotipo h-auto w-10 shrink-0" />
+            </div>
+            <dl className="mt-lg">
+              <div className="border-b-2 border-dashed border-rule py-md">
                 <dt className="text-sm text-muted">Email</dt>
                 <dd className="mt-2xs text-lg">
                   <a href={`mailto:${sitio.email}`} className={enlace}>
@@ -38,7 +47,7 @@ export default function Contacto() {
                   </a>
                 </dd>
               </div>
-              <div className="border-b border-rule py-md">
+              <div className="border-b-2 border-dashed border-rule py-md">
                 <dt className="text-sm text-muted">Teléfono</dt>
                 <dd className="mt-2xs text-lg">
                   <a href={sitio.telefonoHref} className={enlace}>
@@ -46,12 +55,12 @@ export default function Contacto() {
                   </a>
                 </dd>
               </div>
-              <div className="border-b border-rule py-md">
+              <div className="py-md">
                 <dt className="text-sm text-muted">Dirección</dt>
                 <dd className="mt-2xs text-lg text-ink">{sitio.direccion}</dd>
               </div>
             </dl>
-            <h3 className="mt-xl text-lg"><TituloVivo texto={'Síguenos en redes sociales'} /></h3>
+            <h3 className="mt-md text-lg"><TituloVivo texto={'Síguenos en redes sociales'} /></h3>
             <Redes className="mt-md text-ink" fondo="bg-paper-2" />
           </div>
         </div>
