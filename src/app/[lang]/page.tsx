@@ -81,7 +81,7 @@ export default async function Inicio(props: PageProps<'/[lang]'>) {
           <div className="mx-auto mt-2xl grid max-w-[64rem] gap-xl md:grid-cols-2 md:gap-2xl">
             {quienes.parrafos.map((p, i) => (
               <div key={p.slice(0, 24)} className="relative border-t-2 border-dashed border-rule pt-lg">
-                <h3 className={`text-xl ${i ? 'text-blau' : 'text-granate'}`}>{i ? t.enQueCreemos : t.quienesSomos}</h3>
+                <h3 className={`text-xl ${i ? 'text-blau' : 'text-granate'}`}><TituloVivo texto={i ? t.enQueCreemos : t.quienesSomos} /></h3>
                 <p className="mt-sm text-ink-2"><TextoVivo texto={p} /></p>
               </div>
             ))}

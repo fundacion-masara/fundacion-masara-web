@@ -49,11 +49,11 @@ export default async function QuienesSomos(props: PageProps<'/[lang]/quienes-som
           </div>
           <div className="mt-2xl grid gap-xl md:grid-cols-2 md:gap-2xl">
             <div className="border-t-2 border-dashed border-rule pt-lg">
-              <h2 className="text-2xl text-granate">{t.conQuien}</h2>
+              <h2 className="text-2xl text-granate"><TituloVivo texto={t.conQuien} /></h2>
               <p className="mt-sm text-ink-2"><TextoVivo texto={presentacion[1]} /></p>
             </div>
             <div className="border-t-2 border-dashed border-rule pt-lg">
-              <h2 className="text-2xl text-blau">{t.enQueCreemos}</h2>
+              <h2 className="text-2xl text-blau"><TituloVivo texto={t.enQueCreemos} /></h2>
               <p className="mt-sm text-ink-2"><TextoVivo texto={presentacion[2]} /></p>
             </div>
           </div>

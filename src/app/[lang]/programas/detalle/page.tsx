@@ -40,7 +40,7 @@ export default async function DetalleProgramas(props: PageProps<'/[lang]/program
           <div className="mt-2xl grid gap-xl md:grid-cols-2 md:gap-2xl">
             {introProgramas.parrafos.slice(1).map((p, i) => (
               <div key={p.slice(0, 24)} className="border-t-2 border-dashed border-rule pt-lg">
-                <h3 className={`text-2xl ${i ? 'text-blau' : 'text-granate'}`}>{i ? t.comoLoHacemos : t.enQueCreemos}</h3>
+                <h3 className={`text-2xl ${i ? 'text-blau' : 'text-granate'}`}><TituloVivo texto={i ? t.comoLoHacemos : t.enQueCreemos} /></h3>
                 <p className="mt-sm text-ink-2">
                   <TextoVivo texto={p} />
                 </p>
