@@ -1,24 +1,19 @@
 import Image from 'next/image'
-import Link from 'next/link'
-import { sitio } from '@/content/sitio'
+import Link from '@/components/enlace'
+import { navegacionPie as navEs, sitio } from '@/content/sitio'
+import { navegacionPie as navCa, textosSitio } from '@/content/ca/sitio'
+import { textos } from '@/content/textos'
+import type { Idioma } from '@/lib/idioma'
 import { Hilos } from './costura'
 import { Redes } from './redes'
-
-const secciones = [
-  { texto: 'Inicio', href: '/' },
-  { texto: 'Quiénes Somos', href: '/quienes-somos' },
-  { texto: 'Impacto', href: '/impacto' },
-  { texto: 'Programas', href: '/programas' },
-  { texto: 'Colabora', href: '/colabora' },
-  { texto: 'Actualidad', href: '/actualidad' },
-  { texto: 'Contacto', href: '/contacto' },
-]
 
 const enlace =
   'rounded-card text-ink-2 underline-offset-4 transition-colors hover:text-accent hover:underline active:text-granate focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus'
 
 /** Pie en mástil: el logo grande sobre los enlaces, la dirección y la línea legal. */
-export function Pie() {
+export function Pie({ lang }: { lang: Idioma }) {
+  const t = textos(lang).comun
+  const secciones = lang === 'ca' ? navCa : navEs
   return (
     <footer className="w-full bg-paper-2">
       <Hilos />
@@ -27,15 +22,15 @@ export function Pie() {
           <div className="lg:col-span-5">
             <Link
               href="/"
-              aria-label="Fundación Masara Karuna, inicio"
+              aria-label={t.inicioLogo}
               className="inline-block rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
             >
               <Image src="/img/marca/logo-footer.png" alt="" width={320} height={160} className="h-auto w-44 md:w-52" />
             </Link>
-            <p className="mt-md max-w-[34ch] text-ink-2">{sitio.lema}</p>
+            <p className="mt-md max-w-[34ch] text-ink-2">{lang === 'ca' ? textosSitio.lema : sitio.lema}</p>
           </div>
 
-          <nav aria-label="Secciones" className="lg:col-span-3">
+          <nav aria-label={t.secciones} className="lg:col-span-3">
             <ul className="grid grid-cols-2 gap-x-lg gap-y-xs">
               {secciones.map((e) => (
                 <li key={e.href}>
@@ -55,28 +50,28 @@ export function Pie() {
                 {sitio.email}
               </a>
             </address>
-            <Redes className="text-ink" fondo="bg-paper" />
+            <Redes className="text-ink" fondo="bg-paper" lang={lang} />
           </div>
         </div>
 
         {/* Los Objetivos de Desarrollo Sostenible, pequeños y centrados al pie */}
         <div className="mt-xl flex justify-center">
-          <Image src="/img/marca/ods.png" alt="Objetivos de Desarrollo Sostenible" width={260} height={90} className="h-auto w-14" />
+          <Image src="/img/marca/ods.png" alt={t.ods} width={260} height={90} className="h-auto w-14" />
         </div>
 
         <div className="mt-lg flex flex-col gap-md border-t border-rule pt-lg text-sm text-muted md:flex-row md:items-center md:justify-between">
           <p>
-            © {new Date().getFullYear()} {sitio.nombre}
+            © {new Date().getFullYear()} {lang === 'ca' ? 'Fundació Masara Karuna' : sitio.nombre}
           </p>
           <ul className="flex gap-lg">
             <li>
               <Link href="/legal" className={enlace}>
-                Aviso Legal
+                {t.avisoLegal}
               </Link>
             </li>
             <li>
               <Link href="/privacy" className={enlace}>
-                Política de Privacidad
+                {t.privacidad}
               </Link>
             </li>
           </ul>

@@ -1,4 +1,6 @@
 import { sitio } from '@/content/sitio'
+import { textos } from '@/content/textos'
+import type { Idioma } from '@/lib/idioma'
 
 const iconos = {
   instagram: (
@@ -14,7 +16,7 @@ const iconos = {
 
 const nombres = { instagram: 'Instagram', linkedin: 'LinkedIn', facebook: 'Facebook' }
 
-export function Redes({ className = '', fondo = 'bg-background' }: { className?: string; fondo?: string }) {
+export function Redes({ className = '', fondo = 'bg-background', lang = 'es' }: { className?: string; fondo?: string; lang?: Idioma }) {
   return (
     <ul className={`flex gap-4 ${className}`}>
       {(Object.keys(iconos) as (keyof typeof iconos)[]).map((red) => (
@@ -23,7 +25,7 @@ export function Redes({ className = '', fondo = 'bg-background' }: { className?:
             href={sitio.redes[red]}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${nombres[red]} de la Fundación`}
+            aria-label={`${nombres[red]} ${textos(lang).comun.redesDe}`}
             className={`grid size-11 place-items-center rounded-full transition-colors hover:bg-accent hover:text-accent-ink active:bg-granate focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${fondo}`}
           >
             <svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden="true">

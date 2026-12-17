@@ -1,10 +1,15 @@
 import type { CSSProperties } from 'react'
-import Link from 'next/link'
-import { introProgramas } from '@/content/programas'
+import Link from '@/components/enlace'
+import { introProgramas as introEs } from '@/content/programas'
+import { introProgramas as introCa } from '@/content/ca/programas'
+import { textos } from '@/content/textos'
+import type { Idioma } from '@/lib/idioma'
 import { TituloVivo } from '@/components/titulo-vivo'
 
 /** Bloque final de Programas: "Estamos en constante crecimiento". */
-export function Crecimiento() {
+export function Crecimiento({ lang }: { lang: Idioma }) {
+  const t = textos(lang).comun
+  const introProgramas = lang === 'ca' ? introCa : introEs
   return (
     <section
       className="acuarela w-full py-section-gap-s"
@@ -17,10 +22,10 @@ export function Crecimiento() {
         </div>
         <div className="flex flex-wrap gap-sm lg:col-span-5 lg:justify-end">
           <Link href="/contacto" className="boton">
-            Contactar
+            {t.contactar}
           </Link>
           <Link href="/colabora" className="boton boton--discreto">
-            Colaborar con Masara
+            {t.colaborarConMasara}
           </Link>
         </div>
       </div>

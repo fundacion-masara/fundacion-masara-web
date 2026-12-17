@@ -1,19 +1,35 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/enlace'
+import NextLink from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { ChevronDown, Menu, X } from 'lucide-react'
-import { navegacion } from '@/content/sitio'
+import { navegacion as navegacionEs } from '@/content/sitio'
+import { navegacion as navegacionCa } from '@/content/ca/sitio'
+import { textos } from '@/content/textos'
+import { useIdioma } from './idioma'
+import { sinIdioma } from '@/lib/idioma'
 
 export function Cabecera() {
-  const ruta = usePathname()
+  const ruta = sinIdioma(usePathname())
   return <CabeceraRuta key={ruta} ruta={ruta} />
 }
 
 function CabeceraRuta({ ruta }: { ruta: string }) {
   const [abierto, setAbierto] = useState(false)
+  const lang = useIdioma()
+  const t = textos(lang).comun
+  const navegacion = lang === 'ca' ? navegacionCa : navegacionEs
+  // La misma página en el otro idioma.
+  const otro = lang === 'ca' ? ruta : ruta === '/' ? '/ca' : `/ca${ruta}`
+  const otroLang = lang === 'ca' ? 'es' : 'ca'
+  const cambioIdioma = (clase: string) => (
+    <NextLink href={otro} hrefLang={otroLang} lang={otroLang} aria-label={t.otroIdiomaEtiqueta} className={clase} onClick={() => setAbierto(false)}>
+      {t.otroIdioma}
+    </NextLink>
+  )
 
   // Con el menú móvil abierto, la página de detrás no se desplaza; Escape lo cierra.
   useEffect(() => {
@@ -37,12 +53,12 @@ function CabeceraRuta({ ruta }: { ruta: string }) {
           <Link
             href="/"
             className="flex shrink-0 items-center rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
-            aria-label="Fundación Masara Karuna, inicio"
+            aria-label={t.inicioLogo}
           >
             <Image src="/img/marca/logo.png" alt="" width={120} height={60} className="h-auto w-[104px]" priority />
           </Link>
 
-          <nav aria-label="Principal" className="hidden flex-1 items-center justify-end gap-3xs lg:flex">
+          <nav aria-label={t.principal} className="hidden flex-1 items-center justify-end gap-3xs lg:flex">
             {navegacion.map((item) =>
               item.hijos ? (
                 <div key={item.href} className="group relative">
@@ -76,8 +92,9 @@ function CabeceraRuta({ ruta }: { ruta: string }) {
                 </Link>
               ),
             )}
+            {cambioIdioma('enlace-nav ml-xs')}
             <Link href="/donaciones" className="boton ml-md">
-              Dona
+              {t.dona}
             </Link>
           </nav>
 
@@ -87,7 +104,7 @@ function CabeceraRuta({ ruta }: { ruta: string }) {
             className="enlace-nav lg:hidden"
             aria-expanded={abierto}
             aria-controls="menu-movil"
-            aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'}
+            aria-label={abierto ? t.cerrarMenu : t.abrirMenu}
           >
             {abierto ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
           </button>
@@ -97,7 +114,7 @@ function CabeceraRuta({ ruta }: { ruta: string }) {
       {abierto && (
         <nav
           id="menu-movil"
-          aria-label="Principal"
+          aria-label={t.principal}
           className="max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-rule bg-paper lg:hidden"
         >
           <ul className="container flex flex-col gap-3xs py-md">
@@ -124,9 +141,10 @@ function CabeceraRuta({ ruta }: { ruta: string }) {
                 )}
               </li>
             ))}
+            <li>{cambioIdioma('enlace-nav w-full text-lg')}</li>
             <li className="pt-sm">
               <Link href="/donaciones" onClick={() => setAbierto(false)} className="boton w-full justify-center">
-                Dona
+                {t.dona}
               </Link>
             </li>
           </ul>

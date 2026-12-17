@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next'
 import { noticias } from './src/content/noticias'
+import { programas } from './src/content/programas'
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -30,10 +31,13 @@ const nextConfig: NextConfig = {
       destination: n.publicada ? `/actualidad/${n.slug}` : '/actualidad',
       permanent: true,
     }))
+    const conocidos = ['detalle', 'weaving-futures', ...programas.map((p) => p.slug)].join('$|')
     return [
       ...deNoticias,
-      // "/programas/:id" se redirige en la propia página, aquí ":id" sería un parámetro.
       { source: '/programas/weaving-futures', destination: '/programas/detalle', permanent: true },
+      // Las direcciones viejas de Wix (/programas/<id>) y los programas ocultos van a la lista de programas.
+      { source: `/programas/:id((?!${conocidos}$).+)`, destination: '/programas', permanent: true },
+      { source: `/ca/programas/:id((?!${conocidos}$).+)`, destination: '/ca/programas', permanent: true },
     ]
   },
 }

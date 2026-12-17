@@ -1,6 +1,8 @@
 'use client'
 
 import { useId, useState } from 'react'
+import { textos } from '@/content/textos'
+import { useIdioma } from './idioma'
 
 /**
  * Calculadora orientativa de la deducción por donar (particulares, IRPF, Ley 49/2002):
@@ -19,6 +21,8 @@ const euros = (n: number) =>
 export function CalculadoraFiscal() {
   const id = useId()
   const [importe, setImporte] = useState(100)
+  const lang = useIdioma()
+  const t = textos(lang).calculadora
   const [fiel, setFiel] = useState(false)
 
   const deduccion = Math.min(importe, TRAMO) * PRIMER_TRAMO + Math.max(importe - TRAMO, 0) * (fiel ? RESTO_FIEL : RESTO)
@@ -28,7 +32,7 @@ export function CalculadoraFiscal() {
   return (
     <div className="calculadora">
       <label htmlFor={`${id}-importe`} className="block font-bold text-ink">
-        Si donas al año
+        {t.siDonas}
       </label>
       <div className="mt-sm flex items-baseline gap-sm">
         <input
@@ -50,7 +54,7 @@ export function CalculadoraFiscal() {
         step={10}
         value={Math.min(importe, 1000)}
         onChange={(e) => setImporte(Number(e.target.value))}
-        aria-label="Importe de la donación"
+        aria-label={t.importe}
         className="calculadora-barra mt-md w-full"
       />
 
@@ -60,21 +64,21 @@ export function CalculadoraFiscal() {
       </div>
       <dl className="mt-md grid grid-cols-2 gap-md" aria-live="polite">
         <div>
-          <dt className="text-sm text-ink-2">Te devuelve Hacienda</dt>
+          <dt className="text-sm text-ink-2">{t.devuelve}</dt>
           <dd className="font-display text-3xl text-verde-oscuro">{euros(deduccion)}</dd>
         </div>
         <div>
-          <dt className="text-sm text-ink-2">Te cuesta de verdad</dt>
+          <dt className="text-sm text-ink-2">{t.cuesta}</dt>
           <dd className="font-display text-3xl text-accent">{euros(coste)}</dd>
         </div>
       </dl>
 
       <label className="mt-lg flex items-start gap-sm text-sm text-ink-2">
         <input type="checkbox" checked={fiel} onChange={(e) => setFiel(e.target.checked)} className="mt-1 size-4 accent-accent" />
-        Ya doné a la Fundación los dos años anteriores, con la misma cantidad o más
+        {t.fiel}
       </label>
       <p className="mt-md text-sm text-muted">
-        Cálculo orientativo para particulares (IRPF). Depende de tu situación: confírmalo con tu asesor fiscal.
+        {t.aviso}
       </p>
     </div>
   )

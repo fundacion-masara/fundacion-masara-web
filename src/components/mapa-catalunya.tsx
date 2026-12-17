@@ -1,5 +1,7 @@
 'use client'
 
+import { textos } from '@/content/textos'
+import { useIdioma } from './idioma'
 import { useState } from 'react'
 
 type Lugar = { nombre: string; texto: string; lon: number; lat: number }
@@ -29,13 +31,14 @@ const etiquetas: Record<string, { dx: number; dy: number; ancla: 'start' | 'end'
 const radios: Record<string, number> = { Badalona: 46, 'Santa Coloma de Gramenet': 46, Barcelona: 50, Terrassa: 50, Girona: 56 }
 
 export function MapaCatalunya({ lugares }: { lugares: Lugar[] }) {
+  const tx = textos(useIdioma()).impacto
   const [activo, setActivo] = useState<string | null>(null)
 
   return (
     <div className="grid items-center gap-2xl lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
       {/* El mapa se acerca a la zona donde trabaja la Fundación (Barcelona y Girona);
           en la esquina, Cataluña entera con el recuadro de la zona ampliada. */}
-      <svg viewBox="170 60 340 330" role="img" aria-label="Mapa de la zona de Barcelona y Girona, en Cataluña, con las cinco ciudades donde trabaja la Fundación" className="mapa h-auto w-full overflow-hidden">
+      <svg viewBox="170 60 340 330" role="img" aria-label={tx.mapa} className="mapa h-auto w-full overflow-hidden">
         <path d={trazo} className="mapa-tierra" />
         {lugares.map((l) => {
           const cx = x(l.lon)

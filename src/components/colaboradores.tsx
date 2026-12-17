@@ -1,7 +1,9 @@
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/enlace'
 import { colaboradores } from '@/content/sitio'
 import { TituloVivo } from '@/components/titulo-vivo'
+import { textos } from '@/content/textos'
+import type { Idioma } from '@/lib/idioma'
 
 /**
  * Los logos reales de las entidades que colaboran con la Fundación, en una cinta
@@ -44,18 +46,19 @@ function Logos({ copia = false }: { copia?: boolean }) {
   )
 }
 
-export function Colaboradores() {
+export function Colaboradores({ lang }: { lang: Idioma }) {
+  const t = textos(lang).comun
   return (
     <section id="colaboradores" className="w-full border-t border-rule bg-paper py-section-gap-s">
       <div className="container flex flex-wrap items-end justify-between gap-md">
-        <h2 className="text-section"><TituloVivo texto={'Nuestros Colaboradores'} /></h2>
+        <h2 className="text-section"><TituloVivo texto={t.colaboradores} /></h2>
         <p className="text-ink-2">
-          ¿Quieres colaborar con nosotros?{' '}
+          {t.quieresColaborar}{' '}
           <Link
             href="/contacto"
             className="rounded-card text-accent underline underline-offset-4 hover:text-granate active:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
-            Ponte en contacto
+            {t.ponteEnContacto}
           </Link>
         </p>
       </div>

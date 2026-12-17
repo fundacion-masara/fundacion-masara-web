@@ -26,9 +26,22 @@ Los textos y datos están separados del diseño. Un cambio de contenido se hace 
 | Noticias de Actualidad | `src/content/noticias.ts` |
 | Colabora | `src/content/colabora.ts` |
 | Donaciones y preguntas frecuentes | `src/content/donaciones.ts` |
-| Aviso legal y privacidad | `src/app/legal/page.tsx`, `src/app/privacy/page.tsx` |
+| Textos fijos del diseño (botones, títulos de apartado), en los dos idiomas | `src/content/textos.ts` |
+| Versión en catalán de cada fichero de contenido | `src/content/ca/` (mismo nombre que el castellano) |
+| Páginas (diseño) | `src/app/[lang]/` |
+| Aviso legal y privacidad | `src/app/[lang]/legal/page.tsx`, `src/app/[lang]/privacy/page.tsx` |
 | Imágenes | `public/img/<sección>/` |
 | Colores y tipografía | `src/app/globals.css` |
+
+## Dos idiomas: castellano y catalán
+
+La web está en castellano (fundacionmasara.org/impacto) y en catalán (fundacionmasara.org/ca/impacto). El botón «Català / Castellano» del menú lleva a la misma página en el otro idioma.
+
+- **Si cambias un texto, cámbialo en los dos idiomas**: en `src/content/<fichero>.ts` y en `src/content/ca/<fichero>.ts`, o en las dos mitades de `src/content/textos.ts`. Si no sabes la traducción, avisa en vez de dejar el catalán desfasado.
+- Una noticia o un programa nuevo se añade en los dos ficheros, con el mismo `slug`.
+- Los nombres de programas («Escuela de Oficios Creativos», «Tejiendo Futuros», «Aula Masara»…) no se traducen.
+- El aviso legal y la privacidad solo están en castellano; en catalán se muestran con un aviso.
+- Los enlaces internos se escriben sin `/ca` (`href="/colabora"`): el componente de enlace lo añade solo en las páginas en catalán.
 
 ## Reglas
 
