@@ -7,7 +7,7 @@ import { sitio } from '@/content/sitio'
 
 export const metadata: Metadata = {
   title: 'Dona',
-  description: `${d.subtitulo} Dona por Bizum o transferencia a la Fundación Masara Karuna.`,
+  description: `${d.subtitulo} Dona por Bizum a la Fundación Masara Karuna.`,
 }
 
 // Resalta el porcentaje o el tramo que encabeza cada ventaja fiscal.
@@ -51,17 +51,15 @@ export default function Donaciones() {
             <a href="#bizum" className="boton">
               Dona por Bizum
             </a>
-            <a href="#transferencia" className="boton boton--discreto">
-              Transferencia bancaria
-            </a>
           </div>
         </div>
       </section>
 
-      {/* Bizum y transferencia, lado a lado */}
+      {/* Bizum: el número grande y las notas al lado (la Fundación solo recibe donaciones por Bizum) */}
       <section className="w-full py-section-gap-s">
-        <div className="container grid gap-2xl lg:grid-cols-2">
-          <div id="bizum" className="scroll-mt-24 border-t-4 border-terracota pt-lg">
+        <div className="container">
+          <div id="bizum" className="grid scroll-mt-24 gap-2xl border-t-4 border-terracota pt-lg lg:grid-cols-2">
+            <div>
             <h2 className="text-3xl">{d.bizum.titulo}</h2>
             <p className="mt-sm text-ink-2">{d.bizum.texto}</p>
             {sitio.bizumConfirmado ? (
@@ -84,40 +82,13 @@ export default function Donaciones() {
                 y confirma los datos de pago.
               </p>
             )}
-            <div className="mt-xl flex flex-col gap-md">
+            </div>
+            <div className="flex flex-col gap-md lg:pt-sm">
               <Nota titulo="Ventajas">{d.bizum.ventajas}</Nota>
               <Nota titulo="Consejo">{d.bizum.consejo}</Nota>
             </div>
           </div>
 
-          <div id="transferencia" className="scroll-mt-24 border-t-4 border-verde pt-lg">
-            <h2 className="text-3xl">{d.transferencia.titulo}</h2>
-            <p className="mt-sm text-ink-2">{d.transferencia.texto}</p>
-            {sitio.iban ? (
-              <div className="mt-lg">
-                <p className="text-sm text-muted">IBAN</p>
-                <div className="mt-2xs flex items-center gap-sm">
-                  <p className="break-all font-display text-2xl font-bold text-verde-oscuro">{sitio.iban}</p>
-                  <Copiar valor={sitio.iban} etiqueta="IBAN" />
-                </div>
-              </div>
-            ) : (
-              <p className="mt-lg text-ink">
-                Solicita los datos bancarios a{' '}
-                <a href={`mailto:${sitio.email}`} className={enlace}>
-                  {sitio.email}
-                </a>{' '}
-                antes de realizar la transferencia.
-              </p>
-            )}
-            <dl className="mt-lg border-t border-rule pt-md">
-              <dt className="text-sm text-muted">Beneficiario</dt>
-              <dd className="mt-2xs font-bold text-ink">{sitio.beneficiario}</dd>
-            </dl>
-            <div className="mt-xl">
-              <Nota titulo="Importante">{d.transferencia.importante}</Nota>
-            </div>
-          </div>
         </div>
       </section>
 

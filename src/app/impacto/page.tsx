@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { CabeceraPagina } from '@/components/cabecera-pagina'
 import { Colaboradores } from '@/components/colaboradores'
+import { Contador } from '@/components/contador'
 import { IconoImpacto } from '@/components/icono-impacto'
 import { Revelar } from '@/components/revelar'
 import { impacto } from '@/content/impacto'
@@ -35,7 +36,7 @@ export default function Impacto() {
               <div key={c.texto} className="flex flex-col-reverse justify-end gap-xs border-b border-rule py-xl pr-md">
                 <dt className="text-ink-2">{c.texto}</dt>
                 <dd className={`flex items-center gap-sm font-display text-display-s font-bold leading-none tabular-nums ${coloresCifras[i % coloresCifras.length]}`}>
-                  {c.valor}
+                  <Contador valor={c.valor} />
                   <IconoImpacto tipo={c.icono} className="size-8 shrink-0 opacity-80" />
                 </dd>
               </div>

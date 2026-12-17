@@ -10,6 +10,7 @@ export const donaciones = {
     consejo:
       'Si quieres justificante de tu donación, escribe a la Fundación después de enviarla.',
   },
+  // Sin uso desde diciembre 2026: la Fundación solo recibe donaciones por Bizum.
   transferencia: {
     titulo: 'Transferencia Bancaria',
     texto: 'Si prefieres donar por transferencia bancaria, solicita los datos de la cuenta a la Fundación.',
@@ -39,7 +40,7 @@ export const donaciones = {
     },
     {
       pregunta: '¿Puedo cambiar mi donación mensual?',
-      respuesta: 'La web no dispone de cuenta de usuario ni gestiona cobros mensuales. Si has programado una transferencia periódica, puedes modificarla desde tu banco.',
+      respuesta: 'La web no dispone de cuenta de usuario ni gestiona cobros mensuales. Cada donación por Bizum se hace desde tu aplicación del banco.',
     },
     {
       pregunta: '¿Recibiré un recibo?',
@@ -48,7 +49,7 @@ export const donaciones = {
     {
       pregunta: '¿Qué métodos de pago aceptan?',
       respuesta:
-        'Puedes consultar con la Fundación cómo colaborar por transferencia o Bizum. Esta web no permite pagar con tarjeta.',
+        'Puedes donar por Bizum. Esta web no permite pagar con tarjeta.',
     },
   ],
 }

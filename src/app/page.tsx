@@ -73,7 +73,7 @@ export default function Inicio() {
       {/* La frase de la Fundación, a pincel, junto al isotipo de las dos figuras de la mano */}
       <section className="w-full bg-paper-2 py-section-gap-s">
         <div className="container grid items-center gap-xl md:grid-cols-[auto_minmax(0,1fr)] md:gap-2xl">
-          <Image src="/img/marca/isotipo-rojo.png" alt="" width={480} height={457} className="h-auto w-32 md:w-48" />
+          <Image src="/img/marca/isotipo-rojo.png" alt="" width={480} height={457} className="h-auto w-32 md:w-48 isotipo" />
           <blockquote>
             <p className="mano max-w-[22ch] text-[clamp(2.75rem,5vw+1rem,5.5rem)] leading-[1] text-granate">“{quienes.cita}”</p>
           </blockquote>
@@ -160,7 +160,7 @@ export default function Inicio() {
         </div>
       </section>
 
-      {/* Apoya nuestra misión: el Bizum grande, la transferencia al lado */}
+      {/* Apoya nuestra misión: el número de Bizum, grande */}
       <section className="w-full bg-ink py-section-gap-s text-paper">
         <div className="container grid gap-2xl lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-5">
@@ -170,19 +170,14 @@ export default function Inicio() {
           <div className="grid gap-xl sm:grid-cols-2 lg:col-span-7">
             <div className="border-t border-paper/25 pt-md">
               <h3 className="text-paper">Bizum</h3>
-              <p className="mt-xs font-display text-3xl font-bold text-groc">
+              <p className="mt-xs font-display text-display-s leading-none text-groc">
                 {sitio.bizum.replace('+34 ', '')}
               </p>
               <p className="mt-xs text-sm text-paper-3">A nombre de la Fundación Masara</p>
             </div>
-            <div className="border-t border-paper/25 pt-md">
-              <h3 className="text-paper">Transferencia bancaria</h3>
-              <p className="mt-xs text-paper-3">Realiza una transferencia directa a nuestra cuenta.</p>
-              <p className="mt-xs text-sm text-paper-3">Contacta con nosotros para los datos</p>
-            </div>
             <Link
               href="/donaciones"
-              className="boton boton--claro justify-self-start sm:col-span-2"
+              className="boton boton--claro justify-self-start self-end"
             >
               Donar ahora
             </Link>

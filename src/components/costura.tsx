@@ -1,3 +1,5 @@
+import { HiloVivo } from './hilo-vivo'
+
 /**
  * Detalles "de costura" de la marca Masara: el hilo con puntadas y las cruces de punto de cruz
  * que aparecen en sus acuarelas. Son decorativos: los lectores de pantalla los ignoran.
@@ -20,7 +22,21 @@ export function Cruz({ className = '' }: { className?: string }) {
 export function Hilo({ className = '' }: { className?: string }) {
   return (
     <div className={`container ${className}`} aria-hidden="true">
+      <HiloVivo>
       <svg viewBox="0 0 1200 80" preserveAspectRatio="none" className="h-14 w-full overflow-visible md:h-20">
+        <defs>
+          {/* Se "cose" de izquierda a derecha: la máscara se dibuja al entrar en pantalla. */}
+          <mask id="hilo-mascara" maskUnits="userSpaceOnUse" x="-10" y="-10" width="1220" height="100">
+            <path
+              className="hilo-trazo"
+              d="M2 52 C 160 8, 300 78, 470 40 S 760 6, 900 44 S 1110 70, 1198 22"
+              fill="none"
+              stroke="white"
+              strokeWidth="12"
+              pathLength="1"
+            />
+          </mask>
+        </defs>
         <path
           d="M2 52 C 160 8, 300 78, 470 40 S 760 6, 900 44 S 1110 70, 1198 22"
           fill="none"
@@ -29,12 +45,14 @@ export function Hilo({ className = '' }: { className?: string }) {
           strokeLinecap="round"
           strokeDasharray="14 10"
           vectorEffect="non-scaling-stroke"
+          mask="url(#hilo-mascara)"
         />
       </svg>
       <div className="relative -mt-14 h-14 md:-mt-20 md:h-20">
-        <Cruz className="absolute left-[18%] top-[18%] size-5 text-granate md:size-6" />
-        <Cruz className="absolute left-[71%] top-[52%] size-4 rotate-12 text-granate md:size-5" />
+        <Cruz className="cruz-hilo absolute left-[18%] top-[18%] size-5 text-granate md:size-6" />
+        <Cruz className="cruz-hilo absolute left-[71%] top-[52%] size-4 rotate-12 text-granate md:size-5" />
       </div>
+      </HiloVivo>
     </div>
   )
 }

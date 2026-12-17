@@ -31,7 +31,7 @@ export function Pie() {
               className="inline-block rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
             >
               <span className="flex items-center gap-lg">
-                <Image src="/img/marca/isotipo-azul.png" alt="" width={480} height={457} className="h-auto w-20 md:w-24" />
+                <Image src="/img/marca/isotipo-azul.png" alt="" width={480} height={457} className="h-auto w-20 md:w-24 isotipo" />
                 <Image src="/img/marca/logo-footer.png" alt="" width={320} height={160} className="h-auto w-48 md:w-60" />
               </span>
             </Link>

@@ -310,3 +310,81 @@ body {
     display: none;
   }
 }
+
+/* ——— Detalles interactivos ——— */
+
+/* Letras de los títulos: saltan un poco al pasar el ratón por encima, cada una a su aire. */
+.rotulo .letra {
+  display: inline-block;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.rotulo .letra:hover {
+  transform: translateY(-0.12em) rotate(-4deg);
+}
+.rotulo .letra:nth-child(even):hover {
+  transform: translateY(-0.12em) rotate(5deg);
+}
+
+/* Fotos cosidas: se enderezan y se acercan un poco al pasar el ratón. */
+figure:has(> .foto--cosida) {
+  transition:
+    rotate var(--dur-long) var(--ease-out),
+    scale var(--dur-long) var(--ease-out);
+}
+figure:has(> .foto--cosida):hover {
+  rotate: 0deg;
+  scale: 1.01;
+}
+
+/* Isotipo: las dos figuras se balancean de la mano. */
+.isotipo {
+  transform-origin: 50% 90%;
+  transition: transform var(--dur-long) var(--ease-out);
+}
+.isotipo:hover {
+  animation: balanceo 1.6s var(--ease-out) infinite alternate;
+}
+@keyframes balanceo {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+/* Hilo: se cose de izquierda a derecha al aparecer; las cruces aparecen después. Sin JS se ve entero. */
+.js .hilo-vivo .hilo-trazo {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.8s var(--ease-out);
+}
+.js .hilo-vivo.is-in .hilo-trazo {
+  stroke-dashoffset: 0;
+}
+.js .hilo-vivo .cruz-hilo {
+  opacity: 0;
+  transition: opacity var(--dur-long) var(--ease-out) 1.2s;
+}
+.js .hilo-vivo.is-in .cruz-hilo {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotulo .letra,
+  figure:has(> .foto--cosida),
+  .isotipo {
+    transition: none;
+    animation: none !important;
+    transform: none !important;
+    scale: none !important;
+  }
+  .js .hilo-vivo .hilo-trazo {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .js .hilo-vivo .cruz-hilo {
+    opacity: 1;
+    transition: none;
+  }
+}

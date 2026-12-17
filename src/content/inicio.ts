@@ -75,6 +75,6 @@ export const inicio = {
   },
   apoya: {
     titulo: 'Apoya nuestra misión',
-    subtitulo: 'Tu donación es un acto de amor que transforma vidas. Elige la forma que mejor se adapte a ti.',
+    subtitulo: 'Tu donación es un acto de amor que transforma vidas.',
   },
 }

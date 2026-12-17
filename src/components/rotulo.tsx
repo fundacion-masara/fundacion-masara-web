@@ -8,13 +8,13 @@ const colores = ['text-terracota', 'text-ink', 'text-verde-oscuro', 'text-granat
 export function Rotulo({ texto, className = '' }: { texto: string; className?: string }) {
   let n = 0
   return (
-    <span className={className}>
+    <span className={`rotulo ${className}`}>
         {texto.split(' ').map((palabra, i) => (
           <span key={i} className="inline-block whitespace-nowrap">
             {[...palabra].map((letra, j) => {
               const color = /[\p{L}\p{N}]/u.test(letra) ? colores[(n++ * 7 + texto.length) % colores.length] : 'text-ink'
               return (
-                <span key={j} className={color}>
+                <span key={j} className={`letra ${color}`}>
                   {letra}
                 </span>
               )
