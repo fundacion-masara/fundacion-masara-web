@@ -59,17 +59,15 @@ export function Pie() {
               </a>
             </address>
             <Redes className="text-ink" fondo="bg-paper" />
-            <Image
-              src="/img/marca/ods.png"
-              alt="Objetivos de Desarrollo Sostenible"
-              width={260}
-              height={90}
-              className="mt-md h-auto w-52"
-            />
           </div>
         </div>
 
-        <div className="mt-2xl flex flex-col gap-md border-t border-rule pt-lg text-sm text-muted md:flex-row md:items-center md:justify-between">
+        {/* Los Objetivos de Desarrollo Sostenible, pequeños y centrados al pie */}
+        <div className="mt-2xl flex justify-center">
+          <Image src="/img/marca/ods.png" alt="Objetivos de Desarrollo Sostenible" width={260} height={90} className="h-auto w-24" />
+        </div>
+
+        <div className="mt-xl flex flex-col gap-md border-t border-rule pt-lg text-sm text-muted md:flex-row md:items-center md:justify-between">
           <p>
             © {new Date().getFullYear()} {sitio.nombre}
           </p>
