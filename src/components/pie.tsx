@@ -22,7 +22,7 @@ export function Pie() {
   return (
     <footer className="w-full bg-paper-2">
       <Hilos />
-      <div className="container py-3xl">
+      <div className="container pb-xl pt-2xl">
         <div className="grid gap-2xl lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Link
@@ -30,16 +30,13 @@ export function Pie() {
               aria-label="Fundación Masara Karuna, inicio"
               className="inline-block rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
             >
-              <span className="flex items-center gap-lg">
-                <Image src="/img/marca/isotipo-azul.png" alt="" width={480} height={457} className="h-auto w-20 md:w-24 isotipo" />
-                <Image src="/img/marca/logo-footer.png" alt="" width={320} height={160} className="h-auto w-48 md:w-60" />
-              </span>
+              <Image src="/img/marca/logo-footer.png" alt="" width={320} height={160} className="h-auto w-44 md:w-52" />
             </Link>
-            <p className="mt-lg max-w-[34ch] text-lead text-ink-2">{sitio.lema}</p>
+            <p className="mt-md max-w-[34ch] text-ink-2">{sitio.lema}</p>
           </div>
 
           <nav aria-label="Secciones" className="lg:col-span-3">
-            <ul className="flex flex-col gap-sm">
+            <ul className="grid grid-cols-2 gap-x-lg gap-y-xs">
               {secciones.map((e) => (
                 <li key={e.href}>
                   <Link href={e.href} className={enlace}>
@@ -63,11 +60,11 @@ export function Pie() {
         </div>
 
         {/* Los Objetivos de Desarrollo Sostenible, pequeños y centrados al pie */}
-        <div className="mt-2xl flex justify-center">
-          <Image src="/img/marca/ods.png" alt="Objetivos de Desarrollo Sostenible" width={260} height={90} className="h-auto w-24" />
+        <div className="mt-xl flex justify-center">
+          <Image src="/img/marca/ods.png" alt="Objetivos de Desarrollo Sostenible" width={260} height={90} className="h-auto w-14" />
         </div>
 
-        <div className="mt-xl flex flex-col gap-md border-t border-rule pt-lg text-sm text-muted md:flex-row md:items-center md:justify-between">
+        <div className="mt-lg flex flex-col gap-md border-t border-rule pt-lg text-sm text-muted md:flex-row md:items-center md:justify-between">
           <p>
             © {new Date().getFullYear()} {sitio.nombre}
           </p>
