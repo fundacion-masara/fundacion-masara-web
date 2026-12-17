@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Colaboradores } from '@/components/colaboradores'
 import { Copiar } from '@/components/copiar'
-import { Hilo, NotaMano } from '@/components/costura'
+import { Cruz, Hilo, NotaMano } from '@/components/costura'
 import { Rotulo } from '@/components/rotulo'
 import { inicio } from '@/content/inicio'
 import { sitio } from '@/content/sitio'
@@ -11,7 +11,7 @@ import { TextoVivo, TituloVivo } from '@/components/titulo-vivo'
 
 // Colores de la marca para identificar cada línea y cada eje (los del logo).
 const mitades = ['bg-granate', 'bg-blau']
-const ejes = ['text-blau', 'text-verde-oscuro', 'text-granate']
+const botones = ['boton-coser--rojo', 'boton-coser--azul', 'boton-coser--verde']
 
 export default function Inicio() {
   const { hero, quienes, modeloDual, innovacion, seParte, apoya } = inicio
@@ -134,41 +134,53 @@ export default function Inicio() {
         </div>
       </section>
 
-      {/* Innovación social: franja de papel tostado con los tres ejes */}
-      <section className="w-full bg-paper-2 py-section-gap-s">
-        <div className="container grid gap-2xl lg:grid-cols-12">
-          <div className="lg:col-span-5">
+      {/* Innovación social: los tres ejes como tres grandes botones de coser, que giran al señalarlos */}
+      <section className="w-full bg-paper-2 py-section-gap">
+        <div className="container">
+          <div className="flex max-w-[48rem] flex-col gap-md">
             <h2><TituloVivo texto={innovacion.titulo} /></h2>
-            <p className="mt-lg text-ink-2">{innovacion.texto}</p>
+            <p className="lead text-ink-2">
+              <TextoVivo texto={innovacion.texto} />
+            </p>
           </div>
-          <dl className="flex flex-col divide-y divide-rule border-y border-rule lg:col-span-6 lg:col-start-7">
+          <ul className="mt-2xl grid gap-2xl sm:grid-cols-3">
             {innovacion.ejes.map((e, i) => (
-              <div key={e.nombre} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-lg gap-y-2xs py-lg">
-                <Image src={e.icono} alt="" width={32} height={32} className="row-span-2 mt-2xs size-8 object-contain" />
-                <dt className={`font-subtitulo text-title font-bold ${ejes[i]}`}>{e.nombre}</dt>
-                <dd className="text-ink-2">{e.texto}</dd>
-              </div>
+              <li key={e.nombre} tabIndex={0} className="boton-coser-grupo flex flex-col items-center text-center outline-none">
+                <span className={`boton-coser ${botones[i % botones.length]}`} aria-hidden="true">
+                  <span className="boton-coser-agujeros">
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                </span>
+                <h3 className="mt-lg text-3xl">
+                  <TituloVivo texto={e.nombre} />
+                </h3>
+                <p className="mt-xs max-w-[24ch] text-ink-2">{e.texto}</p>
+              </li>
             ))}
-          </dl>
+          </ul>
         </div>
       </section>
 
-      {/* Sé parte del cambio: cuatro maneras de sumarse, en filas */}
+      {/* Sé parte del cambio: las cuatro maneras de sumarse, como retales de colores */}
       <section className="w-full py-section-gap">
-        <div className="container grid gap-2xl lg:grid-cols-12">
-          <div className="lg:col-span-4">
+        <div className="container">
+          <div className="flex max-w-[48rem] flex-col gap-md">
             <h2><TituloVivo texto={seParte.titulo} /></h2>
-            <p className="mt-lg text-ink-2">{seParte.subtitulo}</p>
+            <p className="lead text-ink-2">{seParte.subtitulo}</p>
           </div>
-          <ul className="border-t border-rule lg:col-span-8">
-            {seParte.opciones.map((o) => (
-              <li key={o.titulo} className="border-b border-rule">
-                <Link
-                  href={o.href}
-                  className="group grid gap-xs rounded-card py-lg transition-colors hover:bg-paper-2 active:bg-paper-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-lg md:px-md"
-                >
-                  <span className="font-subtitulo text-title font-bold text-ink group-hover:text-accent">{o.titulo}</span>
-                  <span className="text-ink-2">{o.texto}</span>
+          <ul className="mt-2xl grid gap-lg sm:grid-cols-2 lg:grid-cols-4">
+            {seParte.opciones.map((o, i) => (
+              <li key={o.titulo} className="flex">
+                <Link href={o.href} className={`retal retal--abierto w-full ${['retal--granate', 'retal--verde', 'retal--azul', 'retal--rojo'][i % 4]}`}>
+                  <Cruz className="retal-cruz" />
+                  <span>
+                    <span className="retal-nombre block">{o.titulo}</span>
+                    <span className="retal-texto block">{o.texto}</span>
+                  </span>
+                  <span className="retal-ir">Ver cómo</span>
                 </Link>
               </li>
             ))}

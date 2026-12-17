@@ -709,3 +709,39 @@ li:nth-child(3n) > .nota-testimonio { --nota-giro: -0.4deg; }
   font-size: var(--text-sm);
 }
 .nota-cruz { color: var(--nota-color); }
+
+/* Innovación: botones de coser grandes, con sus cuatro agujeros y el borde marcado; giran al señalarlos. */
+.boton-coser {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 50%;
+  background: var(--boton-color);
+  box-shadow:
+    inset 0 0 0 10px color-mix(in oklab, var(--color-ink) 18%, var(--boton-color)),
+    0 14px 30px -18px color-mix(in oklab, var(--color-ink) 60%, transparent);
+  transition: rotate 700ms cubic-bezier(0.3, 1.3, 0.5, 1), translate 400ms ease;
+}
+.boton-coser-agujeros {
+  display: grid;
+  grid-template-columns: repeat(2, 1.1rem);
+  gap: 0.9rem;
+}
+.boton-coser-agujeros > span {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--color-paper-2);
+  box-shadow: inset 0 2px 3px color-mix(in oklab, var(--color-ink) 45%, transparent);
+}
+.boton-coser--rojo { --boton-color: var(--color-accent); }
+.boton-coser--azul { --boton-color: var(--color-blau); }
+.boton-coser--verde { --boton-color: var(--color-verde-oscuro); }
+.boton-coser-grupo:is(:hover, :focus-visible) .boton-coser { rotate: 180deg; translate: 0 -6px; }
+.boton-coser-grupo:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 6px; border-radius: var(--radius-card); }
+@media (prefers-reduced-motion: reduce) {
+  .boton-coser { transition: none; }
+  .boton-coser-grupo:is(:hover, :focus-visible) .boton-coser { rotate: none; translate: none; }
+}
