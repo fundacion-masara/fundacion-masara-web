@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Colaboradores } from '@/components/colaboradores'
 import { Copiar } from '@/components/copiar'
+import { Rotulo } from '@/components/rotulo'
 import { donaciones as d } from '@/content/donaciones'
 import { sitio } from '@/content/sitio'
 
@@ -42,9 +43,7 @@ export default function Donaciones() {
         <div className="container py-2xl lg:py-3xl">
           <h1 className="animate-aparecer max-w-[18ch]">
             {d.titulo.map((linea) => (
-              <span key={linea} className="block">
-                {linea}
-              </span>
+              <Rotulo key={linea} texto={linea} className="block" />
             ))}
           </h1>
           <p className="lead mt-lg text-ink-2">{d.subtitulo}</p>

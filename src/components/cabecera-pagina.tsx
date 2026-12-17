@@ -27,10 +27,10 @@ export function CabeceraPagina({
   children?: ReactNode
 }) {
   return (
-    <section className="w-full border-b border-rule">
+    <section className={`w-full ${foto ? 'border-b border-rule' : ''}`}>
       <div
-        className={`container grid gap-xl py-2xl lg:gap-2xl lg:py-3xl ${
-          foto ? 'lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:items-center' : ''
+        className={`container grid gap-xl ${
+          foto ? 'py-2xl lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:items-center lg:gap-2xl lg:py-3xl' : 'pb-lg pt-2xl lg:pt-3xl'
         }`}
       >
         <div className="animate-aparecer">

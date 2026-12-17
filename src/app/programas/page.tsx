@@ -17,7 +17,7 @@ export default function Programas() {
       <CabeceraPagina titulo={introProgramas.titulo} frase={introProgramas.subtitulo} />
 
       {/* Cada programa en una fila: número, nombre y resumen, y su foto */}
-      <section className="w-full flex-1 py-section-gap-s">
+      <section className="w-full flex-1 pb-section-gap-s pt-lg">
         <ul className="container">
           {programas.map((p, i) => (
             <li key={p.slug} className="border-b border-rule first:border-t">
@@ -25,7 +25,7 @@ export default function Programas() {
                 href={`/programas/detalle#${p.slug}`}
                 className="group grid gap-lg rounded-card py-xl transition-colors hover:bg-paper-2 active:bg-paper-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus md:grid-cols-[minmax(0,1fr)_minmax(0,6fr)_minmax(0,4fr)] md:items-center md:px-md"
               >
-                <span className={`mano text-5xl font-bold ${tono(i)}`}>{p.numero}</span>
+                <span className={`font-display text-5xl leading-none ${tono(i)}`}>{p.numero}</span>
                 <span className="flex flex-col gap-sm">
                   <span className="font-subtitulo text-2xl font-bold text-ink group-hover:text-accent">{p.nombre}</span>
                   <span className="text-sm text-muted">{p.etiquetas.replaceAll(' · ', ', ')}</span>

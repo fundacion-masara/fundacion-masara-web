@@ -20,7 +20,7 @@ export default function Actualidad() {
     <>
       <CabeceraPagina titulo="Actualidad" frase={subtitulo} />
 
-      <section className="w-full py-section-gap-s">
+      <section className="w-full pb-section-gap-s pt-lg">
         <div className="container">
           {/* La noticia más reciente, grande */}
           {principal && (

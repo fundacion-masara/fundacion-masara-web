@@ -17,7 +17,7 @@ export default function Contacto() {
     <>
       <CabeceraPagina titulo="Contacto" frase="Estamos aquí para escucharte. Escríbenos y te responderemos lo antes posible." />
 
-      <section className="w-full py-section-gap-s">
+      <section className="w-full border-t border-rule pb-section-gap-s pt-2xl">
         <div className="container grid gap-2xl lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="text-3xl">Envíanos un mensaje</h2>

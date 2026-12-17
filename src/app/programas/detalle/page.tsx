@@ -18,7 +18,7 @@ export default function DetalleProgramas() {
       <CabeceraPagina titulo={introProgramas.tituloDetalle} frase={introProgramas.subtituloDetalle} />
 
       {/* El poder de la transformación y los cuatro pilares */}
-      <section className="w-full py-section-gap">
+      <section className="w-full border-t border-rule pb-section-gap pt-2xl">
         <div className="container grid gap-2xl lg:grid-cols-12">
           <h2 className="lg:col-span-4">El Poder de la Transformación</h2>
           <div className="flex flex-col gap-md text-ink-2 lg:col-span-7 lg:col-start-6">
@@ -49,7 +49,7 @@ export default function DetalleProgramas() {
             <div className="container">
               <div className="grid items-center gap-xl lg:grid-cols-2 lg:gap-2xl">
                 <div className={invertido ? 'lg:order-2' : ''}>
-                  <p className={`mano text-5xl font-bold ${color}`}>{p.numero}</p>
+                  <p className={`font-display text-5xl leading-none ${color}`}>{p.numero}</p>
                   <h2 className="mt-sm">{p.nombre}</h2>
                   <p className="mt-lg max-w-[56ch] text-ink-2">{p.detalle}</p>
                   <ul className="lista-cruz mt-lg grid border-t border-rule sm:grid-cols-2">
