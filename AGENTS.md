@@ -34,7 +34,7 @@ Los textos y datos están separados del diseño. Un cambio de contenido se hace 
 
 - Cambia solo lo que se pide. No reescribas textos, no reordenes secciones ni "mejores" el diseño si no lo piden.
 - Mantén el estilo existente: colores del tema (`primary`, `secondary`, `groc`, `blau`, `destructive`, `foreground`, `background`), tipografía Helvetica, componentes de `src/components/`. Nada de colores sueltos en hexadecimal.
-- Noticia nueva: añádela en `src/content/noticias.ts` con `publicada: true`, un `slug` en minúsculas con guiones, fecha ISO y su imagen en `public/img/actualidad/`. Para ocultar una noticia, `publicada: false`; no la borres.
+- Noticia nueva: añádela en `src/content/noticias.ts` con `publicada: true`, un `slug` en minúsculas con guiones, fecha ISO y su imagen en `public/img/actualidad/`. Para ocultar una noticia, `publicada: false`; no la borres. Para ocultar un programa, `publicado: false` en `src/content/programas.ts`.
 - Persona nueva en el equipo o el patronato: foto en `public/img/equipo/` o `public/img/patronato/`, en JPG o WebP de menos de 500 KB (redúcela si es más grande).
 - Toda imagen lleva un `alt` que describa lo que se ve.
 - Nunca pongas claves, contraseñas ni tokens en el código. Las variables van en Vercel (ver `.env.example`).
