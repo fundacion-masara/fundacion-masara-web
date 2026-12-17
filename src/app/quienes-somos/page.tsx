@@ -69,7 +69,7 @@ export default function QuienesSomos() {
                       alt={`Retrato de ${p.nombre}`}
                       fill
                       sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                      className={`object-cover ${['Lina Hernández Pareja', 'Sonia Marín', 'Dina Burlis'].includes(p.nombre) ? 'object-top' : 'object-[50%_30%]'} ${['Alba del Cid Sainz', 'Lourdes Soriano Samper'].includes(p.nombre) ? '' : 'mix-blend-multiply'}`}
+                      className={`${p.nombre === 'Tatiana González Martínez' ? 'object-contain object-bottom p-5 pb-0' : `object-cover ${['Lina Hernández Pareja', 'Sonia Marín', 'Dina Burlis'].includes(p.nombre) ? 'object-top' : 'object-[50%_30%]'}`} ${['Alba del Cid Sainz', 'Lourdes Soriano Samper'].includes(p.nombre) ? '' : 'mix-blend-multiply'}`}
                     />
                   </div>
                   <div className="flex-1 border-t-2 border-foreground/20 bg-background p-4">
