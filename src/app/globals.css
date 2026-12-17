@@ -486,22 +486,20 @@ figure:has(> .foto--cosida):hover {
   .dual:has(.dual-mitad:hover) .dual-nudo { rotate: none; }
 }
 
-/* Títulos de sección: al pasar por encima, las letras toman los colores del logo, una tras otra. */
+/* Títulos de sección y testimonios: la letra (o palabra) que está bajo el cursor toma un color
+   del logo al instante y, al dejarla, se apaga despacio. Al recorrer el título se enciende y se
+   apaga en orden, como una estela. */
 .letra-viva {
   display: inline-block;
-  transition: color 220ms ease, translate 260ms cubic-bezier(0.3, 1.6, 0.5, 1);
-  transition-delay: calc(var(--i, 0) * 14ms);
-}
-:is(h2, h3, blockquote):hover .letra-viva {
-  color: var(--tono);
+  transition: color 900ms ease, translate 500ms ease;
 }
 .letra-viva:hover {
-  translate: 0 -0.12em;
-  transition-delay: 0ms;
+  color: var(--tono);
+  translate: 0 -0.1em;
+  transition: color 0ms, translate 120ms ease;
 }
 @media (prefers-reduced-motion: reduce) {
-  .letra-viva { transition: color 1ms; transition-delay: 0ms; }
-  .letra-viva:hover { translate: none; }
+  .letra-viva, .letra-viva:hover { transition: none; translate: none; }
 }
 
 /* Mapa de Cataluña en Impacto: al señalar una ciudad, su zona se marca en rojo. */
