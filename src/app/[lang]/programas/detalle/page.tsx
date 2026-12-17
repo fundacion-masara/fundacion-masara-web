@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { CabeceraPagina } from '@/components/cabecera-pagina'
@@ -22,33 +23,65 @@ export default async function DetalleProgramas(props: PageProps<'/[lang]/program
   const lang = await idiomaDe(props.params)
   const { introProgramas, programas } = lang === 'ca' ? ca : es
   const t = textos(lang).programas
+  // Los textos de la introducción partidos en frases (sin cambiar ni una palabra).
+  const frases = (texto: string) => texto.split(/(?<=\.)\s+/)
+  const [creencia, ...afirmaciones] = frases(introProgramas.parrafos[1])
+  const delComo = frases(introProgramas.parrafos[2])
+  const como = delComo.slice(0, -1).join(' ')
+  const comoFrase = delComo[delComo.length - 1]
   return (
     <>
       <CabeceraPagina titulo={introProgramas.tituloDetalle} frase={introProgramas.subtituloDetalle} />
 
-      {/* El poder de la transformación: la idea principal grande con el isotipo, la frase que lo resume
-          a pincel, y los cuatro pilares como retales de colores */}
-      <section className="w-full pb-section-gap pt-2xl">
+      {/* El poder de la transformación, en tres tiempos y con el texto de la Fundación tal cual:
+          1) la idea principal, grande, con el isotipo, sobre la acuarela de la marca;
+          2) en qué creemos: la primera frase y, debajo, sus tres afirmaciones como notas cosidas de colores;
+          3) cómo lo hacemos, cerrando con su última frase a pincel; y los cuatro pilares como retales. */}
+      <section
+        className="acuarela w-full py-section-gap"
+        style={{ '--acuarela': 'url(/img/acuarelas/calida.webp)', '--acuarela-op': 0.55 } as CSSProperties}
+      >
         <div className="container">
           <h2><TituloVivo texto={t.poder} /></h2>
           <div className="mt-xl grid items-center gap-xl md:grid-cols-[auto_minmax(0,1fr)] md:gap-2xl">
-            <Image src="/img/marca/isotipo-rojo.png" alt="" width={480} height={457} className="isotipo h-auto w-24 md:w-32" />
-            <p className="max-w-[44ch] font-subtitulo text-2xl leading-snug text-ink md:text-3xl">
+            <Image src="/img/marca/isotipo-rojo.png" alt="" width={480} height={457} className="isotipo h-auto w-24 md:w-36" />
+            <p className="max-w-[40ch] font-subtitulo text-2xl leading-snug text-ink md:text-3xl">
               <TextoVivo texto={introProgramas.parrafos[0]} />
             </p>
           </div>
-          <div className="mt-2xl grid gap-xl md:grid-cols-2 md:gap-2xl">
-            {introProgramas.parrafos.slice(1).map((p, i) => (
-              <div key={p.slice(0, 24)} className="border-t-2 border-dashed border-rule pt-lg">
-                <h3 className={`text-2xl ${i ? 'text-blau' : 'text-granate'}`}><TituloVivo texto={i ? t.comoLoHacemos : t.enQueCreemos} /></h3>
-                <p className="mt-sm text-ink-2">
-                  <TextoVivo texto={p} />
-                </p>
-              </div>
+        </div>
+      </section>
+
+      <section className="w-full py-section-gap">
+        <div className="container">
+          <h3 className="text-3xl text-granate"><TituloVivo texto={t.enQueCreemos} /></h3>
+          <p className="mt-md max-w-[52ch] text-lead text-ink-2">
+            <TextoVivo texto={creencia} />
+          </p>
+          <ul className="mt-2xl grid items-start gap-xl md:grid-cols-3">
+            {afirmaciones.map((a, k) => (
+              <Revelar as="li" key={a} retraso={k * 80}>
+                <div className={`nota-testimonio ${['nota--rojo', 'nota--azul', 'nota--verde'][k % 3]}`}>
+                  <Cruz className="nota-cruz size-6" />
+                  <p className="mt-sm font-subtitulo text-2xl leading-snug text-ink">
+                    <TextoVivo texto={a} />
+                  </p>
+                </div>
+              </Revelar>
             ))}
+          </ul>
+
+          <div className="mt-section-gap grid items-center gap-xl border-t-2 border-dashed border-rule pt-2xl lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-2xl">
+            <div>
+              <h3 className="text-3xl text-blau"><TituloVivo texto={t.comoLoHacemos} /></h3>
+              <p className="mt-md max-w-[44ch] text-ink-2">
+                <TextoVivo texto={como} />
+              </p>
+            </div>
+            <p className="mano text-[clamp(2rem,2.4vw+1rem,3.25rem)] leading-tight text-granate">{comoFrase}</p>
           </div>
-          <p className="mano mt-2xl text-center text-3xl text-granate">{t.frase}</p>
-          <h3 className="mt-2xl text-2xl"><TituloVivo texto={t.pilares} /></h3>
+
+          <h3 className="mt-section-gap text-2xl"><TituloVivo texto={t.pilares} /></h3>
           <ul className="mt-lg grid gap-lg sm:grid-cols-2 lg:grid-cols-4">
             {introProgramas.pilares.map((pi, i) => (
               <li key={pi.nombre} tabIndex={0} className={`retal ${['retal--rojo', 'retal--verde', 'retal--azul', 'retal--granate'][i % 4]}`}>
