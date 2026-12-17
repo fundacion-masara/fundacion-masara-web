@@ -32,7 +32,7 @@ export default function Impacto() {
       {/* Las cifras del año, grandes, en una rejilla de líneas finas */}
       <section id="cifras" className="w-full scroll-mt-24 py-section-gap">
         <div className="container">
-          <h2>Nuestro impacto en {impacto.anioCifras}</h2>
+          <h2><TituloVivo texto={`Nuestro impacto en ${impacto.anioCifras}`} /></h2>
           <dl className="mt-2xl grid grid-cols-2 border-t border-rule lg:grid-cols-4">
             {impacto.cifras.map((c, i) => (
               <div key={c.texto} className="flex flex-col-reverse justify-end gap-xs border-b border-rule py-xl pr-md">

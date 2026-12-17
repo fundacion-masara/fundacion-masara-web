@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { GaleriaCosida } from '@/components/galeria-cosida'
+import { TituloVivo } from '@/components/titulo-vivo'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { formatearFecha, noticiaPorSlug, noticiasPublicadas, type Bloque } from '@/content/noticias'
@@ -91,7 +92,7 @@ export default async function Noticia(props: PageProps<'/actualidad/[slug]'>) {
       {otras.length > 0 && (
         <section className="w-full border-t border-rule bg-paper-2 py-section-gap-s">
           <div className="container">
-            <h2 className="text-3xl">Ver más artículos</h2>
+            <h2 className="text-3xl"><TituloVivo texto={'Ver más artículos'} /></h2>
             <ul className="mt-xl grid gap-xl md:grid-cols-2">
               {otras.map((o) => (
                 <li key={o.slug}>
