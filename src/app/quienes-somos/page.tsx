@@ -5,6 +5,10 @@ import { Colaboradores } from '@/components/colaboradores'
 import { Revelar } from '@/components/revelar'
 import { equipo, patronato, quienesSomos, transparencia, valores } from '@/content/quienes-somos'
 import { TituloVivo } from '@/components/titulo-vivo'
+import { Cruz } from '@/components/costura'
+
+// Color de cada retal de valores (fondo y texto con contraste suficiente)
+const retales = ['retal--rojo', 'retal--verde', 'retal--azul', 'retal--granate', 'retal--amarillo', 'retal--tinta']
 
 export const metadata: Metadata = {
   title: 'Quiénes Somos',
@@ -15,7 +19,6 @@ export const metadata: Metadata = {
 const arriba = ['Lina Hernández Pareja', 'Sonia Marín', 'Dina Burlis', 'Tatiana González Martínez']
 const sinFundir = ['Alba del Cid Sainz', 'Lourdes Soriano Samper']
 // Los colores de la marca, rotando, para el número de cada valor.
-const tonos = ['text-terracota', 'text-verde-oscuro', 'text-blau', 'text-granate', 'text-verde-oscuro', 'text-blau']
 
 export default function QuienesSomos() {
   return (
@@ -38,11 +41,13 @@ export default function QuienesSomos() {
       <section id="valores" className="w-full bg-paper-2 py-section-gap">
         <div className="container">
           <h2><TituloVivo texto={'Nuestros Valores'} /></h2>
-          <ul className="mt-2xl grid border-t border-rule md:grid-cols-2 lg:grid-cols-3">
+          {/* Seis retales de colores cosidos; al señalarlos se enderezan y enseñan su texto */}
+          <ul className="mt-2xl grid gap-lg sm:grid-cols-2 lg:grid-cols-3">
             {valores.map((v, i) => (
-              <li key={v.nombre} className="border-b border-rule py-xl md:pr-xl">
-                <h3 className={`text-2xl ${tonos[i]}`}>{v.nombre}</h3>
-                <p className="mt-sm max-w-[38ch] text-ink-2">{v.texto}</p>
+              <li key={v.nombre} tabIndex={0} className={`retal ${retales[i % retales.length]}`}>
+                <Cruz className="retal-cruz" />
+                <h3 className="retal-nombre">{v.nombre}</h3>
+                <p className="retal-texto">{v.texto}</p>
               </li>
             ))}
           </ul>

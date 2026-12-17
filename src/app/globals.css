@@ -540,3 +540,73 @@ figure:has(> .foto--cosida):hover {
   .mapa-zona { scale: 1; }
   .mapa-fila.is-on { translate: none; }
 }
+
+/* Valores: retales de tela de colores, cosidos y algo torcidos. Al señalarlos se enderezan y enseñan su texto. */
+.retal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 15rem;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  border-radius: var(--radius-card);
+  background: var(--retal-fondo);
+  color: var(--retal-tinta);
+  rotate: var(--retal-giro, -1.2deg);
+  overflow: hidden;
+  outline: none;
+  transition: rotate 350ms cubic-bezier(0.3, 1.4, 0.5, 1), translate 350ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.retal:nth-child(even) { --retal-giro: 1.4deg; }
+.retal:nth-child(3n) { --retal-giro: -0.6deg; }
+.retal::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 2px dashed color-mix(in oklab, var(--retal-tinta) 50%, transparent);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.retal--rojo { --retal-fondo: var(--color-accent); --retal-tinta: var(--color-paper); }
+.retal--verde { --retal-fondo: var(--color-verde-oscuro); --retal-tinta: var(--color-paper); }
+.retal--azul { --retal-fondo: var(--color-blau); --retal-tinta: var(--color-paper); }
+.retal--granate { --retal-fondo: var(--color-granate); --retal-tinta: var(--color-paper); }
+.retal--amarillo { --retal-fondo: var(--color-groc); --retal-tinta: var(--color-ink); }
+.retal--tinta { --retal-fondo: var(--color-ink); --retal-tinta: var(--color-paper); }
+.retal-cruz {
+  position: absolute;
+  top: var(--spacing-lg);
+  right: var(--spacing-lg);
+  width: 1.75rem;
+  height: 1.75rem;
+  transition: rotate 400ms ease;
+}
+.retal-nombre {
+  color: inherit;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-3xl);
+  line-height: 1.05;
+  transition: translate 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.retal-texto {
+  margin-top: var(--spacing-sm);
+  color: inherit;
+  max-height: 0;
+  opacity: 0;
+  transition: opacity 300ms ease 60ms;
+}
+/* Con ratón: el texto aparece al señalar el retal */
+.retal:is(:hover, :focus-visible) { rotate: 0deg; translate: 0 -6px; }
+.retal:is(:hover, :focus-visible) .retal-cruz { rotate: 90deg; }
+.retal:is(:hover, :focus-visible) .retal-texto { max-height: none; opacity: 1; }
+.retal:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
+/* En pantallas táctiles, sin ratón, el texto se ve siempre */
+@media (hover: none) {
+  .retal-texto { max-height: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .retal, .retal-cruz, .retal-nombre, .retal-texto { transition: none; }
+  .retal { rotate: none; }
+  .retal:is(:hover, :focus-visible) { translate: none; }
+}
