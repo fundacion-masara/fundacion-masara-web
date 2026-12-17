@@ -61,8 +61,9 @@ export default function Inicio() {
             <Image src={quienes.rotulo} alt="" width={2240} height={226} sizes="(min-width: 1440px) 1312px, 100vw" className="h-auto w-full" />
           </h2>
         </div>
-        <div className="container mt-2xl grid gap-xl lg:grid-cols-12">
-          <div className="flex flex-col gap-md lg:col-span-7">
+        <div className="container mt-2xl">
+          {/* Texto centrado bajo el rótulo */}
+          <div className="mx-auto flex max-w-[62ch] flex-col items-center gap-md text-center">
             <p className="lead text-ink">{hero.texto}</p>
             {quienes.parrafos.map((p) => (
               <p key={p.slice(0, 24)} className="text-ink-2">

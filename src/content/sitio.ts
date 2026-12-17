@@ -81,4 +81,6 @@ export const colaboradores = [
   { nombre: 'Superacción - Sumando Huellas', logo: '/img/colaboradores/superaccion.png' },
   { nombre: 'Humaniza', logo: '/img/colaboradores/humaniza.png' },
   { nombre: 'NCCM', logo: '/img/colaboradores/nccm.png' },
+  // Añadido a petición de la Fundación (17/12/2026): Consta, el programa de gestión que usa la Fundación.
+  { nombre: 'Consta', logo: '/img/colaboradores/consta.png', url: 'https://constagestion.app/' },
 ]
