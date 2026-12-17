@@ -7,7 +7,7 @@ import { Hilo, NotaMano } from '@/components/costura'
 import { Rotulo } from '@/components/rotulo'
 import { inicio } from '@/content/inicio'
 import { sitio } from '@/content/sitio'
-import { TituloVivo } from '@/components/titulo-vivo'
+import { TextoVivo, TituloVivo } from '@/components/titulo-vivo'
 
 // Colores de la marca para identificar cada línea y cada eje (los del logo).
 const mitades = ['bg-granate', 'bg-blau']
@@ -64,12 +64,12 @@ export default function Inicio() {
         </div>
         <div className="container mt-2xl">
           {/* La frase principal centrada bajo el rótulo, y debajo dos columnas con su propio título */}
-          <p className="lead mx-auto max-w-[44ch] text-center text-2xl text-ink">{hero.texto}</p>
+          <p className="lead mx-auto max-w-[44ch] text-center text-2xl text-ink"><TextoVivo texto={hero.texto} /></p>
           <div className="mx-auto mt-2xl grid max-w-[64rem] gap-xl md:grid-cols-2 md:gap-2xl">
             {quienes.parrafos.map((p, i) => (
               <div key={p.slice(0, 24)} className="relative border-t-2 border-dashed border-rule pt-lg">
                 <h3 className={`text-xl ${i ? 'text-blau' : 'text-granate'}`}>{i ? 'En qué creemos' : 'Quiénes somos'}</h3>
-                <p className="mt-sm text-ink-2">{p}</p>
+                <p className="mt-sm text-ink-2"><TextoVivo texto={p} /></p>
               </div>
             ))}
           </div>

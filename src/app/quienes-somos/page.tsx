@@ -4,7 +4,7 @@ import { CabeceraPagina } from '@/components/cabecera-pagina'
 import { Colaboradores } from '@/components/colaboradores'
 import { Revelar } from '@/components/revelar'
 import { equipo, patronato, quienesSomos, transparencia, valores } from '@/content/quienes-somos'
-import { TituloVivo } from '@/components/titulo-vivo'
+import { TextoVivo, TituloVivo } from '@/components/titulo-vivo'
 import { Cruz } from '@/components/costura'
 
 // Color de cada retal de valores (fondo y texto con contraste suficiente)
@@ -40,16 +40,16 @@ export default function QuienesSomos() {
         <div className="container">
           <div className="grid items-center gap-xl md:grid-cols-[auto_minmax(0,1fr)] md:gap-2xl">
             <Image src="/img/marca/isotipo-rojo.png" alt="" width={480} height={457} className="isotipo h-auto w-24 md:w-32" />
-            <p className="max-w-[38ch] font-subtitulo text-2xl leading-snug text-ink md:text-3xl">{presentacion[0]}</p>
+            <p className="max-w-[38ch] font-subtitulo text-2xl leading-snug text-ink md:text-3xl"><TextoVivo texto={presentacion[0]} /></p>
           </div>
           <div className="mt-2xl grid gap-xl md:grid-cols-2 md:gap-2xl">
             <div className="border-t-2 border-dashed border-rule pt-lg">
               <h2 className="text-2xl text-granate">Con quién trabajamos</h2>
-              <p className="mt-sm text-ink-2">{presentacion[1]}</p>
+              <p className="mt-sm text-ink-2"><TextoVivo texto={presentacion[1]} /></p>
             </div>
             <div className="border-t-2 border-dashed border-rule pt-lg">
               <h2 className="text-2xl text-blau">En qué creemos</h2>
-              <p className="mt-sm text-ink-2">{presentacion[2]}</p>
+              <p className="mt-sm text-ink-2"><TextoVivo texto={presentacion[2]} /></p>
             </div>
           </div>
         </div>
