@@ -28,6 +28,34 @@ const h2 = (texto: string): Bloque => ({ tipo: 'h2', texto })
 const lista = (...items: string[]): Bloque => ({ tipo: 'lista', items })
 
 export const noticias: Noticia[] = [
+  // BORRADOR, oculto (publicada: false) hasta que Lina y Sara escriban sus frases y lo aprueben.
+  // Sus citas NO se inventan: los huecos [PENDIENTE…] los rellenan ellas con sus palabras.
+  // Antes de publicarlo: cambiar la imagen por una foto real de ellas trabajando, poner la fecha
+  // del día, pasar publicada a true y añadir la versión en catalán en src/content/ca/noticias.ts.
+  {
+    slug: 'inversion-humana',
+    wixId: '',
+    fecha: '2026-12-18',
+    titulo: 'Inversión humana: el tiempo que recuperamos para las personas',
+    resumen:
+      'Cada hora que dedicamos a papeles es una hora que no pasamos con las personas. Lina y Sara cuentan cómo ordenar la gestión diaria de la Fundación con Consta les ha devuelto parte de ese tiempo.',
+    imagen: '/img/colaboradores/consta.png',
+    publicada: false,
+    etiquetas: ['FundacionMasara', 'InversionHumana', 'TercerSector', 'Gestion'],
+    cuerpo: [
+      { tipo: 'cita', texto: '¿Cuánto tiempo de una fundación se queda en los papeles?' },
+      p('En una fundación pequeña, las mismas personas que dan un taller por la mañana son las que por la tarde revisan facturas, cuadran pagos y preparan la documentación de una subvención. Es un trabajo invisible, necesario y que no se puede dejar de hacer. Pero cada hora que se va en eso es una hora que no está en el aula, en el taller o al lado de alguien que lo necesita.'),
+      p('Por eso, cuando hablamos de inversión en la Fundación Masara Karuna, no hablamos solo de dinero. Hablamos de tiempo y de atención: de dónde ponemos a las personas que formamos el equipo.'),
+      h2('El día a día antes'),
+      p('[PENDIENTE: Lina cuenta, con sus palabras, cómo era la gestión diaria antes: facturas, pagos, papeles, cuánto tiempo se llevaba y cómo se vivía.]'),
+      h2('Lo que cambió con Consta'),
+      p('Consta es el programa de gestión que usa la Fundación y una de las entidades que colaboran con nosotros. Con él llevamos el día a día administrativo: las facturas y el resto de la gestión que antes estaba repartida entre hojas, correos y carpetas.'),
+      p('[PENDIENTE: Sara cuenta, con sus palabras, qué ha cambiado en su día a día, sobre todo con las facturas: qué se ha simplificado y qué tiempo le ha devuelto.]'),
+      h2('Lo que hacemos con ese tiempo'),
+      p('[PENDIENTE: Lina o Sara cuentan a qué dedican ahora el tiempo que antes se iba en gestión: talleres, acompañamiento, nuevos proyectos.]'),
+      p('Las herramientas no transforman vidas; las personas sí. Pero elegir bien las herramientas es también una forma de cuidar a quienes hacen ese trabajo, y de que su tiempo vaya a donde más falta hace.'),
+    ],
+  },
   {
     slug: 'cuando-un-hombre-cose',
     wixId: '1c703639-11de-444f-9d31-623b62a8b0b0',

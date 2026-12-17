@@ -26,7 +26,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     // Las noticias de Wix vivían en /actualidad/<uuid>; ahora tienen slug legible.
-    const deNoticias = noticias.map((n) => ({
+    // Solo las que vienen de Wix (las nuevas no tienen wixId).
+    const deNoticias = noticias.filter((n) => n.wixId).map((n) => ({
       source: `/actualidad/${n.wixId}`,
       destination: n.publicada ? `/actualidad/${n.slug}` : '/actualidad',
       permanent: true,
