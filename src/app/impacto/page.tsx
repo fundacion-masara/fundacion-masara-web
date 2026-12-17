@@ -48,9 +48,9 @@ export default function Impacto() {
             />
           </Revelar>
           <div className="mb-14 flex items-center justify-center gap-4 text-primary">
-            <span className="h-0.5 w-12 -rotate-6 bg-current" aria-hidden="true" />
+            <span className="h-0.5 w-12 bg-current" aria-hidden="true" />
             <p className="font-heading text-4xl font-bold tracking-widest">{impacto.anioCifras}</p>
-            <span className="h-0.5 w-12 rotate-6 bg-current" aria-hidden="true" />
+            <span className="h-0.5 w-12 bg-current" aria-hidden="true" />
           </div>
           <dl className="grid grid-cols-2 gap-12 md:grid-cols-4">
             {impacto.cifras.map((c, i) => (
