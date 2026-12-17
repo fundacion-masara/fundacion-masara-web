@@ -1,7 +1,7 @@
 @theme static {
   --text-xs: 0.8125rem;
-  --text-sm: 0.875rem;
-  --text-md: 1rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
   --text-lg: 1.25rem;
   --text-xl: 1.5625rem;
   --text-2xl: 1.953rem;
@@ -10,24 +10,26 @@
   --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
   --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem);
   --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
-  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-lead: clamp(1.1875rem, 0.4vw + 1.05rem, 1.5rem);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --color-error: oklch(52% 0.19 27);
   --color-success: oklch(50% 0.12 150);
-  --color-paper: oklch(95.7% 0.012 79.8);
-  --color-paper-2: oklch(92.6% 0.019 72);
-  --color-paper-3: oklch(89.2% 0.026 66);
-  --color-ink: oklch(23.4% 0.036 42.5);
-  --color-ink-2: oklch(35.5% 0.032 42);
-  --color-muted: oklch(48% 0.028 48);
-  --color-rule: oklch(84.5% 0.022 62);
+  --color-paper: oklch(96.1% 0.021 91.6);
+  --color-paper-2: oklch(92.8% 0.028 86);
+  --color-paper-3: oklch(89.3% 0.034 82);
+  --color-ink: oklch(32.7% 0.003 17.3);
+  --color-ink-2: oklch(40% 0.006 30);
+  --color-muted: oklch(50% 0.012 50);
+  --color-rule: oklch(85.5% 0.028 80);
   --color-accent: oklch(53.5% 0.145 42.7);
-  --color-accent-ink: oklch(97.6% 0.008 79.8);
+  --color-accent-ink: oklch(97.8% 0.012 91.6);
   --color-focus: oklch(55% 0.19 42.7);
-  --font-display: var(--fuente-display), "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--fuente-display), "Avera Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--fuente-texto), "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+  /* Títulos pequeños (h3, nombres): Avera Sans en negrita. */
+  --font-subtitulo: var(--fuente-texto), "Helvetica Neue", Arial, sans-serif;
   --font-outlier: var(--fuente-mano), "Segoe Print", "Bradley Hand", cursive;
   --radius-card: 6px;
   --radius-pill: 999px;

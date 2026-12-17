@@ -27,7 +27,7 @@ export default function Programas() {
               >
                 <span className={`mano text-5xl font-bold ${tono(i)}`}>{p.numero}</span>
                 <span className="flex flex-col gap-sm">
-                  <span className="font-display text-2xl font-bold text-ink group-hover:text-accent">{p.nombre}</span>
+                  <span className="font-subtitulo text-2xl font-bold text-ink group-hover:text-accent">{p.nombre}</span>
                   <span className="text-sm text-muted">{p.etiquetas.replaceAll(' · ', ', ')}</span>
                   <span className="max-w-[56ch] text-ink-2">{p.resumen}</span>
                   <span className="text-sm font-semibold text-accent underline underline-offset-4">Ver programa</span>

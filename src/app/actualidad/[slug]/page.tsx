@@ -99,7 +99,7 @@ export default async function Noticia(props: PageProps<'/actualidad/[slug]'>) {
                     </span>
                     <span>
                       <span className="text-sm text-muted">{formatearFecha(o.fecha)}</span>
-                      <span className="mt-xs block font-display text-title font-bold text-ink group-hover:text-accent">{o.titulo}</span>
+                      <span className="mt-xs block font-subtitulo text-title font-bold text-ink group-hover:text-accent">{o.titulo}</span>
                     </span>
                   </Link>
                 </li>

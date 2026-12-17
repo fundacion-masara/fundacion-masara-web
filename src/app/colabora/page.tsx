@@ -50,9 +50,9 @@ export default function Colabora() {
 
       <section id="voluntariado" className="w-full scroll-mt-24 py-section-gap">
         <div className="container">
-          <div className="grid gap-lg lg:grid-cols-12 lg:items-end">
-            <h2 className="lg:col-span-6">Sé Voluntario</h2>
-            <p className="lead text-ink-2 lg:col-span-5 lg:col-start-8">{c.voluntariado.texto}</p>
+          <div className="flex max-w-[48rem] flex-col gap-md">
+            <h2>Sé Voluntario</h2>
+            <p className="lead text-ink-2">{c.voluntariado.texto}</p>
           </div>
           <Modalidades items={c.voluntariado.modalidades} columnas="md:grid-cols-2" />
           <Link href="#inscripcion" className="boton mt-xl">
@@ -63,12 +63,12 @@ export default function Colabora() {
 
       <section id="empresas" className="w-full scroll-mt-24 bg-paper-2 py-section-gap">
         <div className="container">
-          <div className="grid gap-lg lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-6">
+          <div className="flex max-w-[48rem] flex-col gap-md">
+            <div>
               <h2>Alianzas con Empresas</h2>
               <p className="mt-md text-lg font-semibold text-verde-oscuro">{c.empresas.titulo}</p>
             </div>
-            <p className="lead text-ink-2 lg:col-span-5 lg:col-start-8">{c.empresas.texto}</p>
+            <p className="lead text-ink-2">{c.empresas.texto}</p>
           </div>
           <Modalidades items={c.empresas.modalidades} columnas="md:grid-cols-3" />
           <Link href="#inscripcion" className="boton mt-xl">

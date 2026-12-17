@@ -109,7 +109,7 @@ export default function QuienesSomos() {
             {transparencia.documentos.map((d) => {
               const contenido = (
                 <>
-                  <span className="font-display text-title font-bold text-paper">{d.nombre}</span>
+                  <span className="font-subtitulo text-title font-bold text-paper">{d.nombre}</span>
                   <span className="text-paper-3">{d.texto}</span>
                   <span className={`text-sm ${d.url ? 'text-groc underline underline-offset-4' : 'text-paper-3'}`}>
                     {d.url ? 'Abrir documento' : 'Próximamente'}

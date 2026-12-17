@@ -1,14 +1,24 @@
 import type { Metadata } from 'next'
-import { Bricolage_Grotesque, Caveat } from 'next/font/google'
+import { Barrio } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Cabecera } from '@/components/cabecera'
 import { Pie } from '@/components/pie'
 import { sitio } from '@/content/sitio'
 import './globals.css'
 
-// Fuente de los títulos: se descarga al compilar y se sirve desde la propia web (sin peticiones a terceros).
-const display = Bricolage_Grotesque({ subsets: ['latin'], weight: ['500', '700'], variable: '--fuente-display', display: 'swap' })
-// Letra manuscrita, solo para notas y la frase de la Fundación (el toque casero).
-const mano = Caveat({ subsets: ['latin'], weight: ['500', '700'], variable: '--fuente-mano', display: 'swap' })
+// Tipografías de la identidad de Masara (manual de marca, diciembre 2026). Se sirven desde la propia web.
+// Barrio: las letras recortadas del logo, para los títulos grandes.
+const display = Barrio({ subsets: ['latin'], weight: '400', variable: '--fuente-display', display: 'swap' })
+// Avera Sans: el texto; su versión Brush, a pincel, para las notas a mano.
+const texto = localFont({
+  src: [
+    { path: './fuentes/avera-regular.otf', weight: '400', style: 'normal' },
+    { path: './fuentes/avera-bold.otf', weight: '700', style: 'normal' },
+  ],
+  variable: '--fuente-texto',
+  display: 'swap',
+})
+const mano = localFont({ src: './fuentes/avera-brush.otf', weight: '400', variable: '--fuente-mano', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(sitio.url),
@@ -28,7 +38,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="es" data-scroll-behavior="smooth" className={`${display.variable} ${mano.variable}`} suppressHydrationWarning>
+    <html lang="es" data-scroll-behavior="smooth" className={`${display.variable} ${texto.variable} ${mano.variable}`} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <a

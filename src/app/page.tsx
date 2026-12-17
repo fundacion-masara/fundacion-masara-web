@@ -1,8 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Colaboradores } from '@/components/colaboradores'
-import { Cruz, Hilo, NotaMano } from '@/components/costura'
+import { Hilo, NotaMano } from '@/components/costura'
 import { Revelar } from '@/components/revelar'
+import { Rotulo } from '@/components/rotulo'
 import { inicio } from '@/content/inicio'
 import { sitio } from '@/content/sitio'
 
@@ -19,7 +20,9 @@ export default function Inicio() {
       <section className="w-full">
         <div className="container grid min-h-[calc(100svh-5rem)] items-center gap-xl py-2xl lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-2xl">
           <div className="animate-aparecer">
-            <h1 className="text-[clamp(2.75rem,3.6vw+1rem,5rem)]">{hero.titulo}</h1>
+            <h1 className="text-[clamp(3rem,4vw+1rem,5.75rem)]">
+              <Rotulo texto={hero.titulo} />
+            </h1>
             <p className="lead mt-lg text-ink-2">{hero.frase}</p>
             <div className="mt-xl flex flex-wrap gap-sm">
               <Link href="/colabora" className="boton">
@@ -67,14 +70,12 @@ export default function Inicio() {
         </div>
       </section>
 
-      {/* La frase de la Fundación, grande */}
-      <section className="w-full bg-terracota py-section-gap-s text-accent-ink">
-        <div className="container">
-          <blockquote className="relative">
-            <Cruz className="absolute -top-md right-0 size-10 text-groc md:size-14" />
-            <p className="mano max-w-[24ch] text-[clamp(2.75rem,5vw+1rem,5.5rem)] leading-[1] font-bold">
-              “{quienes.cita}”
-            </p>
+      {/* La frase de la Fundación, a pincel, junto al isotipo de las dos figuras de la mano */}
+      <section className="w-full bg-paper-2 py-section-gap-s">
+        <div className="container grid items-center gap-xl md:grid-cols-[auto_minmax(0,1fr)] md:gap-2xl">
+          <Image src="/img/marca/isotipo-rojo.png" alt="" width={480} height={457} className="h-auto w-32 md:w-48" />
+          <blockquote>
+            <p className="mano max-w-[22ch] text-[clamp(2.75rem,5vw+1rem,5.5rem)] leading-[1] text-granate">“{quienes.cita}”</p>
           </blockquote>
         </div>
       </section>
@@ -82,9 +83,9 @@ export default function Inicio() {
       {/* Modelo dual: dos líneas lado a lado, separadas por una línea fina */}
       <section className="w-full py-section-gap">
         <div className="container">
-          <div className="grid gap-lg lg:grid-cols-12 lg:items-end">
-            <h2 className="lg:col-span-6">{modeloDual.titulo}</h2>
-            <p className="lead text-ink-2 lg:col-span-5 lg:col-start-8">{modeloDual.subtitulo}</p>
+          <div className="flex max-w-[48rem] flex-col gap-md">
+            <h2>{modeloDual.titulo}</h2>
+            <p className="lead text-ink-2">{modeloDual.subtitulo}</p>
           </div>
           <div className="mt-2xl grid gap-2xl border-t border-rule pt-xl lg:grid-cols-2 lg:gap-0">
             {modeloDual.lineas.map((l, i) => (
@@ -128,7 +129,7 @@ export default function Inicio() {
             {innovacion.ejes.map((e, i) => (
               <div key={e.nombre} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-lg gap-y-2xs py-lg">
                 <Image src={e.icono} alt="" width={32} height={32} className="row-span-2 mt-2xs size-8 object-contain" />
-                <dt className={`font-display text-title font-bold ${ejes[i]}`}>{e.nombre}</dt>
+                <dt className={`font-subtitulo text-title font-bold ${ejes[i]}`}>{e.nombre}</dt>
                 <dd className="text-ink-2">{e.texto}</dd>
               </div>
             ))}
@@ -150,7 +151,7 @@ export default function Inicio() {
                   href={o.href}
                   className="group grid gap-xs rounded-card py-lg transition-colors hover:bg-paper-2 active:bg-paper-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-lg md:px-md"
                 >
-                  <span className="font-display text-title font-bold text-ink group-hover:text-accent">{o.titulo}</span>
+                  <span className="font-subtitulo text-title font-bold text-ink group-hover:text-accent">{o.titulo}</span>
                   <span className="text-ink-2">{o.texto}</span>
                 </Link>
               </li>

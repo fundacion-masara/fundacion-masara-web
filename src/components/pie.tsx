@@ -30,7 +30,10 @@ export function Pie() {
               aria-label="Fundación Masara Karuna, inicio"
               className="inline-block rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
             >
-              <Image src="/img/marca/logo-footer.png" alt="" width={320} height={160} className="h-auto w-56 md:w-72" />
+              <span className="flex items-center gap-lg">
+                <Image src="/img/marca/isotipo-azul.png" alt="" width={480} height={457} className="h-auto w-20 md:w-24" />
+                <Image src="/img/marca/logo-footer.png" alt="" width={320} height={160} className="h-auto w-48 md:w-60" />
+              </span>
             </Link>
             <p className="mt-lg max-w-[34ch] text-lead text-ink-2">{sitio.lema}</p>
           </div>

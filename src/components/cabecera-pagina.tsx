@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { ReactNode } from 'react'
 import { NotaMano } from './costura'
+import { Rotulo } from './rotulo'
 
 /**
  * Cabecera de las páginas interiores: título y frase a la izquierda,
@@ -33,7 +34,9 @@ export function CabeceraPagina({
         }`}
       >
         <div className="animate-aparecer">
-          <h1 className="max-w-[16ch]">{titulo}</h1>
+          <h1 className="max-w-[16ch]">
+            <Rotulo texto={titulo} />
+          </h1>
           {frase && <div className="lead mt-lg max-w-[52ch] text-ink-2">{frase}</div>}
           {children && <div className="mt-xl flex flex-wrap gap-sm">{children}</div>}
         </div>

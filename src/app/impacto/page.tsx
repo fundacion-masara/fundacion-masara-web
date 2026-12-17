@@ -65,9 +65,9 @@ export default function Impacto() {
       {/* Testimonios: el más largo destacado y grande, el resto en dos columnas */}
       <section className="w-full py-section-gap">
         <div className="container">
-          <div className="grid gap-lg lg:grid-cols-12 lg:items-end">
-            <h2 className="lg:col-span-6">{impacto.tituloTestimonios}</h2>
-            <p className="lead text-ink-2 lg:col-span-5 lg:col-start-8">{impacto.subtituloTestimonios}</p>
+          <div className="flex max-w-[48rem] flex-col gap-md">
+            <h2>{impacto.tituloTestimonios}</h2>
+            <p className="lead text-ink-2">{impacto.subtituloTestimonios}</p>
           </div>
 
           <figure className="mt-2xl border-l-4 border-terracota pl-lg md:pl-xl">

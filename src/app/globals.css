@@ -1,5 +1,5 @@
 /* Hallmark · shape: Long Story, kept order · genre: editorial · theme: brand · redesign: full
- * paper: oklch(95.7% 0.012 79.8) · accent: oklch(53.5% 0.145 42.7) · display: Bricolage Grotesque · body: Helvetica Neue · hero: Stage (/) · nav: edge-aligned, wordmark and one action · footer: mast, the logo over the links · signature: the real workshop photograph, stitched like a fabric patch with a handwritten note, and the brand thread with cross-stitches
+ * paper: oklch(95.7% 0.012 79.8) · accent: oklch(53.5% 0.145 42.7) · display: Barrio (the Masara logo letters) · body: Avera Sans · outlier: Avera Sans Brush (handwritten notes) · hero: Stage (/) · nav: edge-aligned, wordmark and one action · footer: mast, the logo over the links · signature: the real workshop photograph, stitched like a fabric patch with a handwritten note, and the brand thread with cross-stitches
  * axes: light/grotesk-sans/warm · posture: full palette (terracotta signal, green, blue and mustard as programme seals) · contrast: pass · fold: pass · job: join · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, a Stage hero is common; it carries the foundation's own workshop photograph, not a stock image */
 @import "tailwindcss";
@@ -62,6 +62,25 @@
 
 html {
   scroll-padding-top: 7rem;
+}
+
+/* Barrio (títulos) solo tiene un grosor; los h3 y nombres van en Avera Sans negrita. */
+:root {
+  --display-weight: 400;
+  --tracking-display: 0.01em;
+}
+h1,
+h2 {
+  line-height: 1;
+}
+h3,
+h4 {
+  font-family: var(--font-subtitulo);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+body {
+  font-size: 1.125rem;
 }
 
 /* Fondo heredado de Wix: ya no se queda quieto (sin parallax). */
@@ -185,7 +204,7 @@ html {
 /* Letra a mano (notas y la frase de la Fundación). */
 .mano {
   font-family: var(--font-outlier);
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0;
 }
 

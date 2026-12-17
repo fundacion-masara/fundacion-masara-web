@@ -31,7 +31,7 @@ export default function DetalleProgramas() {
             <dl className="grid border-t border-rule sm:grid-cols-2">
               {introProgramas.pilares.map((pi) => (
                 <div key={pi.nombre} className="border-b border-rule py-md sm:pr-lg">
-                  <dt className="font-display text-title font-bold text-ink">{pi.nombre}</dt>
+                  <dt className="font-subtitulo text-title font-bold text-ink">{pi.nombre}</dt>
                   <dd className="mt-2xs text-ink-2">{pi.texto}</dd>
                 </div>
               ))}
@@ -79,7 +79,7 @@ export default function DetalleProgramas() {
                   <ul className="mt-xl grid gap-x-lg md:grid-cols-2 lg:grid-cols-4">
                     {p.insignia.derivados.map((d) => (
                       <li key={d.nombre} className="border-t border-rule py-md">
-                        <h4 className="font-display text-title font-bold text-ink">{d.nombre}</h4>
+                        <h4 className="font-subtitulo text-title font-bold text-ink">{d.nombre}</h4>
                         <p className="mt-xs text-ink-2">{d.texto}</p>
                       </li>
                     ))}

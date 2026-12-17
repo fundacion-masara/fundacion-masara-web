@@ -156,7 +156,7 @@ export default function Donaciones() {
           <dl className="border-t border-rule lg:col-span-8">
             {d.faq.map((f) => (
               <div key={f.pregunta} className="grid gap-xs border-b border-rule py-lg md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-lg">
-                <dt className="font-display text-title font-bold text-ink">{f.pregunta}</dt>
+                <dt className="font-subtitulo text-title font-bold text-ink">{f.pregunta}</dt>
                 <dd className="text-ink-2">{f.respuesta}</dd>
               </div>
             ))}
