@@ -76,16 +76,15 @@ export default function QuienesSomos() {
 
       {/* Patronato */}
       <section id="patronato" className="w-full border-t border-rule py-section-gap">
-        <div className="container grid gap-2xl lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2>Patronato</h2>
-            <p className="mt-lg max-w-[34ch] text-ink-2">{patronato.texto}</p>
-          </div>
-          <ul className="grid grid-cols-2 gap-x-lg gap-y-xl sm:grid-cols-3 lg:col-span-8">
+        <div className="container">
+          <h2>Patronato</h2>
+          <p className="lead mt-md text-ink-2">{patronato.texto}</p>
+          {/* Las cinco personas del patronato en una fila (en móvil, de dos en dos) */}
+          <ul className="mt-2xl grid grid-cols-2 gap-x-lg gap-y-xl sm:grid-cols-3 lg:grid-cols-5">
             {patronato.miembros.map((m) => (
               <li key={m.nombre}>
                 <div className="foto relative aspect-[4/5]">
-                  <Image src={m.foto} alt={`Retrato de ${m.nombre}`} fill sizes="(min-width: 1024px) 20vw, 45vw" className="object-cover object-top" />
+                  <Image src={m.foto} alt={`Retrato de ${m.nombre}`} fill sizes="(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 45vw" className="object-cover object-top" />
                 </div>
                 <h3 className="mt-md text-lg">{m.nombre}</h3>
                 <p className="mt-2xs text-sm text-ink-2">{m.cargo}</p>
