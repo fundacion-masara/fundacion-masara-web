@@ -1,5 +1,6 @@
 export type Programa = {
   slug: string
+  publicado?: boolean // false = oculto en la web, sin borrarlo
   numero: string
   nombre: string
   etiquetas: string
@@ -41,7 +42,7 @@ export const introProgramas = {
   },
 }
 
-export const programas: Programa[] = [
+const todosLosProgramas: Programa[] = [
   {
     slug: 'escuela-de-oficios-creativos',
     numero: '01',
@@ -96,6 +97,8 @@ export const programas: Programa[] = [
   },
   {
     slug: 'red-karuna',
+    // Oculto a petición de la Fundación (16/12/2026) hasta que avisen. Para mostrarlo, quitar esta línea.
+    publicado: false,
     numero: '03',
     nombre: 'Red Karuna – Mentoría Social',
     etiquetas: 'Mentoría · Comunidad · Vínculos humanos',
@@ -175,6 +178,11 @@ export const programas: Programa[] = [
     ],
   },
 ]
+
+// Solo los visibles, numerados seguidos aunque haya alguno oculto.
+export const programas: Programa[] = todosLosProgramas
+  .filter((p) => p.publicado !== false)
+  .map((p, i) => ({ ...p, numero: String(i + 1).padStart(2, '0') }))
 
 export function programaPorSlug(slug: string) {
   return programas.find((p) => p.slug === slug)
