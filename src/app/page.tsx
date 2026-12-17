@@ -2,14 +2,14 @@ import type { CSSProperties } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Colaboradores } from '@/components/colaboradores'
+import { Copiar } from '@/components/copiar'
 import { Hilo, NotaMano } from '@/components/costura'
-import { Revelar } from '@/components/revelar'
 import { Rotulo } from '@/components/rotulo'
 import { inicio } from '@/content/inicio'
 import { sitio } from '@/content/sitio'
 
 // Colores de la marca para identificar cada línea y cada eje (los del logo).
-const sellos = ['text-granate', 'text-verde-oscuro']
+const mitades = ['bg-granate', 'bg-blau']
 const ejes = ['text-blau', 'text-verde-oscuro', 'text-granate']
 
 export default function Inicio() {
@@ -87,40 +87,42 @@ export default function Inicio() {
         </div>
       </section>
 
-      {/* Modelo dual: dos líneas lado a lado, separadas por una línea fina */}
-      <section className="w-full py-section-gap">
+      {/* Modelo dual: dos mitades de color (el rojo y el azul de las dos figuras del isotipo),
+          unidas en el centro por el isotipo, que se inclina hacia la mitad que se señala. */}
+      <section className="dual w-full py-section-gap">
         <div className="container">
           <div className="flex max-w-[48rem] flex-col gap-md">
             <h2>{modeloDual.titulo}</h2>
             <p className="lead text-ink-2">{modeloDual.subtitulo}</p>
           </div>
-          <div className="mt-2xl grid gap-2xl border-t border-rule pt-xl lg:grid-cols-2 lg:gap-0">
+        </div>
+        <div className="container mt-2xl">
+          <div className="relative grid lg:grid-cols-2">
             {modeloDual.lineas.map((l, i) => (
-              <Revelar
-                key={l.titulo}
-                retraso={i * 80}
-                className={`flex flex-col gap-lg ${i ? 'lg:border-l lg:border-rule lg:pl-xl' : 'lg:pr-xl'}`}
-              >
-                <h3 className={`text-2xl ${sellos[i]}`}>{l.titulo}</h3>
-                {l.parrafos.map((p) => (
-                  <p key={p.slice(0, 24)} className="text-ink-2">
-                    {p}
-                  </p>
-                ))}
-                <p className="border-l-2 border-current pl-md text-ink">
-                  <span className={sellos[i]}>“</span>
-                  {l.cita}
-                  <span className={sellos[i]}>”</span>
-                </p>
-                <ul className="lista-cruz divide-y divide-rule border-y border-rule">
-                  {l.puntos.map((pt) => (
-                    <li key={pt} className="py-sm text-ink">
-                      {pt}
-                    </li>
+              <div key={l.titulo} className={`dual-mitad dual-mitad--${i ? 'b' : 'a'} ${mitades[i]} ${i ? 'order-3' : 'order-1'}`}>
+                <div className="dual-contenido flex flex-col gap-lg">
+                  <p className="mano text-2xl text-paper/85">{i ? 'Mano a mano con las personas' : 'Mano a mano con otras entidades'}</p>
+                  <h3 className="text-3xl text-paper">{l.titulo}</h3>
+                  {l.parrafos.map((p) => (
+                    <p key={p.slice(0, 24)} className="text-paper/90">
+                      {p}
+                    </p>
                   ))}
-                </ul>
-              </Revelar>
+                  <ul className="lista-cruz lista-cruz--clara divide-y divide-paper/20 border-y border-paper/20">
+                    {l.puntos.map((pt) => (
+                      <li key={pt} className="py-sm text-paper">
+                        {pt}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="text-paper/85">“{l.cita}”</p>
+                </div>
+              </div>
             ))}
+            {/* El nudo: el isotipo de las dos figuras de la mano, cosido sobre la costura central */}
+            <div className="dual-nudo order-2" aria-hidden="true">
+              <Image src="/img/marca/isotipo-rojo.png" alt="" width={480} height={457} className="h-auto w-full" />
+            </div>
           </div>
         </div>
       </section>
@@ -167,25 +169,26 @@ export default function Inicio() {
         </div>
       </section>
 
-      {/* Apoya nuestra misión: el número de Bizum, grande */}
-      <section className="w-full bg-ink py-section-gap-s text-paper">
-        <div className="container grid gap-2xl lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-5">
-            <h2>{apoya.titulo}</h2>
-            <p className="mt-lg text-paper-3">{apoya.subtitulo}</p>
+      {/* Apoya nuestra misión: sobre la acuarela de la marca, el número de Bizum cosido como una etiqueta */}
+      <section
+        className="acuarela w-full py-section-gap"
+        style={{ '--acuarela': 'url(/img/acuarelas/hilo-cruces.webp)', '--acuarela-op': 0.85 } as CSSProperties}
+      >
+        <div className="container grid items-center gap-2xl lg:grid-cols-12">
+          <div className="flex flex-col gap-md lg:col-span-6">
+            <h2 className="text-display-s">{apoya.titulo}</h2>
+            <p className="mano text-3xl text-granate">{apoya.subtitulo}</p>
           </div>
-          <div className="grid gap-xl sm:grid-cols-2 lg:col-span-7">
-            <div className="border-t border-paper/25 pt-md">
-              <h3 className="text-paper">Bizum</h3>
-              <p className="mt-xs font-display text-display-s leading-none text-groc">
-                {sitio.bizum.replace('+34 ', '')}
-              </p>
-              <p className="mt-xs text-sm text-paper-3">A nombre de la Fundación Masara</p>
+          <div className="etiqueta lg:col-span-5 lg:col-start-8">
+            <div className="flex items-center justify-between gap-md">
+              <p className="text-ink-2">Bizum, a nombre de la Fundación Masara</p>
+              <Image src="/img/marca/isotipo-rojo.png" alt="" width={480} height={457} className="isotipo h-auto w-14" />
             </div>
-            <Link
-              href="/donaciones"
-              className="boton boton--claro justify-self-start self-end"
-            >
+            <div className="mt-sm flex items-center gap-sm">
+              <p className="whitespace-nowrap font-display text-[clamp(2rem,2.6vw+0.75rem,3.25rem)] leading-none text-ink">{sitio.bizum.replace('+34 ', '')}</p>
+              <Copiar valor={sitio.bizum} etiqueta="número de Bizum" />
+            </div>
+            <Link href="/donaciones" className="boton mt-lg">
               Donar ahora
             </Link>
           </div>
