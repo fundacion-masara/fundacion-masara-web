@@ -78,7 +78,7 @@ export default async function Noticia(props: PageProps<'/actualidad/[slug]'>) {
           <h1 className="mb-8 font-heading text-4xl text-foreground md:text-5xl lg:text-7xl">{n.titulo}</h1>
           <p className="mb-12 font-paragraph text-lg leading-relaxed text-foreground/80 md:text-xl">{n.resumen}</p>
           <div className="relative mb-12 h-[400px] w-full overflow-hidden rounded-3xl md:h-[600px]">
-            <Image src={n.imagen} alt={n.titulo} fill priority sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover" />
+            <Image src={n.imagen} alt={n.imagenAlt ?? n.titulo} fill priority sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover" />
           </div>
           <div className="mx-auto max-w-3xl font-paragraph text-base leading-relaxed text-foreground/80 md:text-lg">
             {n.cuerpo.map((b, i) => (
