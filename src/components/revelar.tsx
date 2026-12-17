@@ -1,23 +1,26 @@
 'use client'
 
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 
-/** Fundido hacia arriba al entrar en pantalla, como las animaciones de la web original. */
+/**
+ * Aparición suave al entrar en pantalla (una sola por página como mucho).
+ * Visible por defecto: solo se oculta si JavaScript está activo (clase .js en <html>),
+ * y con movimiento reducido se muestra al momento.
+ */
 export function Revelar({
   children,
   className = '',
-  desplazamiento = 40,
   retraso = 0,
   as: Etiqueta = 'div',
 }: {
   children: ReactNode
   className?: string
+  /** Se mantiene por compatibilidad; el desplazamiento es siempre de 8 px. */
   desplazamiento?: number
   retraso?: number
   as?: 'div' | 'li'
 }) {
   const ref = useRef<HTMLElement>(null)
-  const [visible, setVisible] = useState(false)
 
   useEffect(() => {
     const el = ref.current
@@ -25,7 +28,7 @@ export function Revelar({
     const obs = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
-          setVisible(true)
+          el.classList.add('is-in')
           obs.disconnect()
         }
       },
@@ -38,13 +41,9 @@ export function Revelar({
   return (
     <Etiqueta
       ref={ref as never}
-      className={`transition-all duration-700 ease-out motion-reduce:transition-none ${className}`}
-      style={{
-        opacity: visible ? 1 : 0,
-        // Al aparecer no se fija transform, para no anular efectos hover:scale del propio elemento.
-        transform: visible ? undefined : `translateY(${desplazamiento}px)`,
-        transitionDelay: `${retraso}ms`,
-      }}
+      data-reveal=""
+      className={className}
+      style={{ '--retraso': `${Math.min(retraso, 300)}ms` } as CSSProperties}
     >
       {children}
     </Etiqueta>

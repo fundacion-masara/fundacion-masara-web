@@ -1,6 +1,8 @@
 export const colabora = {
   titulo: 'Colabora con nosotros',
-  imagen: '/img/colabora/hero.png',
+  // Rediseño (diciembre 2026): fotos reales de la Fundación en lugar de las de banco de imágenes.
+  imagen: '/img/programas/territorio-creativo.png',
+  alt: 'Una persona apoya la mano en el hombro de otra, en señal de acompañamiento',
   pestanas: [
     { id: 'voluntariado', texto: 'Sé Voluntario' },
     { id: 'empresas', texto: 'Alianzas con Empresas' },
@@ -53,7 +55,9 @@ export const colabora = {
       'Campañas de sensibilización en el aula',
       'Actividades solidarias y voluntariado estudiantil',
     ],
-    imagen: '/img/colabora/centro-educativo.png',
+    imagen: '/img/programas/aula-masara.jpg',
+    nota: 'Clase de costura en Aula Masara',
+    alt: 'Un alumno de espaldas cose en un aula taller con máquinas de coser',
   },
   entidad: {
     titulo: 'Colabora como entidad',
@@ -72,6 +76,8 @@ export const colabora = {
       'Consulta cómo solicitar el certificado de donación',
       'Transparencia total en el uso de fondos',
     ],
-    imagen: '/img/colabora/ventajas-fiscales.png',
+    imagen: '/img/actualidad/beneficios-fiscales.jpg',
+    nota: 'Bolsitas de tela de Masara',
+    alt: 'Bolsitas de tela estampada con la etiqueta de Masara',
   },
 }

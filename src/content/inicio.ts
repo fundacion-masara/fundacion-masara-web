@@ -1,13 +1,19 @@
 export const inicio = {
   hero: {
-    antetitulo: 'Fundación Masara',
-    titulo: 'Educamos, creamos y acompañamos para reducir desigualdades, fomentar autonomía y tejer comunidad.',
+    // El titular largo se partió en dos: titular y frase (rediseño Hallmark, diciembre 2026).
+    titulo: 'Educamos, creamos y acompañamos.',
+    frase: 'Para reducir desigualdades, fomentar autonomía y tejer comunidad.',
     texto:
       'Junto a mujeres, niñas, niños, jóvenes y personas mayores que afrontan desigualdades, impulsamos oportunidades de aprendizaje, autonomía y participación comunitaria.',
-    imagen: '/img/inicio/hero.jpg',
+    imagen: '/img/programas/escuela-oficios-taller.jpg',
+    nota: 'Una sesión de la Escuela de Oficios Creativos',
+    alt: 'Una educadora da una sesión a un grupo de personas mayores sentadas alrededor de una mesa en forma de U',
   },
   quienes: {
-    imagen: '/img/inicio/foto-quienes.png',
+    // Antes era una imagen con el texto escrito a mano; ahora es un título de verdad.
+    titulo: 'El arte de transformar vidas',
+    // El rótulo escrito a mano de la Fundación (el texto de arriba es su versión para lectores de pantalla).
+    rotulo: '/img/inicio/foto-quienes.png',
     parrafos: [
       'Somos una fundación social nacida en Barcelona dedicada a impulsar procesos de transformación social consciente. Trabajamos con mujeres, infancia y jóvenes en situación de vulnerabilidad a través de programas que integran educación, creatividad y acompañamiento terapéutico como herramientas reales de cambio personal y comunitario.',
       'Creemos que la dignidad humana se fortalece cuando las personas encuentran espacios seguros para expresarse, crear, aprender y reconstruir su propio camino. Por eso combinamos el trabajo directo con comunidades y la colaboración con entidades para generar un impacto profundo, sostenible y humano.',
@@ -15,7 +21,6 @@ export const inicio = {
     cita: 'Cuidar es nuestra manera de transformar',
   },
   modeloDual: {
-    antetitulo: 'Nuestro Enfoque',
     titulo: 'Modelo Dual de Impacto',
     subtitulo: 'Dos líneas complementarias que maximizan nuestro impacto transformador',
     lineas: [

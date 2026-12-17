@@ -10,8 +10,8 @@ import {
 } from '@/app/acciones'
 
 const campo =
-  'mt-2 w-full rounded-md border border-foreground/20 bg-transparent px-4 py-2.5 font-paragraph text-base text-foreground shadow-sm transition-colors placeholder:text-foreground/50 hover:border-foreground/30 focus:border-primary focus:outline-none md:text-sm'
-const etiqueta = 'block font-paragraph text-sm text-foreground'
+  'mt-xs block min-h-12 w-full rounded-card border border-rule bg-paper px-md py-sm text-md text-ink transition-colors placeholder:text-muted hover:border-muted focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-60 user-invalid:border-error'
+const etiqueta = 'block text-sm font-semibold text-ink'
 
 function Trampa() {
   return (
@@ -25,11 +25,11 @@ function Trampa() {
 
 function Privacidad() {
   return (
-    <label className="flex items-start gap-3 text-sm text-foreground/70">
-      <input type="checkbox" name="privacidad" required className="mt-0.5 size-4 accent-primary" />
+    <label className="flex items-start gap-sm text-sm text-ink-2">
+      <input type="checkbox" name="privacidad" required className="mt-2xs size-5 accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" />
       <span>
         He leído y acepto la{' '}
-        <Link href="/privacy" className="underline hover:text-primary" target="_blank">
+        <Link href="/privacy" className="underline underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-focus" target="_blank">
           política de privacidad
         </Link>
         .
@@ -43,7 +43,8 @@ function Enviar({ pendiente, children }: { pendiente: boolean; children: React.R
     <button
       type="submit"
       disabled={pendiente}
-      className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-3 font-paragraph text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
+      className="boton"
+      aria-busy={pendiente}
     >
       {pendiente && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
       {children}
@@ -54,7 +55,7 @@ function Enviar({ pendiente, children }: { pendiente: boolean; children: React.R
 function Resultado({ estado }: { estado: EstadoFormulario }) {
   if (!estado) return null
   return (
-    <p role="status" className={`text-sm font-medium ${estado.ok ? 'text-secondary' : 'text-destructive'}`}>
+    <p role="status" className={`text-sm font-semibold ${estado.ok ? 'text-success' : 'text-error'}`}>
       {estado.mensaje}
     </p>
   )
@@ -62,9 +63,9 @@ function Resultado({ estado }: { estado: EstadoFormulario }) {
 
 function Hecho({ mensaje }: { mensaje: string }) {
   return (
-    <div role="status" className="flex flex-col items-center gap-4 rounded-3xl bg-secondary/15 p-10 text-center">
-      <CheckCircle2 className="size-10 text-secondary" aria-hidden="true" />
-      <p className="text-lg text-foreground">{mensaje}</p>
+    <div role="status" className="flex flex-col items-start gap-md border-l-4 border-verde py-md pl-lg">
+      <CheckCircle2 className="size-8 text-verde-oscuro" aria-hidden="true" />
+      <p className="text-lg text-ink">{mensaje}</p>
     </div>
   )
 }
@@ -73,9 +74,9 @@ export function FormularioContacto() {
   const [estado, accion, pendiente] = useActionState(enviarContacto, null)
   if (estado?.ok) return <Hecho mensaje={estado.mensaje} />
   return (
-    <form action={accion} className="relative space-y-5">
+    <form action={accion} className="relative space-y-lg">
       <Trampa />
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-lg sm:grid-cols-2">
         <label className={etiqueta}>
           Nombre *
           <input name="nombre" required autoComplete="name" className={campo} />
@@ -94,7 +95,7 @@ export function FormularioContacto() {
         <textarea name="mensaje" required rows={6} className={campo} />
       </label>
       <Privacidad />
-      <div className="flex flex-wrap items-center gap-4">
+      <div className="flex flex-wrap items-center gap-md">
         <Enviar pendiente={pendiente}>Enviar mensaje</Enviar>
         <Resultado estado={estado} />
       </div>
@@ -113,7 +114,7 @@ export function FormularioColabora({ tipoInicial = 'voluntariado' }: { tipoInici
   const [estado, accion, pendiente] = useActionState(inscribirVoluntario, null)
   if (estado?.ok) return <Hecho mensaje={estado.mensaje} />
   return (
-    <form action={accion} className="relative space-y-5">
+    <form action={accion} className="relative space-y-lg">
       <Trampa />
       <label className={etiqueta}>
         ¿Cómo quieres colaborar?
@@ -125,7 +126,7 @@ export function FormularioColabora({ tipoInicial = 'voluntariado' }: { tipoInici
           ))}
         </select>
       </label>
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-lg sm:grid-cols-2">
         <label className={etiqueta}>
           Nombre *
           <input name="nombre" required autoComplete="name" className={campo} />
@@ -148,7 +149,7 @@ export function FormularioColabora({ tipoInicial = 'voluntariado' }: { tipoInici
         <textarea name="mensaje" rows={4} placeholder="Disponibilidad, qué te gustaría aportar…" className={campo} />
       </label>
       <Privacidad />
-      <div className="flex flex-wrap items-center gap-4">
+      <div className="flex flex-wrap items-center gap-md">
         <Enviar pendiente={pendiente}>Enviar</Enviar>
         <Resultado estado={estado} />
       </div>

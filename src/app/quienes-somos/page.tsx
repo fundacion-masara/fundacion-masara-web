@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { ArrowRight, ChartColumn, CircleCheckBig, Eye, FileText } from 'lucide-react'
-import { CarruselHero } from '@/components/carrusel-hero'
+import { CabeceraPagina } from '@/components/cabecera-pagina'
 import { Colaboradores } from '@/components/colaboradores'
 import { Revelar } from '@/components/revelar'
 import { equipo, patronato, quienesSomos, transparencia, valores } from '@/content/quienes-somos'
@@ -11,170 +10,130 @@ export const metadata: Metadata = {
   description: 'Misión, valores, equipo, patronato y transparencia de la Fundación Masara Karuna.',
 }
 
-// En Wix cada tarjeta del equipo llevaba un color al azar (y una ninguno); aquí rotan en orden.
-const bordes = ['border-primary', 'border-secondary', 'border-groc', 'border-blau']
-const iconosDocs = [FileText, ChartColumn, Eye, CircleCheckBig]
+// Encuadre de cada retrato (qué parte de la foto se ve) y si el fondo blanco se funde con el papel.
+const arriba = ['Lina Hernández Pareja', 'Sonia Marín', 'Dina Burlis', 'Tatiana González Martínez']
+const sinFundir = ['Alba del Cid Sainz', 'Lourdes Soriano Samper']
+// Los colores de la marca, rotando, para el número de cada valor.
+const tonos = ['text-terracota', 'text-verde-oscuro', 'text-blau', 'text-granate', 'text-verde-oscuro', 'text-blau']
 
 export default function QuienesSomos() {
   return (
     <>
-      <CarruselHero imagenes={quienesSomos.carrusel}>
-        <Revelar>
-          <h1 className="mb-12 text-center font-heading text-5xl font-bold text-background lg:text-7xl">
-            {quienesSomos.titulo}
-          </h1>
-          <p className="mx-auto max-w-4xl text-center font-paragraph text-base leading-relaxed text-background/95 md:text-lg">
-            {quienesSomos.texto}
-          </p>
-        </Revelar>
-      </CarruselHero>
+      <CabeceraPagina
+        titulo={quienesSomos.titulo}
+        frase={quienesSomos.frase}
+        foto={quienesSomos.foto}
+        alt={quienesSomos.alt}
+        nota={quienesSomos.nota}
+      />
 
-      {/* Valores */}
-      <section id="valores" className="w-full bg-background">
-        <div className="mx-auto max-w-[100rem] px-6 py-20 md:px-16 lg:px-24">
-          <Revelar className="mb-16 flex justify-center">
-            <Image
-              src={quienesSomos.imagenValores}
-              alt="Nuestros Valores"
-              width={1200}
-              height={200}
-              className="h-auto w-full max-w-xl"
-            />
-          </Revelar>
-          <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      <section className="w-full py-section-gap">
+        <div className="container">
+          <p className="max-w-[60ch] text-lead text-ink">{quienesSomos.texto}</p>
+        </div>
+      </section>
+
+      {/* Valores: seis en una rejilla de líneas finas */}
+      <section id="valores" className="w-full bg-paper-2 py-section-gap">
+        <div className="container">
+          <h2>Nuestros Valores</h2>
+          <ul className="mt-2xl grid border-t border-rule md:grid-cols-2 lg:grid-cols-3">
             {valores.map((v, i) => (
-              <Revelar as="li" key={v.nombre} retraso={(i % 3) * 100} className={`h-full rounded-3xl border-2 bg-background p-8 ${i % 2 ? 'border-secondary/20' : 'border-primary/20'}`}>
-                  <h3 className="mb-4 font-heading text-xl font-bold text-foreground">{v.nombre}</h3>
-                  <p className="font-paragraph text-sm text-foreground/80">{v.texto}</p>
-                </Revelar>
+              <li key={v.nombre} className="border-b border-rule py-xl md:pr-xl">
+                <h3 className={`text-2xl ${tonos[i]}`}>{v.nombre}</h3>
+                <p className="mt-sm max-w-[38ch] text-ink-2">{v.texto}</p>
+              </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* Equipo */}
-      <section
-        id="equipo"
-        className="fondo-fijo w-full bg-background"
-        style={{ backgroundImage: 'url(/img/quienes/fondo-equipo.png)' }}
-      >
-        <div className="mx-auto max-w-[100rem] px-6 py-20 md:px-16 lg:px-24">
-          <h2 className="mb-16 text-center font-heading text-4xl text-foreground md:text-6xl">Equipo y Colaboradores</h2>
-          <ul className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
+      {/* Equipo: retratos limpios, nombre y cargo debajo */}
+      <section id="equipo" className="w-full py-section-gap">
+        <div className="container">
+          <h2>Equipo y Colaboradores</h2>
+          <ul className="mt-2xl grid grid-cols-2 gap-x-lg gap-y-xl md:grid-cols-3 lg:grid-cols-4">
             {equipo.map((p, i) => (
-              <Revelar as="li" key={p.nombre} retraso={(i % 4) * 80} className={`group flex h-full flex-col overflow-hidden rounded-3xl border-4 bg-background shadow-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl ${bordes[i % bordes.length]}`}>
-                  <div className="relative isolate aspect-square bg-retrato-fondo">
-                    <Image
-                      src={p.foto}
-                      alt={`Retrato de ${p.nombre}`}
-                      fill
-                      sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                      className={`${p.nombre === 'Tatiana González Martínez' ? 'object-cover object-top pt-5 brightness-[1.1]' : `object-cover ${['Lina Hernández Pareja', 'Sonia Marín', 'Dina Burlis'].includes(p.nombre) ? 'object-top' : 'object-[50%_30%]'}`} ${['Alba del Cid Sainz', 'Lourdes Soriano Samper'].includes(p.nombre) ? '' : 'mix-blend-multiply'}`}
-                    />
-                  </div>
-                  <div className="flex-1 border-t-2 border-foreground/20 bg-background p-4">
-                    <h3 className="mb-1 font-heading text-sm font-bold text-foreground transition-colors duration-300 group-hover:text-primary md:text-base">
-                      {p.nombre}
-                    </h3>
-                    <p className="font-paragraph text-xs leading-snug text-foreground/70">{p.cargo}</p>
-                  </div>
-                </Revelar>
+              <Revelar as="li" key={p.nombre} retraso={(i % 4) * 60}>
+                <div className="foto relative aspect-[4/5] bg-paper-2">
+                  <Image
+                    src={p.foto}
+                    alt={`Retrato de ${p.nombre}`}
+                    fill
+                    sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                    className={`object-cover ${arriba.includes(p.nombre) ? 'object-top' : 'object-[50%_30%]'} ${
+                      sinFundir.includes(p.nombre) ? '' : 'mix-blend-multiply'
+                    }`}
+                  />
+                </div>
+                <h3 className="mt-md text-lg">{p.nombre}</h3>
+                <p className="mt-2xs text-sm text-ink-2">{p.cargo}</p>
+              </Revelar>
             ))}
           </ul>
         </div>
       </section>
 
       {/* Patronato */}
-      <section id="patronato" className="w-full bg-background">
-        <div className="mx-auto max-w-[100rem] px-6 py-24 md:px-16 lg:px-24">
-          <Revelar className="mb-16 text-center">
-            <h2 className="mb-6 font-heading text-5xl text-foreground">Patronato</h2>
-            <p className="mx-auto max-w-3xl font-paragraph text-base text-foreground/80">{patronato.texto}</p>
-          </Revelar>
-          <ul className="flex flex-wrap justify-center gap-6">
-            {patronato.miembros.map((m, i) => (
-              <Revelar as="li" key={m.nombre} retraso={i * 80} className="group flex w-36 flex-col items-center md:w-44">
-                  <div className="relative h-40 w-32 overflow-hidden rounded-2xl border-4 border-primary bg-foreground/5 transition-all duration-300 hover:shadow-lg md:h-52 md:w-40">
-                    <Image src={m.foto} alt={m.nombre} fill sizes="160px" className="object-cover" />
-                  </div>
-                  <h3 className="mt-4 text-center font-heading text-base leading-snug text-primary md:text-lg">{m.nombre}</h3>
-                  <p className="mt-1 text-center font-paragraph text-sm font-semibold tracking-wider text-foreground/60">
-                    {m.cargo}
-                  </p>
-                </Revelar>
+      <section id="patronato" className="w-full border-t border-rule py-section-gap">
+        <div className="container grid gap-2xl lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2>Patronato</h2>
+            <p className="mt-lg max-w-[34ch] text-ink-2">{patronato.texto}</p>
+          </div>
+          <ul className="grid grid-cols-2 gap-x-lg gap-y-xl sm:grid-cols-3 lg:col-span-8">
+            {patronato.miembros.map((m) => (
+              <li key={m.nombre}>
+                <div className="foto relative aspect-[4/5]">
+                  <Image src={m.foto} alt={`Retrato de ${m.nombre}`} fill sizes="(min-width: 1024px) 20vw, 45vw" className="object-cover object-top" />
+                </div>
+                <h3 className="mt-md text-lg">{m.nombre}</h3>
+                <p className="mt-2xs text-sm text-ink-2">{m.cargo}</p>
+              </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* Transparencia */}
-      <section
-        id="transparencia"
-        className="fondo-fijo relative w-full overflow-hidden py-24 md:py-32"
-        style={{ backgroundImage: 'url(/img/quienes/fondo-transparencia.png)' }}
-      >
-        <div className="mx-auto max-w-[100rem] px-6 md:px-12 lg:px-16">
-          <Revelar className="mb-20 text-center md:mb-28">
-            <p className="mb-4 font-paragraph text-xs font-bold uppercase tracking-wide text-destructive md:text-sm">
-              {transparencia.antetitulo}
-            </p>
-            <h2 className="mb-8 font-heading text-5xl leading-tight text-foreground md:text-6xl lg:text-7xl">
-              {transparencia.titulo}
-            </h2>
-            <p className="mx-auto max-w-3xl font-paragraph text-base font-bold text-foreground/70">{transparencia.texto}</p>
-          </Revelar>
-
-          <ul className="mb-20 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {transparencia.documentos.map((d, i) => {
-              const Icono = iconosDocs[i]
-              const tarjeta = (
-                <div className="relative h-full overflow-hidden rounded-2xl border border-foreground/10 bg-background p-8 transition-all duration-300 hover:border-primary/40">
-                  <div className="mb-6 flex size-16 items-center justify-center rounded-xl bg-primary p-3">
-                    <Icono className="size-8 text-white" aria-hidden="true" />
-                  </div>
-                  <h3 className="mb-3 font-heading text-xl text-foreground transition-colors duration-300 group-hover:text-primary">
-                    {d.nombre}
-                  </h3>
-                  <p className="mb-4 font-paragraph text-sm text-foreground/70">{d.texto}</p>
-                  {d.url ? (
-                    <span className="flex items-center gap-1 font-paragraph text-sm font-semibold text-primary">
-                      Saber más
-                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                    </span>
-                  ) : (
-                    <p className="font-paragraph text-sm font-semibold italic text-foreground/60">Próximamente</p>
-                  )}
-                </div>
+      {/* Transparencia: los documentos en filas */}
+      <section id="transparencia" className="w-full bg-ink py-section-gap text-paper">
+        <div className="container grid gap-2xl lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h2 className="text-paper">{transparencia.titulo}</h2>
+            <p className="mt-lg max-w-[44ch] text-paper-3">{transparencia.texto}</p>
+            <a href={transparencia.documentosUrl} target="_blank" rel="noopener noreferrer" className="boton boton--claro mt-xl">
+              Ver Documentos
+            </a>
+          </div>
+          <ul className="border-t border-paper/25 lg:col-span-6 lg:col-start-7">
+            {transparencia.documentos.map((d) => {
+              const contenido = (
+                <>
+                  <span className="font-display text-title font-bold text-paper">{d.nombre}</span>
+                  <span className="text-paper-3">{d.texto}</span>
+                  <span className={`text-sm ${d.url ? 'text-groc underline underline-offset-4' : 'text-paper-3'}`}>
+                    {d.url ? 'Abrir documento' : 'Próximamente'}
+                  </span>
+                </>
               )
               return (
-                <Revelar as="li" key={d.nombre} retraso={i * 100} className="group h-full">
-                    {d.url ? (
-                      <a href={d.url} target="_blank" rel="noopener noreferrer" className="block h-full">
-                        {tarjeta}
-                      </a>
-                    ) : (
-                      tarjeta
-                    )}
-                  </Revelar>
+                <li key={d.nombre} className="border-b border-paper/25">
+                  {d.url ? (
+                    <a
+                      href={d.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="grid gap-xs rounded-card py-lg transition-colors hover:bg-paper/5 active:bg-paper/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-groc"
+                    >
+                      {contenido}
+                    </a>
+                  ) : (
+                    <div className="grid gap-xs py-lg">{contenido}</div>
+                  )}
+                </li>
               )
             })}
           </ul>
-
-          <Revelar className="rounded-2xl border border-primary/20 bg-background p-12 text-center md:p-16">
-            <h3 className="mb-4 font-heading text-3xl text-foreground md:text-4xl">¿Quieres conocer más detalles?</h3>
-            <p className="mx-auto mb-8 max-w-2xl font-paragraph text-base text-foreground/70">
-              Accede a nuestros documentos y reportes de impacto.
-            </p>
-            <a
-              href={transparencia.documentosUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 text-sm font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-lg"
-            >
-              Ver Documentos
-              <ArrowRight className="size-5" aria-hidden="true" />
-            </a>
-          </Revelar>
         </div>
       </section>
 

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
-import { MapPin } from 'lucide-react'
+import { CabeceraPagina } from '@/components/cabecera-pagina'
 import { Colaboradores } from '@/components/colaboradores'
 import { IconoImpacto } from '@/components/icono-impacto'
 import { Revelar } from '@/components/revelar'
@@ -11,129 +10,92 @@ export const metadata: Metadata = {
   description: impacto.subtitulo,
 }
 
-const iniciales = (nombre: string) =>
-  nombre
-    .split(' ')
-    .slice(0, 2)
-    .map((p) => p[0])
-    .join('')
-
-// En Wix los círculos de iniciales eran azul claro de Tailwind; aquí usan la paleta de la marca.
-const fondosIniciales = ['bg-primary/20', 'bg-secondary/25', 'bg-groc/30', 'bg-blau/20']
-const coloresCifras = ['text-primary', 'text-secondary', 'text-groc', 'text-blau']
+const coloresCifras = ['text-terracota', 'text-verde-oscuro', 'text-blau', 'text-granate']
 
 export default function Impacto() {
+  const [destacado, ...resto] = [...impacto.testimonios].sort((a, b) => b.texto.length - a.texto.length)
+
   return (
     <>
-      <section className="relative w-full bg-cover bg-center bg-no-repeat py-24 md:py-32" style={{ backgroundImage: `url(${impacto.imagen})` }}>
-        <div className="absolute inset-0 bg-black/40" />
-        <Revelar className="relative z-10 mx-auto max-w-[100rem] px-8 md:px-16 lg:px-24">
-          <h1 className="mb-8 text-center font-heading text-5xl text-primary-foreground lg:text-8xl">{impacto.titulo}</h1>
-          <p className="mx-auto max-w-4xl text-center font-paragraph text-base font-bold text-primary-foreground md:text-lg">
-            {impacto.subtitulo}
-          </p>
-        </Revelar>
-      </section>
+      <CabeceraPagina
+        titulo={impacto.titulo}
+        frase={impacto.subtitulo}
+        foto={impacto.imagen}
+        alt={impacto.alt}
+        encuadre="object-[50%_35%]"
+        nota="Taller en un aula"
+      />
 
-      <section id="cifras" className="w-full scroll-mt-24 bg-background py-24 md:py-32">
-        <div className="mx-auto max-w-[100rem] px-6 md:px-16 lg:px-24">
-          <Revelar className="mb-2 flex justify-center">
-            <Image
-              src={impacto.mapa}
-              alt="Nuestro impacto en números"
-              width={900}
-              height={700}
-              sizes="(min-width: 768px) 700px, 100vw"
-              className="h-auto w-full max-w-3xl"
-            />
-          </Revelar>
-          <div className="mb-14 flex items-center justify-center gap-4 text-primary">
-            <span className="h-0.5 w-12 bg-current" aria-hidden="true" />
-            <p className="font-heading text-4xl font-bold tracking-widest">{impacto.anioCifras}</p>
-            <span className="h-0.5 w-12 bg-current" aria-hidden="true" />
-          </div>
-          <dl className="grid grid-cols-2 gap-12 md:grid-cols-4">
+      {/* Las cifras del año, grandes, en una rejilla de líneas finas */}
+      <section id="cifras" className="w-full scroll-mt-24 py-section-gap">
+        <div className="container">
+          <h2>Nuestro impacto en {impacto.anioCifras}</h2>
+          <dl className="mt-2xl grid grid-cols-2 border-t border-rule lg:grid-cols-4">
             {impacto.cifras.map((c, i) => (
-              <Revelar key={c.texto} retraso={i * 100} className="flex flex-col-reverse justify-end text-center">
-                <dt className="font-paragraph text-lg text-secondary-foreground md:text-xl">{c.texto}</dt>
-                <dd className={`mb-4 flex items-center justify-center gap-2 font-heading text-5xl md:text-6xl ${coloresCifras[i % coloresCifras.length]}`}>
-                  <IconoImpacto tipo={c.icono} className="size-9 shrink-0 -rotate-6 md:size-11" />
-                  <span>{c.valor}</span>
+              <div key={c.texto} className="flex flex-col-reverse justify-end gap-xs border-b border-rule py-xl pr-md">
+                <dt className="text-ink-2">{c.texto}</dt>
+                <dd className={`flex items-center gap-sm font-display text-display-s font-bold leading-none tabular-nums ${coloresCifras[i % coloresCifras.length]}`}>
+                  {c.valor}
+                  <IconoImpacto tipo={c.icono} className="size-8 shrink-0 opacity-80" />
                 </dd>
-              </Revelar>
+              </div>
             ))}
           </dl>
         </div>
       </section>
 
-      <section className="w-full bg-cover bg-center bg-no-repeat py-24 md:py-32" style={{ backgroundImage: 'url(/img/impacto/fondo-donde.png)' }}>
-        <div className="mx-auto max-w-[100rem] px-6 md:px-16 lg:px-24">
-          <Revelar className="mb-16 text-center">
-            <h2 className="mb-6 font-heading text-4xl text-foreground md:text-5xl">{impacto.tituloDonde}</h2>
-            <p className="mx-auto max-w-3xl font-paragraph text-base text-foreground/80">{impacto.subtituloDonde}</p>
-          </Revelar>
-          <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-            {impacto.lugares.map((l, i) => (
-              <Revelar
-                as="li"
-                key={l.nombre}
-                retraso={i * 100}
-                className="flex flex-col items-center rounded-2xl border-2 border-foreground/10 bg-background p-6 text-center transition-colors hover:border-primary"
-              >
-                <span className="mb-4 flex size-12 items-center justify-center rounded-full bg-groc text-white">
-                  <MapPin className="size-5" aria-hidden="true" />
-                </span>
-                <h3 className="mb-2 font-heading text-lg text-foreground md:text-xl">{l.nombre}</h3>
-                <p className="font-paragraph text-sm text-foreground/80">{l.texto}</p>
+      {/* Dónde trabajamos: las cinco ciudades en filas */}
+      <section className="w-full bg-paper-2 py-section-gap">
+        <div className="container grid gap-2xl lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2>{impacto.tituloDonde}</h2>
+            <p className="mt-lg max-w-[34ch] text-ink-2">{impacto.subtituloDonde}</p>
+          </div>
+          <ol className="border-t border-rule lg:col-span-8">
+            {impacto.lugares.map((l) => (
+              <li key={l.nombre} className="grid gap-2xs border-b border-rule py-lg md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-lg">
+                <h3 className="text-2xl">{l.nombre}</h3>
+                <p className="text-ink-2">{l.texto}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Testimonios: el más largo destacado y grande, el resto en dos columnas */}
+      <section className="w-full py-section-gap">
+        <div className="container">
+          <div className="grid gap-lg lg:grid-cols-12 lg:items-end">
+            <h2 className="lg:col-span-6">{impacto.tituloTestimonios}</h2>
+            <p className="lead text-ink-2 lg:col-span-5 lg:col-start-8">{impacto.subtituloTestimonios}</p>
+          </div>
+
+          <figure className="mt-2xl border-l-4 border-terracota pl-lg md:pl-xl">
+            <blockquote>
+              <p className="max-w-[60ch] text-lead text-ink">“{destacado.texto}”</p>
+            </blockquote>
+            <figcaption className="mt-lg">
+              <span className="block font-bold text-ink">{destacado.nombre}</span>
+              <span className="text-sm text-ink-2">{destacado.rol}</span>
+            </figcaption>
+          </figure>
+
+          <ul className="mt-2xl grid gap-x-2xl gap-y-xl border-t border-rule pt-xl md:grid-cols-2">
+            {resto.map((t, i) => (
+              <Revelar as="li" key={t.nombre} retraso={(i % 2) * 80}>
+                <figure>
+                  <blockquote>
+                    <p className="text-ink">“{t.texto}”</p>
+                  </blockquote>
+                  <figcaption className="mt-md">
+                    <span className="block font-bold text-ink">{t.nombre}</span>
+                    <span className="text-sm text-ink-2">{t.rol}</span>
+                  </figcaption>
+                </figure>
               </Revelar>
             ))}
           </ul>
         </div>
-      </section>
-
-      <section className="relative w-full overflow-hidden px-6 py-24 md:px-16 md:py-32 lg:px-24">
-        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-primary/5 to-secondary/5" />
-        <Revelar className="relative z-10 mb-20 text-center">
-          <p className="mb-4 font-paragraph text-sm font-bold uppercase tracking-widest text-destructive">
-            {impacto.antetituloTestimonios}
-          </p>
-          <h2 className="mb-6 font-heading text-4xl leading-tight text-foreground md:text-6xl lg:text-7xl">
-            {impacto.tituloTestimonios}
-          </h2>
-          <p className="mx-auto max-w-4xl font-paragraph text-base text-foreground/70 md:text-lg">{impacto.subtituloTestimonios}</p>
-        </Revelar>
-        <ul className="mx-auto grid max-w-[100rem] grid-cols-1 gap-8 md:grid-cols-2">
-          {impacto.testimonios.map((t, i) => (
-            <Revelar
-              as="li"
-              key={t.nombre}
-              retraso={(i % 2) * 120}
-              className="relative flex flex-col overflow-hidden rounded-2xl border-2 border-transparent bg-primary-foreground bg-cover bg-center p-8 shadow-xl hover:border-primary/50 hover:shadow-2xl md:p-10 lg:p-12"
-            >
-              <div
-                className="absolute inset-0 bg-cover bg-center"
-                style={{ backgroundImage: 'url(/img/impacto/fondo-testimonios.png)' }}
-                aria-hidden="true"
-              />
-              <figure className="relative z-10 flex h-full flex-col">
-                <figcaption className="mb-6 flex flex-col items-center text-center">
-                  <span
-                    className={`mb-4 flex size-12 shrink-0 items-center justify-center rounded-full border-4 border-white shadow-lg ${fondosIniciales[i % fondosIniciales.length]}`}
-                  >
-                    <span className="font-heading text-lg font-bold text-foreground">{iniciales(t.nombre)}</span>
-                  </span>
-                  <span className="font-heading text-sm font-bold text-foreground">{t.nombre}</span>
-                  <span className="font-paragraph text-xs text-foreground/60">{t.rol}</span>
-                </figcaption>
-                <div className="mb-6 h-0.5 w-full rounded-full bg-gradient-to-r from-primary to-secondary" />
-                <blockquote className="flex-grow text-center font-paragraph text-sm leading-relaxed text-foreground/80">
-                  <span className="mr-1 align-text-bottom font-serif text-5xl font-bold leading-none text-primary/40">“</span>
-                  {t.texto}
-                </blockquote>
-              </figure>
-            </Revelar>
-          ))}
-        </ul>
       </section>
 
       <Colaboradores />

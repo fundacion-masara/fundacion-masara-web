@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Building2, CircleCheck, Heart, Package, Star, Users } from 'lucide-react'
+import { CabeceraPagina } from '@/components/cabecera-pagina'
 import { Colaboradores } from '@/components/colaboradores'
+import { NotaMano } from '@/components/costura'
 import { FormularioColabora } from '@/components/formularios'
-import { Revelar } from '@/components/revelar'
 import { colabora as c } from '@/content/colabora'
 
 export const metadata: Metadata = {
@@ -12,31 +12,35 @@ export const metadata: Metadata = {
   description: 'Voluntariado, alianzas con empresas, centros educativos y entidades: súmate a la Fundación Masara Karuna.',
 }
 
-// En Wix estos botones no hacían nada; ahora llevan al formulario de inscripción.
-const botonPrimario =
-  'inline-block rounded-lg bg-primary px-8 py-3 font-paragraph text-sm font-semibold text-white transition-colors hover:bg-primary/90'
-
-const iconosEmpresa = [Star, Package, Building2]
+/** Lista de modalidades en una rejilla de líneas finas. */
+function Modalidades({ items, columnas }: { items: { titulo: string; texto: string }[]; columnas: string }) {
+  return (
+    <ul className={`mt-2xl grid gap-x-xl border-t border-rule ${columnas}`}>
+      {items.map((m) => (
+        <li key={m.titulo} className="border-b border-rule py-lg">
+          <h3 className="text-2xl">{m.titulo}</h3>
+          <p className="mt-xs max-w-[40ch] text-ink-2">{m.texto}</p>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 export default function Colabora() {
   return (
     <>
-      <section className="relative h-96 w-full overflow-hidden">
-        <Image src={c.imagen} alt="Colabora con nosotros - Voluntariado y alianzas" fill priority sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-black/40" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <h1 className="animate-aparecer px-4 text-center font-heading text-5xl font-bold text-white md:text-6xl">{c.titulo}</h1>
-        </div>
-      </section>
+      <CabeceraPagina titulo={c.titulo} frase={c.voluntariado.titulo} foto={c.imagen} alt={c.alt}>
+        <Link href="#inscripcion" className="boton">
+          Inscríbete
+        </Link>
+      </CabeceraPagina>
 
-      <nav aria-label="Formas de colaborar" className="bg-background py-6">
-        <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-4 rounded-xl border border-foreground/10 bg-background px-4 py-4 shadow-lg md:py-6 lg:grid-cols-4 lg:py-8">
+      {/* Las cuatro maneras de colaborar, como índice */}
+      <nav aria-label="Formas de colaborar" className="w-full border-b border-rule">
+        <ul className="container flex flex-wrap gap-x-xs gap-y-2xs py-md">
           {c.pestanas.map((p) => (
             <li key={p.id}>
-              <a
-                href={`#${p.id}`}
-                className="block rounded-lg bg-white px-4 py-3 text-center font-paragraph text-base font-semibold text-secondary-foreground shadow-sm transition-all duration-300 hover:bg-groc hover:text-white"
-              >
+              <a href={`#${p.id}`} className="enlace-nav">
                 {p.texto}
               </a>
             </li>
@@ -44,178 +48,139 @@ export default function Colabora() {
         </ul>
       </nav>
 
-      <section
-        id="voluntariado"
-        className="fondo-fijo relative scroll-mt-24 bg-[#f1cd9480] px-4 py-20"
-        style={{ backgroundImage: 'url(/img/colabora/fondo-voluntariado.png)' }}
-      >
-        <div className="mx-auto max-w-7xl">
-          <Revelar className="mb-16 text-center">
-            <h2 className="mb-4 font-heading text-4xl font-bold text-foreground md:text-5xl">Sé Voluntario</h2>
-            <p className="mb-4 font-paragraph text-lg font-bold text-secondary-foreground">{c.voluntariado.titulo}</p>
-            <p className="mx-auto max-w-2xl font-paragraph text-base text-foreground/70">{c.voluntariado.texto}</p>
-          </Revelar>
-          <ul className="mx-auto mb-12 grid max-w-3xl grid-cols-1 gap-8 md:grid-cols-2">
-            {c.voluntariado.modalidades.map((m, i) => {
-              const Icono = i ? Heart : Users
-              return (
-                <Revelar
-                  as="li"
-                  key={m.titulo}
-                  retraso={i * 120}
-                  className="rounded-xl border border-secondary/10 bg-background p-8 text-center transition-all duration-300 hover:border-primary/30 hover:shadow-xl"
-                >
-                  <div className="mb-6 flex justify-center">
-                    <div className="rounded-full bg-groc/30 p-4">
-                      <Icono className="size-8 text-foreground" aria-hidden="true" />
-                    </div>
-                  </div>
-                  <h3 className="mb-4 font-heading text-xl font-bold text-foreground">{m.titulo}</h3>
-                  <p className="font-paragraph text-sm text-foreground/70">{m.texto}</p>
-                </Revelar>
-              )
-            })}
-          </ul>
-          <div className="flex justify-center">
-            <Link href="#inscripcion" className={botonPrimario}>
-              Inscríbete como Voluntario →
-            </Link>
+      <section id="voluntariado" className="w-full scroll-mt-24 py-section-gap">
+        <div className="container">
+          <div className="grid gap-lg lg:grid-cols-12 lg:items-end">
+            <h2 className="lg:col-span-6">Sé Voluntario</h2>
+            <p className="lead text-ink-2 lg:col-span-5 lg:col-start-8">{c.voluntariado.texto}</p>
           </div>
+          <Modalidades items={c.voluntariado.modalidades} columnas="md:grid-cols-2" />
+          <Link href="#inscripcion" className="boton mt-xl">
+            Inscríbete como Voluntario
+          </Link>
         </div>
       </section>
 
-      <section id="empresas" className="scroll-mt-24 bg-[#c4d2ad] px-4 py-20">
-        <div className="mx-auto max-w-7xl">
-          <Revelar className="mb-16 text-center">
-            <h2 className="mb-4 font-heading text-4xl font-bold text-foreground md:text-5xl">Alianzas con Empresas</h2>
-            <p className="mb-4 font-paragraph text-lg font-bold text-secondary-foreground">{c.empresas.titulo}</p>
-            <p className="mx-auto max-w-2xl font-paragraph text-base text-foreground/70">{c.empresas.texto}</p>
-          </Revelar>
-          <ul className="mb-12 grid grid-cols-1 gap-8 md:grid-cols-3">
-            {c.empresas.modalidades.map((m, i) => {
-              const Icono = iconosEmpresa[i]
-              return (
-                <Revelar as="li" key={m.titulo} retraso={i * 120} className="rounded-lg bg-white p-8 text-center transition-shadow hover:shadow-lg">
-                  <div className="mb-4 flex justify-center">
-                    <Icono className="size-12 text-secondary" aria-hidden="true" />
-                  </div>
-                  <h3 className="mb-3 font-heading text-xl font-bold text-foreground">{m.titulo}</h3>
-                  <p className="font-paragraph text-sm text-foreground/70">{m.texto}</p>
-                </Revelar>
-              )
-            })}
-          </ul>
-          <div className="flex justify-center">
-            <Link href="#inscripcion" className={botonPrimario}>
-              Más Información →
-            </Link>
+      <section id="empresas" className="w-full scroll-mt-24 bg-paper-2 py-section-gap">
+        <div className="container">
+          <div className="grid gap-lg lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-6">
+              <h2>Alianzas con Empresas</h2>
+              <p className="mt-md text-lg font-semibold text-verde-oscuro">{c.empresas.titulo}</p>
+            </div>
+            <p className="lead text-ink-2 lg:col-span-5 lg:col-start-8">{c.empresas.texto}</p>
           </div>
+          <Modalidades items={c.empresas.modalidades} columnas="md:grid-cols-3" />
+          <Link href="#inscripcion" className="boton mt-xl">
+            Más Información
+          </Link>
         </div>
       </section>
 
-      <section className="bg-background bg-cover bg-center bg-no-repeat px-4 py-20" style={{ backgroundImage: 'url(/img/colabora/fondo-testimonios.png)' }}>
-        <div className="mx-auto max-w-7xl">
-          <h2 className="mb-16 text-center font-heading text-4xl font-bold text-foreground">{c.testimonios.titulo}</h2>
-          <ul className="grid grid-cols-1 gap-12 md:grid-cols-2">
-            {c.testimonios.lista.map((t, i) => (
-              <Revelar as="li" key={t.nombre} retraso={i * 120} className="text-center">
-                <figure>
-                  <div className="mx-auto mb-6 flex size-16 items-center justify-center rounded-full bg-background">
-                    <span className="text-2xl font-bold text-primary">{t.nombre[0]}</span>
-                  </div>
-                  <blockquote className="mb-6 font-paragraph text-sm italic text-foreground/70">“{t.texto}”</blockquote>
-                  <figcaption>
-                    <span className="mb-1 block font-heading text-lg font-bold text-foreground">{t.nombre}</span>
-                    <span className="font-paragraph text-xs text-primary">{t.rol}</span>
+      <section className="w-full py-section-gap">
+        <div className="container">
+          <h2>{c.testimonios.titulo}</h2>
+          <ul className="mt-2xl grid gap-2xl md:grid-cols-2">
+            {c.testimonios.lista.map((t) => (
+              <li key={t.nombre}>
+                <figure className="border-l-4 border-terracota pl-lg">
+                  <blockquote>
+                    <p className="text-lead text-ink">“{t.texto}”</p>
+                  </blockquote>
+                  <figcaption className="mt-md">
+                    <span className="block font-bold text-ink">{t.nombre}</span>
+                    <span className="text-sm text-ink-2">{t.rol}</span>
                   </figcaption>
                 </figure>
-              </Revelar>
+              </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section id="centro-educativo" className="scroll-mt-24 bg-[#a4b6d4] px-4 py-20">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 md:grid-cols-2">
-          <Revelar>
-            <h2 className="mb-6 font-heading text-4xl font-bold text-foreground md:text-5xl">{c.centroEducativo.titulo}</h2>
-            <p className="mb-8 font-paragraph text-base text-foreground/70">{c.centroEducativo.texto}</p>
-            <ul className="mb-8 space-y-4">
+      <section id="centro-educativo" className="w-full scroll-mt-24 border-t border-rule py-section-gap">
+        <div className="container grid items-center gap-2xl lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <div>
+            <h2>{c.centroEducativo.titulo}</h2>
+            <p className="mt-lg max-w-[52ch] text-ink-2">{c.centroEducativo.texto}</p>
+            <ul className="lista-cruz mt-xl border-t border-rule">
               {c.centroEducativo.puntos.map((pt) => (
-                <li key={pt} className="flex items-start gap-4">
-                  <CircleCheck className="size-6 shrink-0 text-foreground" aria-hidden="true" />
-                  <p className="font-paragraph text-sm text-foreground/80">{pt}</p>
+                <li key={pt} className="border-b border-rule py-sm text-ink">
+                  {pt}
                 </li>
               ))}
             </ul>
-            <Link href="#inscripcion" className={botonPrimario}>
-              Más Información →
+            <Link href="#inscripcion" className="boton mt-xl">
+              Más Información
             </Link>
-          </Revelar>
-          <Revelar retraso={120} className="relative h-96 overflow-hidden rounded-lg">
-            <Image src={c.centroEducativo.imagen} alt="Colaboración en centro educativo" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-          </Revelar>
+          </div>
+          <figure className="lg:-rotate-1">
+            <div className="foto foto--cosida relative aspect-[4/5] w-full">
+              <Image src={c.centroEducativo.imagen} alt={c.centroEducativo.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-[50%_30%]" />
+            </div>
+            <NotaMano>{c.centroEducativo.nota}</NotaMano>
+          </figure>
         </div>
       </section>
 
-      <section id="entidad" className="scroll-mt-24 bg-cover bg-center bg-no-repeat px-4 py-20" style={{ backgroundImage: 'url(/img/colabora/fondo-entidad.png)' }}>
-        <Revelar className="mx-auto max-w-3xl">
-          <h2 className="mb-6 font-heading text-4xl font-bold text-foreground md:text-5xl">{c.entidad.titulo}</h2>
-          <div className="space-y-4 font-paragraph text-lg leading-relaxed text-foreground/80">
-            <p className="font-semibold text-foreground">{c.entidad.subtitulo}</p>
+      <section id="entidad" className="w-full scroll-mt-24 bg-blau py-section-gap text-paper">
+        <div className="container grid gap-2xl lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h2 className="text-paper">{c.entidad.titulo}</h2>
+            <p className="mt-lg text-lead font-semibold text-paper">{c.entidad.subtitulo}</p>
+          </div>
+          <div className="flex flex-col gap-md text-paper/90 lg:col-span-6 lg:col-start-7">
             {c.entidad.parrafos.map((p) => (
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
+            <Link href="#inscripcion" className="boton boton--claro mt-md self-start">
+              Escríbenos
+            </Link>
           </div>
-          <Link href="#inscripcion" className={`${botonPrimario} mt-8`}>
-            Escríbenos →
-          </Link>
-        </Revelar>
-      </section>
-
-      {/* Nuevo: en Wix no había forma de inscribirse desde la web. */}
-      <section id="inscripcion" className="scroll-mt-24 bg-background px-4 py-20">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
-          <Revelar>
-            <h2 className="mb-6 font-heading text-4xl font-bold text-foreground md:text-5xl">Súmate</h2>
-            <p className="font-paragraph text-lg text-foreground/70">
-              Cuéntanos cómo quieres colaborar y te escribiremos para conocernos. Sin compromiso.
-            </p>
-          </Revelar>
-          <Revelar retraso={120} className="rounded-2xl border border-foreground/10 bg-white p-7 shadow-sm sm:p-10">
-            <FormularioColabora />
-          </Revelar>
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-[#fffbf0] px-4 py-20">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 md:grid-cols-2">
-          <Revelar>
-            <h2 className="mb-6 font-heading text-4xl font-bold text-foreground md:text-5xl">{c.fiscal.titulo}</h2>
-            <p className="mb-8 font-paragraph text-base text-foreground/70">{c.fiscal.texto}</p>
-            <ul className="mb-8 space-y-4">
+      <section id="inscripcion" className="w-full scroll-mt-24 py-section-gap">
+        <div className="container grid gap-2xl lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2>Súmate</h2>
+            <p className="mt-lg max-w-[34ch] text-ink-2">
+              Cuéntanos cómo quieres colaborar y te escribiremos para conocernos. Sin compromiso.
+            </p>
+          </div>
+          <div className="lg:col-span-7 lg:col-start-6">
+            <FormularioColabora />
+          </div>
+        </div>
+      </section>
+
+      <section className="w-full bg-paper-2 py-section-gap">
+        <div className="container grid items-center gap-2xl lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <div>
+            <h2>{c.fiscal.titulo}</h2>
+            <p className="mt-lg max-w-[52ch] text-ink-2">{c.fiscal.texto}</p>
+            <ul className="lista-cruz mt-xl border-t border-rule">
               {c.fiscal.puntos.map((pt) => (
-                <li key={pt} className="flex items-start gap-3">
-                  <CircleCheck className="size-6 shrink-0 text-primary" aria-hidden="true" />
-                  <span className="font-paragraph text-sm text-foreground/80">{pt}</span>
+                <li key={pt} className="border-b border-rule py-sm text-ink">
+                  {pt}
                 </li>
               ))}
             </ul>
-            <div className="flex flex-wrap gap-4">
-              <Link href="/donaciones" className={botonPrimario}>
-                Donar Ahora →
+            <div className="mt-xl flex flex-wrap gap-sm">
+              <Link href="/donaciones" className="boton">
+                Donar Ahora
               </Link>
-              <Link
-                href="/donaciones#ventajas"
-                className="rounded-lg border-2 border-primary bg-white px-8 py-3 font-paragraph text-sm font-semibold text-primary transition-colors hover:bg-primary/5"
-              >
+              <Link href="/donaciones#ventajas" className="boton boton--discreto">
                 Ver Más
               </Link>
             </div>
-          </Revelar>
-          <Revelar retraso={120} className="relative h-96 overflow-hidden rounded-lg">
-            <Image src={c.fiscal.imagen} alt="Ventajas fiscales por donación" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-          </Revelar>
+          </div>
+          <figure className="lg:rotate-1">
+            <div className="foto foto--cosida relative aspect-[4/3] w-full">
+              <Image src={c.fiscal.imagen} alt={c.fiscal.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+            </div>
+            <NotaMano className="text-right">{c.fiscal.nota}</NotaMano>
+          </figure>
         </div>
       </section>
 

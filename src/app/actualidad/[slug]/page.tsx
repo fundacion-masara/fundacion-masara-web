@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, Calendar } from 'lucide-react'
 import { formatearFecha, noticiaPorSlug, noticiasPublicadas, type Bloque } from '@/content/noticias'
 
 export function generateStaticParams() {
@@ -19,30 +18,30 @@ export async function generateMetadata(props: PageProps<'/actualidad/[slug]'>): 
   }
 }
 
-// En Wix el cuerpo era un único bloque de texto plano; aquí lleva intertítulos, listas y citas.
+const enlace =
+  'rounded-card text-sm font-semibold text-accent underline underline-offset-4 hover:text-granate active:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus'
+
+// El cuerpo lleva intertítulos, listas y citas.
 function Contenido({ bloque }: { bloque: Bloque }) {
   switch (bloque.tipo) {
     case 'h2':
-      return <h2 className="mt-12 font-heading text-2xl font-bold text-foreground md:text-3xl">{bloque.texto}</h2>
+      return <h2 className="mt-2xl text-3xl">{bloque.texto}</h2>
     case 'cita':
       return (
-        <p className="my-10 border-l-4 border-primary pl-6 font-helvetica-neue-italic text-xl leading-snug text-primary md:text-2xl">
-          {bloque.texto}
-        </p>
+        <blockquote className="my-xl border-l-4 border-terracota pl-lg">
+          <p className="font-display text-2xl font-bold leading-snug text-ink">{bloque.texto}</p>
+        </blockquote>
       )
     case 'lista':
       return (
-        <ul className="mt-5 space-y-2">
+        <ul className="mt-md list-disc space-y-xs pl-lg marker:text-terracota">
           {bloque.items.map((it) => (
-            <li key={it} className="flex gap-3">
-              <span className="mt-2.5 size-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-              <span>{it}</span>
-            </li>
+            <li key={it}>{it}</li>
           ))}
         </ul>
       )
     default:
-      return <p className="mt-5">{bloque.texto}</p>
+      return <p className="mt-md">{bloque.texto}</p>
   }
 }
 
@@ -53,82 +52,65 @@ export default async function Noticia(props: PageProps<'/actualidad/[slug]'>) {
   const otras = noticiasPublicadas.filter((o) => o.slug !== n.slug).slice(0, 2)
 
   return (
-    <div
-      className="min-h-[600px] w-full bg-cover bg-center bg-no-repeat py-24 md:py-32"
-      style={{ backgroundImage: 'url(/img/actualidad/fondo-articulo.png)' }}
-    >
-      <div className="mx-auto max-w-[100rem] px-6 md:px-16 lg:px-24">
-        <div className="mb-8">
-          <Link
-            href="/actualidad"
-            className="inline-flex items-center gap-2 font-paragraph text-sm font-semibold text-foreground/60 transition-colors hover:text-primary"
-          >
-            <ArrowLeft className="size-5" aria-hidden="true" />
+    <>
+      <article className="w-full py-2xl lg:py-3xl">
+        <div className="container">
+          <Link href="/actualidad" className={enlace}>
             Volver a Actualidad
           </Link>
-        </div>
-
-        <article className="mx-auto max-w-5xl">
-          <div className="mb-6 flex items-center gap-2 text-foreground/60">
-            <Calendar className="size-5" aria-hidden="true" />
-            <time dateTime={n.fecha} className="font-paragraph text-base">
+          <header className="mt-xl max-w-[52rem]">
+            <time dateTime={n.fecha} className="text-sm text-muted">
               {formatearFecha(n.fecha)}
             </time>
-          </div>
-          <h1 className="mb-8 font-heading text-4xl text-foreground md:text-5xl lg:text-7xl">{n.titulo}</h1>
-          <p className="mb-12 font-paragraph text-lg leading-relaxed text-foreground/80 md:text-xl">{n.resumen}</p>
-          <div className="relative mb-12 h-[400px] w-full overflow-hidden rounded-3xl md:h-[600px]">
-            <Image src={n.imagen} alt={n.titulo} fill priority sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover" />
-          </div>
-          <div className="mx-auto max-w-3xl font-paragraph text-base leading-relaxed text-foreground/80 md:text-lg">
+            <h1 className="mt-sm text-display-s">{n.titulo}</h1>
+            <p className="lead mt-lg text-ink-2">{n.resumen}</p>
+          </header>
+          <figure className="foto relative mt-2xl aspect-[16/9] max-h-[640px] w-full">
+            <Image src={n.imagen} alt={n.titulo} fill priority sizes="(min-width: 1440px) 1312px, 100vw" className="object-cover" />
+          </figure>
+          <div className="mx-auto mt-2xl max-w-[42rem] text-lg leading-relaxed text-ink-2">
             {n.cuerpo.map((b, i) => (
               <Contenido key={i} bloque={b} />
             ))}
+            {n.etiquetas && (
+              <ul className="mt-2xl flex flex-wrap gap-x-md gap-y-xs border-t border-rule pt-lg text-sm text-muted">
+                {n.etiquetas.map((e) => (
+                  <li key={e}>#{e}</li>
+                ))}
+              </ul>
+            )}
           </div>
-          {n.etiquetas && (
-            <ul className="mx-auto mt-12 flex max-w-3xl flex-wrap gap-2">
-              {n.etiquetas.map((e) => (
-                <li key={e} className="rounded-full bg-primary/10 px-3 py-1 font-paragraph text-sm text-foreground/70">
-                  #{e}
-                </li>
-              ))}
-            </ul>
-          )}
-        </article>
+        </div>
+      </article>
 
-        {otras.length > 0 && (
-          <div className="mx-auto mt-16 max-w-5xl border-t border-foreground/10 pt-12">
-            <h2 className="mb-8 font-heading text-2xl font-bold text-foreground">Ver más artículos</h2>
-            <ul className="grid gap-6 md:grid-cols-2">
+      {otras.length > 0 && (
+        <section className="w-full border-t border-rule bg-paper-2 py-section-gap-s">
+          <div className="container">
+            <h2 className="text-3xl">Ver más artículos</h2>
+            <ul className="mt-xl grid gap-xl md:grid-cols-2">
               {otras.map((o) => (
                 <li key={o.slug}>
                   <Link
                     href={`/actualidad/${o.slug}`}
-                    className="group flex gap-5 rounded-2xl border border-foreground/10 bg-background/80 p-4 transition-all hover:border-primary/40 hover:shadow-md"
+                    className="group grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] items-center gap-lg rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
                   >
-                    <div className="relative size-24 shrink-0 overflow-hidden rounded-xl">
-                      <Image src={o.imagen} alt="" fill sizes="96px" className="object-cover" />
-                    </div>
+                    <span className="foto relative block aspect-square">
+                      <Image src={o.imagen} alt="" fill sizes="200px" className="object-cover" />
+                    </span>
                     <span>
-                      <span className="font-paragraph text-sm text-foreground/60">{formatearFecha(o.fecha)}</span>
-                      <span className="mt-1 block font-heading text-lg font-bold leading-snug text-foreground group-hover:text-primary">
-                        {o.titulo}
-                      </span>
+                      <span className="text-sm text-muted">{formatearFecha(o.fecha)}</span>
+                      <span className="mt-xs block font-display text-title font-bold text-ink group-hover:text-accent">{o.titulo}</span>
                     </span>
                   </Link>
                 </li>
               ))}
             </ul>
-            <Link
-              href="/actualidad"
-              className="mt-8 inline-flex items-center gap-2 font-paragraph text-sm font-semibold text-primary transition-colors hover:text-primary/80"
-            >
-              <ArrowLeft className="size-5" aria-hidden="true" />
+            <Link href="/actualidad" className={`${enlace} mt-xl inline-block`}>
               Ver todos los artículos
             </Link>
           </div>
-        )}
-      </div>
-    </div>
+        </section>
+      )}
+    </>
   )
 }

@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, Calendar } from 'lucide-react'
+import { CabeceraPagina } from '@/components/cabecera-pagina'
 import { Colaboradores } from '@/components/colaboradores'
-import { Revelar } from '@/components/revelar'
 import { formatearFecha, noticiasPublicadas } from '@/content/noticias'
 
 const subtitulo =
@@ -11,61 +10,72 @@ const subtitulo =
 
 export const metadata: Metadata = { title: 'Actualidad', description: subtitulo }
 
+const enlaceTarjeta =
+  'group block rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus'
+
 export default function Actualidad() {
+  const [principal, ...resto] = noticiasPublicadas
+
   return (
     <>
-      <section
-        className="fondo-fijo relative w-full overflow-hidden py-24 md:py-32"
-        style={{ backgroundImage: 'url(/img/actualidad/hero.png)' }}
-      >
-        <div className="absolute inset-0 bg-black/30" />
-        <Revelar className="relative z-10 mx-auto max-w-[100rem] px-8 md:px-16 lg:px-24">
-          <h1 className="mb-8 text-center font-heading text-5xl text-primary-foreground md:text-7xl lg:text-8xl">Actualidad</h1>
-          <p className="mx-auto max-w-4xl text-center font-paragraph text-base text-primary-foreground md:text-lg">{subtitulo}</p>
-        </Revelar>
-      </section>
+      <CabeceraPagina titulo="Actualidad" frase={subtitulo} />
 
-      <section className="w-full bg-background py-24 md:py-32">
-        <ul className="mx-auto grid max-w-[100rem] grid-cols-1 gap-8 px-6 md:grid-cols-2 md:px-16 lg:gap-12 lg:px-24">
-          {noticiasPublicadas.map((n, i) => (
-            <Revelar as="li" key={n.slug} retraso={(i % 2) * 120} className="h-full">
-              <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-foreground/10 bg-white transition-all duration-300 hover:border-primary/30 hover:shadow-lg">
-                <div className="relative h-64 overflow-hidden bg-foreground/5 md:h-72">
+      <section className="w-full py-section-gap-s">
+        <div className="container">
+          {/* La noticia más reciente, grande */}
+          {principal && (
+            <Link href={`/actualidad/${principal.slug}`} className={enlaceTarjeta}>
+              <article className="grid gap-xl lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center">
+                <div className="foto relative aspect-[3/2]">
                   <Image
-                    src={n.imagen}
-                    alt={n.titulo}
+                    src={principal.imagen}
+                    alt={principal.titulo}
                     fill
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    priority
+                    sizes="(min-width: 1024px) 58vw, 100vw"
+                    className="object-cover"
                   />
                 </div>
-                <div className="relative flex flex-grow flex-col overflow-hidden rounded-lg border-2 border-primary/20 bg-gradient-to-br from-background to-secondary/5 p-6 transition-all duration-500 group-hover:border-primary md:p-8">
-                  <div className="absolute inset-0 z-0 bg-gradient-to-tl from-primary/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                  <div className="relative z-10 flex h-full flex-col">
-                    <div className="mb-4 flex items-center gap-3 self-start rounded-full bg-primary/10 px-3 py-1 text-sm text-foreground/70 shadow-inner">
-                      <Calendar className="size-4" aria-hidden="true" />
-                      <time dateTime={n.fecha} className="font-paragraph font-medium tracking-wide">
-                        {formatearFecha(n.fecha)}
-                      </time>
-                    </div>
-                    <h2 className="mb-4 line-clamp-3 font-heading text-xl font-bold text-foreground transition-colors duration-300 group-hover:text-primary">
-                      {n.titulo}
-                    </h2>
-                    <p className="mb-6 line-clamp-4 flex-grow font-paragraph text-sm text-foreground/80">{n.resumen}</p>
-                    <Link
-                      href={`/actualidad/${n.slug}`}
-                      className="mt-auto inline-flex items-center gap-3 self-end rounded-full bg-primary/10 px-5 py-2 font-paragraph text-sm font-bold text-primary shadow-md transition-all duration-300 after:absolute after:inset-0 hover:bg-primary hover:text-primary-foreground hover:shadow-lg"
-                      aria-label={`Leer más: ${n.titulo}`}
-                    >
-                      Leer más
-                      <ArrowRight className="size-5" aria-hidden="true" />
-                    </Link>
-                  </div>
+                <div>
+                  <time dateTime={principal.fecha} className="text-sm text-muted">
+                    {formatearFecha(principal.fecha)}
+                  </time>
+                  <h2 className="mt-sm group-hover:text-accent">{principal.titulo}</h2>
+                  <p className="mt-md max-w-[52ch] text-ink-2">{principal.resumen}</p>
+                  <span className="mt-lg inline-block text-sm font-semibold text-accent underline underline-offset-4">Leer más</span>
                 </div>
               </article>
-            </Revelar>
-          ))}
-        </ul>
+            </Link>
+          )}
+
+          {/* El resto, en dos columnas */}
+          {resto.length > 0 && (
+            <ul className="mt-2xl grid gap-x-xl gap-y-2xl border-t border-rule pt-2xl md:grid-cols-2">
+              {resto.map((n) => (
+                <li key={n.slug}>
+                  <Link href={`/actualidad/${n.slug}`} className={enlaceTarjeta} aria-label={`Leer más: ${n.titulo}`}>
+                    <article>
+                      <div className="foto relative aspect-[3/2]">
+                        <Image
+                          src={n.imagen}
+                          alt={n.titulo}
+                          fill
+                          sizes="(min-width: 768px) 45vw, 100vw"
+                          className="object-cover"
+                        />
+                      </div>
+                      <time dateTime={n.fecha} className="mt-md block text-sm text-muted">
+                        {formatearFecha(n.fecha)}
+                      </time>
+                      <h3 className="mt-xs text-2xl group-hover:text-accent">{n.titulo}</h3>
+                      <p className="mt-sm line-clamp-3 text-ink-2">{n.resumen}</p>
+                    </article>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </section>
 
       <Colaboradores />

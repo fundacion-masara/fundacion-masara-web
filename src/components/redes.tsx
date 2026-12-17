@@ -24,7 +24,7 @@ export function Redes({ className = '', fondo = 'bg-background' }: { className?:
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${nombres[red]} de la Fundación`}
-            className={`grid size-10 place-items-center rounded-full transition-colors hover:bg-primary hover:text-white ${fondo}`}
+            className={`grid size-11 place-items-center rounded-full transition-colors hover:bg-accent hover:text-accent-ink active:bg-granate focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${fondo}`}
           >
             <svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden="true">
               {iconos[red]}

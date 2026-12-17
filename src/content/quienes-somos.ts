@@ -1,9 +1,13 @@
 export const quienesSomos = {
   titulo: 'Quiénes Somos',
+  // Frase corta de la cabecera, sacada del texto de abajo (rediseño, diciembre 2026).
+  frase: 'Una fundación social de Barcelona que trabaja con la educación, la creatividad, el arte y el desarrollo de la conciencia.',
   texto:
     'Somos una fundación social que impulsa procesos de transformación personal y comunitaria a través de la educación, la creatividad, el arte y el desarrollo de la conciencia. Trabajamos con mujeres, niños y jóvenes en situación de vulnerabilidad, creamos espacios seguros donde personas vulnerables pueden formarse, expresarse y recuperar la confianza, esto se convierte en una forma real de reconstruir oportunidades, fortalecer la autoestima y abrir nuevos caminos de vida. Creemos que la transformación social no ocurre únicamente desde las políticas o las estructuras, sino también desde los procesos humanos que fortalecen la dignidad, la creatividad y el sentido de comunidad.',
-  carrusel: [1, 2, 3, 4, 5, 6].map((n) => `/img/quienes/carrusel-${n}.png`),
-  imagenValores: '/img/quienes/valores.png',
+  // Rediseño (diciembre 2026): una foto real de un taller en lugar del carrusel de fotos de banco.
+  foto: '/img/programas/detalle-crear-para-sanar.png',
+  nota: 'Taller de Crear para Sanar',
+  alt: 'Varias personas trabajan con telas, patrones y papeles sobre una mesa de taller',
 }
 
 export const valores = [

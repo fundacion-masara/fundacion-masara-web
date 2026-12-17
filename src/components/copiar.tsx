@@ -23,9 +23,9 @@ export function Copiar({ valor, etiqueta }: { valor: string; etiqueta: string })
       onClick={copiar}
       aria-label={copiado ? `${etiqueta} copiado` : `Copiar ${etiqueta}`}
       title={copiado ? 'Copiado' : 'Copiar'}
-      className="shrink-0 rounded-lg p-2 text-foreground/70 transition-colors hover:bg-primary/10 hover:text-primary"
+      className="grid size-11 shrink-0 place-items-center rounded-card text-ink-2 transition-colors hover:bg-paper-2 hover:text-accent active:bg-paper-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
     >
-      {copiado ? <Check className="size-5 text-secondary" /> : <Copy className="size-5" />}
+      {copiado ? <Check className="size-5 text-verde-oscuro" aria-hidden="true" /> : <Copy className="size-5" aria-hidden="true" />}
     </button>
   )
 }

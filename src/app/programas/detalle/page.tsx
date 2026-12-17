@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import { CabeceraPagina } from '@/components/cabecera-pagina'
 import { Colaboradores } from '@/components/colaboradores'
 import { Crecimiento } from '@/components/crecimiento'
 import { Revelar } from '@/components/revelar'
+import { tono } from '@/components/tonos'
 import { introProgramas, programas } from '@/content/programas'
 
 export const metadata: Metadata = {
@@ -13,123 +15,81 @@ export const metadata: Metadata = {
 export default function DetalleProgramas() {
   return (
     <>
-      <section className="relative flex min-h-[calc(100svh-6rem)] w-full items-center overflow-hidden py-32">
-        <div className="absolute inset-0 z-0">
-          <Image src="/img/programas/detalle-hero.png" alt="" fill priority sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-black/45" />
-        </div>
-        <Revelar className="relative z-10 mx-auto w-full max-w-[120rem] px-8 md:px-16 lg:px-24">
-          <h1 className="mb-12 text-center font-heading text-5xl font-bold text-background md:text-6xl lg:text-7xl">
-            {introProgramas.tituloDetalle}
-          </h1>
-          <p className="mx-auto max-w-5xl text-center font-paragraph text-lg leading-relaxed tracking-wide text-background/95">
-            {introProgramas.subtituloDetalle}
-          </p>
-        </Revelar>
-      </section>
+      <CabeceraPagina titulo={introProgramas.tituloDetalle} frase={introProgramas.subtituloDetalle} />
 
-      <section className="mx-auto w-full max-w-[120rem] px-6 py-20 lg:py-32">
-        <div className="mx-auto max-w-4xl space-y-8">
-          <Revelar className="flex justify-center">
-            <Image
-              src="/img/programas/detalle-transformacion.png"
-              alt="El Poder de la Transformación"
-              width={1600}
-              height={200}
-              className="h-auto w-full max-w-4xl"
-            />
-          </Revelar>
-          <div className="space-y-6 font-paragraph text-base leading-relaxed text-foreground/80">
-            {introProgramas.parrafos.map((p) => (
-              <p key={p.slice(0, 24)}>{p}</p>
+      {/* El poder de la transformación y los cuatro pilares */}
+      <section className="w-full py-section-gap">
+        <div className="container grid gap-2xl lg:grid-cols-12">
+          <h2 className="lg:col-span-4">El Poder de la Transformación</h2>
+          <div className="flex flex-col gap-md text-ink-2 lg:col-span-7 lg:col-start-6">
+            {introProgramas.parrafos.map((p, i) => (
+              <p key={p.slice(0, 24)} className={i === 0 ? 'lead text-ink' : ''}>
+                {p}
+              </p>
             ))}
-            <p>{introProgramas.pilaresTitulo}</p>
-            <ul className="grid gap-6 pt-4 md:grid-cols-2">
-              {introProgramas.pilares.map((pi, i) => (
-                <Revelar as="li" key={pi.nombre} retraso={i * 80} className="rounded-xl border border-foreground/10 bg-background/50 p-6">
-                  <h2 className="mb-2 font-heading text-lg font-bold text-foreground">{pi.nombre}</h2>
-                  <p className="text-sm text-foreground/70">{pi.texto}</p>
-                </Revelar>
+            <p className="mt-md font-semibold text-ink">{introProgramas.pilaresTitulo}</p>
+            <dl className="grid border-t border-rule sm:grid-cols-2">
+              {introProgramas.pilares.map((pi) => (
+                <div key={pi.nombre} className="border-b border-rule py-md sm:pr-lg">
+                  <dt className="font-display text-title font-bold text-ink">{pi.nombre}</dt>
+                  <dd className="mt-2xs text-ink-2">{pi.texto}</dd>
+                </div>
               ))}
-            </ul>
+            </dl>
           </div>
         </div>
       </section>
 
-      <section
-        className="fondo-fijo relative w-full py-20 lg:py-32"
-        style={{ backgroundImage: 'url(/img/programas/detalle-fondo.png)' }}
-      >
-        <div className="mx-auto max-w-[120rem] space-y-20 px-6">
-          {programas.map((p, i) => {
-            const invertido = i % 2 === 1
-            return (
-              <article key={p.slug} id={p.slug} className="scroll-mt-28 space-y-12">
-                <div className="grid items-center gap-12 md:grid-cols-2">
-                  <Revelar className={invertido ? 'md:order-2' : ''}>
-                    <div className="space-y-6">
-                      <div className="space-y-2">
-                        <p className="font-heading text-sm font-bold uppercase tracking-wider text-primary">Programa {p.numero}</p>
-                        <h2 className="font-heading text-4xl font-bold text-foreground lg:text-5xl">{p.nombre}</h2>
-                      </div>
-                      <p className="font-paragraph text-base text-foreground/80">{p.detalle}</p>
-                      <ul className="space-y-3 pt-4">
-                        {p.puntos.map((pt) => (
-                          <li key={pt} className="flex items-center gap-3 text-foreground/80">
-                            <span className="size-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-                            <span className="font-paragraph text-sm">{pt}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </Revelar>
-                  <Revelar
-                    retraso={120}
-                    className={`relative h-96 overflow-hidden rounded-2xl bg-gradient-to-br from-groc/20 to-secondary/20 lg:h-[500px] ${invertido ? 'md:order-1' : ''}`}
-                  >
-                    <Image
-                      src={p.imagenDetalle}
-                      alt={p.nombre}
-                      fill
-                      sizes="(min-width: 768px) 50vw, 100vw"
-                      className="object-cover"
-                    />
-                  </Revelar>
+      {/* Cada programa: texto y foto, alternando lados */}
+      {programas.map((p, i) => {
+        const invertido = i % 2 === 1
+        const color = tono(i)
+        return (
+          <article key={p.slug} id={p.slug} className={`w-full scroll-mt-24 py-section-gap-s ${invertido ? 'bg-paper-2' : 'border-t border-rule'}`}>
+            <div className="container">
+              <div className="grid items-center gap-xl lg:grid-cols-2 lg:gap-2xl">
+                <div className={invertido ? 'lg:order-2' : ''}>
+                  <p className={`mano text-5xl font-bold ${color}`}>{p.numero}</p>
+                  <h2 className="mt-sm">{p.nombre}</h2>
+                  <p className="mt-lg max-w-[56ch] text-ink-2">{p.detalle}</p>
+                  <ul className="lista-cruz mt-lg grid border-t border-rule sm:grid-cols-2">
+                    {p.puntos.map((pt) => (
+                      <li key={pt} className="border-b border-rule py-sm pr-md text-ink">
+                        {pt}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
+                <Revelar className={`foto foto--cosida relative aspect-[4/5] w-full lg:aspect-[4/3] ${invertido ? 'lg:order-1 lg:-rotate-1' : 'lg:rotate-1'}`}>
+                  <Image
+                    src={p.imagenDetalle}
+                    alt={p.imagenAlt ?? p.nombre}
+                    fill
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                </Revelar>
+              </div>
 
-                {p.insignia && (
-                  <div className="space-y-8 border-t border-foreground/10 pt-12">
-                    <Revelar className="space-y-4">
-                      <p className="inline-block rounded-full border border-primary/20 px-4 py-2 font-heading text-sm font-bold uppercase tracking-wider text-primary">
-                        Programa Insignia
-                      </p>
-                      <h3 className="font-heading text-3xl font-bold text-foreground lg:text-4xl">{p.insignia.nombre}</h3>
-                      <p className="max-w-2xl font-paragraph text-base text-foreground/80">{p.insignia.texto}</p>
-                    </Revelar>
-                    <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-                      {p.insignia.derivados.map((d, j) => (
-                        <Revelar
-                          as="li"
-                          key={d.nombre}
-                          retraso={j * 80}
-                          className="space-y-4 rounded-xl border border-foreground/10 bg-background/70 p-6 transition-all hover:border-primary/30"
-                        >
-                          <h4 className="font-heading text-lg font-bold text-foreground">{d.nombre}</h4>
-                          <p className="font-paragraph text-sm leading-relaxed text-foreground/70">{d.texto}</p>
-                        </Revelar>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {i < programas.length - 1 && (
-                  <div className="h-px bg-gradient-to-r from-transparent via-foreground/20 to-transparent" />
-                )}
-              </article>
-            )
-          })}
-        </div>
-      </section>
+              {p.insignia && (
+                <div className="mt-2xl border-t border-rule pt-xl">
+                  <p className={`text-sm font-semibold ${color}`}>Programa insignia</p>
+                  <h3 className="mt-xs text-3xl">{p.insignia.nombre}</h3>
+                  <p className="mt-md max-w-[60ch] text-ink-2">{p.insignia.texto}</p>
+                  <ul className="mt-xl grid gap-x-lg md:grid-cols-2 lg:grid-cols-4">
+                    {p.insignia.derivados.map((d) => (
+                      <li key={d.nombre} className="border-t border-rule py-md">
+                        <h4 className="font-display text-title font-bold text-ink">{d.nombre}</h4>
+                        <p className="mt-xs text-ink-2">{d.texto}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </article>
+        )
+      })}
 
       <Crecimiento />
       <Colaboradores />

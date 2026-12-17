@@ -1,7 +1,9 @@
 export const impacto = {
   titulo: 'Impacto e Historias',
   subtitulo: 'Testimonios reales de transformación social a través de la educación, el arte y la conciencia',
-  imagen: '/img/impacto/hero.jpg',
+  // Rediseño (diciembre 2026): una sesión real en un aula en lugar de la foto de banco del apretón de manos.
+  imagen: '/img/actualidad/apoyo-emocional-jovenes.png',
+  alt: 'Un grupo de niñas y niños en un aula mira una pantalla durante un taller',
   antetituloTestimonios: 'Impacto real',
   tituloTestimonios: 'Lo que dicen quienes lo viven',
   subtituloTestimonios:
