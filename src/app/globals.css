@@ -584,7 +584,10 @@ figure:has(> .foto--cosida):hover {
   color: inherit;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: var(--text-3xl);
+  /* Tamaño que se ajusta al ancho, para que palabras largas como «Terapéutica» no se partan */
+  font-size: clamp(1.5rem, 1.2vw + 0.9rem, 2.441rem);
+  overflow-wrap: normal;
+  word-break: normal;
   line-height: 1.05;
   transition: translate 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -693,3 +696,16 @@ li:nth-child(3n) > .nota-testimonio { --nota-giro: -0.4deg; }
 .retal--abierto { min-height: 17rem; justify-content: space-between; text-decoration: none; }
 .retal--abierto .retal-texto { max-height: none; opacity: 1; }
 .retal--abierto .retal-ir { margin-top: var(--spacing-md); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Etiquetas de tela: los ejes de cada programa, como cintas cosidas */
+.etiqueta-tela {
+  position: relative;
+  padding: var(--spacing-2xs) var(--spacing-md);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  outline: 2px dashed var(--color-rule);
+  outline-offset: -5px;
+  font-size: var(--text-sm);
+}
+.nota-cruz { color: var(--nota-color); }

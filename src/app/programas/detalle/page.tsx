@@ -6,7 +6,9 @@ import { Crecimiento } from '@/components/crecimiento'
 import { Revelar } from '@/components/revelar'
 import { tono } from '@/components/tonos'
 import { introProgramas, programas } from '@/content/programas'
-import { TituloVivo } from '@/components/titulo-vivo'
+import { TextoVivo, TituloVivo } from '@/components/titulo-vivo'
+import { Cruz } from '@/components/costura'
+import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: introProgramas.tituloDetalle,
@@ -18,26 +20,38 @@ export default function DetalleProgramas() {
     <>
       <CabeceraPagina titulo={introProgramas.tituloDetalle} frase={introProgramas.subtituloDetalle} />
 
-      {/* El poder de la transformación y los cuatro pilares */}
-      <section className="w-full border-t border-rule pb-section-gap pt-2xl">
-        <div className="container grid gap-2xl lg:grid-cols-12">
-          <h2 className="lg:col-span-4"><TituloVivo texto={'El Poder de la Transformación'} /></h2>
-          <div className="flex flex-col gap-md text-ink-2 lg:col-span-7 lg:col-start-6">
-            {introProgramas.parrafos.map((p, i) => (
-              <p key={p.slice(0, 24)} className={i === 0 ? 'lead text-ink' : ''}>
-                {p}
-              </p>
-            ))}
-            <p className="mt-md font-semibold text-ink">{introProgramas.pilaresTitulo}</p>
-            <dl className="grid border-t border-rule sm:grid-cols-2">
-              {introProgramas.pilares.map((pi) => (
-                <div key={pi.nombre} className="border-b border-rule py-md sm:pr-lg">
-                  <dt className="font-subtitulo text-title font-bold text-ink">{pi.nombre}</dt>
-                  <dd className="mt-2xs text-ink-2">{pi.texto}</dd>
-                </div>
-              ))}
-            </dl>
+      {/* El poder de la transformación: la idea principal grande con el isotipo, la frase que lo resume
+          a pincel, y los cuatro pilares como retales de colores */}
+      <section className="w-full pb-section-gap pt-2xl">
+        <div className="container">
+          <h2><TituloVivo texto={'El Poder de la Transformación'} /></h2>
+          <div className="mt-xl grid items-center gap-xl md:grid-cols-[auto_minmax(0,1fr)] md:gap-2xl">
+            <Image src="/img/marca/isotipo-rojo.png" alt="" width={480} height={457} className="isotipo h-auto w-24 md:w-32" />
+            <p className="max-w-[44ch] font-subtitulo text-2xl leading-snug text-ink md:text-3xl">
+              <TextoVivo texto={introProgramas.parrafos[0]} />
+            </p>
           </div>
+          <div className="mt-2xl grid gap-xl md:grid-cols-2 md:gap-2xl">
+            {introProgramas.parrafos.slice(1).map((p, i) => (
+              <div key={p.slice(0, 24)} className="border-t-2 border-dashed border-rule pt-lg">
+                <h3 className={`text-2xl ${i ? 'text-blau' : 'text-granate'}`}>{i ? 'Cómo lo hacemos' : 'En qué creemos'}</h3>
+                <p className="mt-sm text-ink-2">
+                  <TextoVivo texto={p} />
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="mano mt-2xl text-center text-3xl text-granate">Las manos crean, el corazón sana y la comunidad se fortalece</p>
+          <h3 className="mt-2xl text-2xl"><TituloVivo texto="Nuestros cuatro pilares" /></h3>
+          <ul className="mt-lg grid gap-lg sm:grid-cols-2 lg:grid-cols-4">
+            {introProgramas.pilares.map((pi, i) => (
+              <li key={pi.nombre} tabIndex={0} className={`retal ${['retal--rojo', 'retal--verde', 'retal--azul', 'retal--granate'][i % 4]}`}>
+                <Cruz className="retal-cruz" />
+                <h4 className="retal-nombre">{pi.nombre}</h4>
+                <p className="retal-texto">{pi.texto}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -53,6 +67,9 @@ export default function DetalleProgramas() {
                   <p className={`font-display text-5xl leading-none ${color}`}>{p.numero}</p>
                   <h2 className="mt-sm"><TituloVivo texto={p.nombre} /></h2>
                   <p className="mt-lg max-w-[56ch] text-ink-2">{p.detalle}</p>
+                  <Link href={`/programas/${p.slug}`} className="boton boton--discreto mt-lg">
+                    Ver el programa
+                  </Link>
                   <ul className="lista-cruz mt-lg grid border-t border-rule sm:grid-cols-2">
                     {p.puntos.map((pt) => (
                       <li key={pt} className="border-b border-rule py-sm pr-md text-ink">

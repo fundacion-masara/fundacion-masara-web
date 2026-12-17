@@ -22,7 +22,7 @@ export default function Programas() {
           {programas.map((p, i) => (
             <li key={p.slug} className="border-b border-rule first:border-t">
               <Link
-                href={`/programas/detalle#${p.slug}`}
+                href={`/programas/${p.slug}`}
                 className="group grid gap-lg rounded-card py-xl transition-colors hover:bg-paper-2 active:bg-paper-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus md:grid-cols-[minmax(0,1fr)_minmax(0,6fr)_minmax(0,4fr)] md:items-center md:px-md"
               >
                 <span className={`font-display text-5xl leading-none ${tono(i)}`}>{p.numero}</span>
