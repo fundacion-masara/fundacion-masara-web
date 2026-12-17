@@ -18,7 +18,10 @@ export const metadata: Metadata = {
 // Encuadre de cada retrato (qué parte de la foto se ve) y si el fondo blanco se funde con el papel.
 const arriba = ['Lina Hernández Pareja', 'Sonia Marín', 'Dina Burlis', 'Tatiana González Martínez']
 const sinFundir = ['Alba del Cid Sainz', 'Lourdes Soriano Samper']
-// Los colores de la marca, rotando, para el número de cada valor.
+
+// El texto de presentación partido en sus tres frases: qué hacemos, con quién, en qué creemos.
+const frases = quienesSomos.texto.split(/(?<=\.)\s+/)
+const presentacion = [frases[0], frases.slice(1, -1).join(' '), frases[frases.length - 1]]
 
 export default function QuienesSomos() {
   return (
@@ -31,13 +34,28 @@ export default function QuienesSomos() {
         nota={quienesSomos.nota}
       />
 
+      {/* El texto de presentación en tres partes: la frase de qué hacemos, grande, y debajo
+          con quién trabajamos y en qué creemos, cada una con su título */}
       <section className="w-full py-section-gap">
         <div className="container">
-          <p className="max-w-[60ch] text-lead text-ink">{quienesSomos.texto}</p>
+          <div className="grid items-center gap-xl md:grid-cols-[auto_minmax(0,1fr)] md:gap-2xl">
+            <Image src="/img/marca/isotipo-rojo.png" alt="" width={480} height={457} className="isotipo h-auto w-24 md:w-32" />
+            <p className="max-w-[38ch] font-subtitulo text-2xl leading-snug text-ink md:text-3xl">{presentacion[0]}</p>
+          </div>
+          <div className="mt-2xl grid gap-xl md:grid-cols-2 md:gap-2xl">
+            <div className="border-t-2 border-dashed border-rule pt-lg">
+              <h2 className="text-2xl text-granate">Con quién trabajamos</h2>
+              <p className="mt-sm text-ink-2">{presentacion[1]}</p>
+            </div>
+            <div className="border-t-2 border-dashed border-rule pt-lg">
+              <h2 className="text-2xl text-blau">En qué creemos</h2>
+              <p className="mt-sm text-ink-2">{presentacion[2]}</p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Valores: seis en una rejilla de líneas finas */}
+      {/* Valores: seis retales de colores */}
       <section id="valores" className="w-full bg-paper-2 py-section-gap">
         <div className="container">
           <h2><TituloVivo texto={'Nuestros Valores'} /></h2>

@@ -32,22 +32,7 @@ export function TituloVivo({ texto }: { texto: string }) {
   )
 }
 
-/** Lo mismo para textos largos (testimonios): se colorean palabra a palabra, para que se sigan leyendo bien. */
+/** Lo mismo para textos largos (testimonios): también letra a letra, solo la que está bajo el cursor. */
 export function TextoVivo({ texto }: { texto: string }) {
-  const palabras = texto.split(' ')
-  return (
-    <span className="texto-vivo">
-      {palabras.map((palabra, i) => (
-        <Fragment key={i}>
-          <span
-            className="letra-viva"
-            style={{ '--tono': `var(${tonos[(i * 5 + 1) % tonos.length]})`, '--i': i * 1.6 } as CSSProperties}
-          >
-            {palabra}
-          </span>
-          {i < palabras.length - 1 ? ' ' : ''}
-        </Fragment>
-      ))}
-    </span>
-  )
+  return <TituloVivo texto={texto} />
 }

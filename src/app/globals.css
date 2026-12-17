@@ -512,10 +512,11 @@ figure:has(> .foto--cosida):hover {
 }
 .mapa-zona {
   fill: var(--color-granate);
-  opacity: 0;
+  opacity: 0.2;
+  mix-blend-mode: multiply;
   transform-box: fill-box;
   transform-origin: center;
-  scale: 0.4;
+  scale: 1;
   transition: opacity 250ms ease, scale 350ms cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 .mapa-punto { fill: var(--color-granate); }
@@ -527,7 +528,7 @@ figure:has(> .foto--cosida):hover {
   transition: fill 200ms ease;
 }
 .mapa-lugar { cursor: pointer; }
-.mapa-lugar.is-on .mapa-zona { opacity: 0.35; scale: 1; }
+.mapa-lugar.is-on .mapa-zona { opacity: 0.55; scale: 1.12; }
 .mapa-lugar.is-on .mapa-nombre { fill: var(--color-granate); font-weight: 700; }
 .mapa-fila { cursor: pointer; transition: translate 250ms ease; }
 .mapa-fila h3 { transition: color 200ms ease; }
@@ -535,7 +536,7 @@ figure:has(> .foto--cosida):hover {
 .mapa-fila.is-on h3 { color: var(--color-granate); }
 @media (prefers-reduced-motion: reduce) {
   .mapa-zona, .mapa-fila { transition: opacity 1ms; }
-  .mapa-zona { scale: 1; }
+  .mapa-lugar.is-on .mapa-zona { scale: 1; }
   .mapa-fila.is-on { translate: none; }
 }
 

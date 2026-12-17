@@ -19,12 +19,14 @@ const trazo = contorno.map(([lo, la], i) => `${i ? 'L' : 'M'}${x(lo).toFixed(1)}
 
 /* Dónde va el nombre de cada ciudad en el mapa (desplazamiento desde el punto), para que no se pisen. */
 const etiquetas: Record<string, { dx: number; dy: number; ancla: 'start' | 'end' }> = {
-  Badalona: { dx: 40, dy: -16, ancla: 'start' },
-  'Santa Coloma de Gramenet': { dx: -6, dy: -62, ancla: 'end' },
-  Barcelona: { dx: 36, dy: 26, ancla: 'start' },
-  Terrassa: { dx: -16, dy: 18, ancla: 'end' },
-  Girona: { dx: 14, dy: -12, ancla: 'start' },
+  Badalona: { dx: 74, dy: -6, ancla: 'start' },
+  'Santa Coloma de Gramenet': { dx: -40, dy: -78, ancla: 'end' },
+  Barcelona: { dx: 62, dy: 48, ancla: 'start' },
+  Terrassa: { dx: -62, dy: 24, ancla: 'end' },
+  Girona: { dx: -30, dy: -74, ancla: 'end' },
 }
+/* Radio de la zona de cada ciudad: el área donde llegan los programas, no solo el punto. */
+const radios: Record<string, number> = { Badalona: 46, 'Santa Coloma de Gramenet': 46, Barcelona: 50, Terrassa: 50, Girona: 56 }
 
 export function MapaCatalunya({ lugares }: { lugares: Lugar[] }) {
   const [activo, setActivo] = useState<string | null>(null)
@@ -45,8 +47,8 @@ export function MapaCatalunya({ lugares }: { lugares: Lugar[] }) {
               onMouseEnter={() => setActivo(l.nombre)}
               onMouseLeave={() => setActivo(null)}
             >
-              <circle cx={cx} cy={cy} r={26} className="mapa-zona" />
-              <line x1={cx} y1={cy} x2={cx + e.dx * 0.8} y2={cy + e.dy * 0.8} className="mapa-guia" />
+              <circle cx={cx} cy={cy} r={radios[l.nombre] ?? 44} className="mapa-zona" />
+              <line x1={cx} y1={cy} x2={cx + e.dx * 0.9} y2={cy + e.dy * 0.9} className="mapa-guia" />
               <circle cx={cx} cy={cy} r={5} className="mapa-punto" />
               <text x={cx + e.dx} y={cy + e.dy} textAnchor={e.ancla} className="mapa-nombre">
                 {l.nombre}
