@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { CSSProperties } from 'react'
 import { Colaboradores } from '@/components/colaboradores'
 import { Copiar } from '@/components/copiar'
 import { Rotulo } from '@/components/rotulo'
@@ -39,7 +40,10 @@ export default function Donaciones() {
   return (
     <>
       {/* Portada: la frase de la Fundación, grande, y las dos formas de donar justo debajo */}
-      <section className="w-full border-b border-rule">
+      <section
+        className="acuarela w-full border-b border-rule"
+        style={{ '--acuarela': 'url(/img/acuarelas/calida.webp)', '--acuarela-op': 0.45 } as CSSProperties}
+      >
         <div className="container py-2xl lg:py-3xl">
           <h1 className="animate-aparecer max-w-[18ch]">
             {d.titulo.map((linea) => (

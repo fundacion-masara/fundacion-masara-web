@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Colaboradores } from '@/components/colaboradores'
@@ -53,13 +54,15 @@ export default function Inicio() {
 
       {/* Quiénes somos: el título a la izquierda, el texto a la derecha */}
       <section className="w-full py-section-gap">
-        <div className="container grid gap-xl lg:grid-cols-12">
-          <h2 className="lg:col-span-5">
-            {/* El rótulo a mano de la Fundación; el texto queda para lectores de pantalla y buscadores. */}
+        <div className="container">
+          {/* El rótulo a mano de la Fundación, a todo el ancho como en la web anterior; el texto queda para lectores de pantalla y buscadores. */}
+          <h2 className="max-w-none">
             <span className="sr-only">{quienes.titulo}</span>
-            <Image src={quienes.rotulo} alt="" width={2240} height={226} className="h-auto w-full max-w-[560px]" />
+            <Image src={quienes.rotulo} alt="" width={2240} height={226} sizes="(min-width: 1440px) 1312px, 100vw" className="h-auto w-full" />
           </h2>
-          <div className="flex flex-col gap-md lg:col-span-6 lg:col-start-7">
+        </div>
+        <div className="container mt-2xl grid gap-xl lg:grid-cols-12">
+          <div className="flex flex-col gap-md lg:col-span-7">
             <p className="lead text-ink">{hero.texto}</p>
             {quienes.parrafos.map((p) => (
               <p key={p.slice(0, 24)} className="text-ink-2">
@@ -71,7 +74,10 @@ export default function Inicio() {
       </section>
 
       {/* La frase de la Fundación, a pincel, junto al isotipo de las dos figuras de la mano */}
-      <section className="w-full bg-paper-2 py-section-gap-s">
+      <section
+        className="acuarela w-full py-section-gap-s"
+        style={{ '--acuarela': 'url(/img/acuarelas/hilo-cruces.webp)', '--acuarela-op': 0.5 } as CSSProperties}
+      >
         <div className="container grid items-center gap-xl md:grid-cols-[auto_minmax(0,1fr)] md:gap-2xl">
           <Image src="/img/marca/isotipo-rojo.png" alt="" width={480} height={457} className="h-auto w-32 md:w-48 isotipo" />
           <blockquote>

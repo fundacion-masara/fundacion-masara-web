@@ -388,3 +388,18 @@ figure:has(> .foto--cosida):hover {
     transition: none;
   }
 }
+
+/* Fondos de acuarela de la marca (los de la web anterior), suaves detrás del contenido. */
+.acuarela {
+  position: relative;
+  isolation: isolate;
+}
+.acuarela::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--acuarela) center / cover no-repeat;
+  opacity: var(--acuarela-op, 0.3);
+  pointer-events: none;
+}
