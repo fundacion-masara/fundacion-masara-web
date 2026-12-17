@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: 'Política de Privacidad', robots: { 
 
 const F = 'FUNDACIÓN MASARA KARUNA'
 // Tal cual estaba en Wix. Pendiente de confirmar: el resto de la web usa info@fundacionmasara.org.
-const EMAIL_RGPD = 'info@masarakaruna.org'
+const EMAIL_RGPD = 'info@fundacionmasara.org'
 
 export default function Privacidad() {
   return (

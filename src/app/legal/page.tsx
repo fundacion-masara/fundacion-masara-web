@@ -49,9 +49,10 @@ export default function AvisoLegal() {
         <li>
           <strong>NIF:</strong> {sitio.nif}
         </li>
-        {/* Pendiente: en Wix este dato estaba sin rellenar ("Tomo ___, Folio ___…"). */}
+        {/* Dato público del buscador de fundaciones del Ministerio de Justicia (consultado el 17/12/2026). */}
         <li>
-          <strong>Registro:</strong> pendiente de completar
+          <strong>Registro:</strong> inscrita en el Registro de Fundaciones de competencia estatal (Ministerio de Justicia) con el
+          número 3160JUS, el 18 de agosto de 2026
         </li>
       </ul>
 
