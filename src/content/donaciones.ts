@@ -4,11 +4,11 @@ export const donaciones = {
   imagen: '/img/donar/hero.jpg',
   bizum: {
     titulo: 'Dona por Bizum',
-    texto: 'Contacta con la Fundación para confirmar los datos de donación por Bizum.',
+    texto: 'Dona desde tu móvil al número de Bizum de la Fundación.',
     qr: '/img/donar/qr-bizum.png',
     ventajas: 'Realiza la operación desde tu aplicación bancaria y comprueba el destinatario antes de confirmar.',
     consejo:
-      'Solicita los datos vigentes a la Fundación antes de enviar tu donación.',
+      'Si quieres justificante de tu donación, escribe a la Fundación después de enviarla.',
   },
   transferencia: {
     titulo: 'Transferencia Bancaria',

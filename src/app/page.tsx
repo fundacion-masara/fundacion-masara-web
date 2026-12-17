@@ -214,8 +214,8 @@ export default function Inicio() {
             {[
               {
                 titulo: 'Bizum',
-                texto: 'Consulta cómo colaborar a través de Bizum.',
-                nota: 'Contacta con nosotros para confirmar los datos',
+                texto: 'Dona desde tu móvil al 681 890 404.',
+                nota: 'A nombre de la Fundación Masara',
                 img: '/img/donar/qr-bizum.png',
                 alt: 'Ilustración de un teléfono móvil',
               },

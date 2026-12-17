@@ -26,7 +26,7 @@ export const colabora = {
       { titulo: 'RSE', texto: 'Integra la colaboración con nosotros en tu programa de Responsabilidad Social Empresarial.' },
     ],
   },
-  // Pendiente de revisar: parecen testimonios de ejemplo de la plantilla de Wix.
+  // Confirmado por la Fundación (17/12/2026): testimonios reales y con permiso.
   testimonios: {
     titulo: 'Lo que dicen nuestros colaboradores',
     lista: [
