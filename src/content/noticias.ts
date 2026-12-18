@@ -31,7 +31,7 @@ export const noticias: Noticia[] = [
     slug: 'costura-y-acompanamiento-con-jovenes-de-superaccio',
     wixId: '',
     fecha: '2026-12-17',
-    titulo: 'Costura, creatividad y bienestar: 20 jóvenes del proyecto de Superacció',
+    titulo: 'Costura, creatividad y bienestar: 20 jóvenes de la mano de Superacció',
     resumen:
       'Cada martes, veinte jóvenes del proyecto de Superacció que afrontan situaciones de vulnerabilidad se reúnen en ESPAI junto a tres acompañantes para aprender costura, crear proyectos textiles y compartir un proceso de aprendizaje en grupo.',
     imagen: '/img/actualidad/costura-jovenes-superaccio.jpg',
