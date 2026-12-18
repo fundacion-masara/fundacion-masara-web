@@ -17,9 +17,8 @@ export const sitio = {
     facebook: 'https://www.facebook.com/fundacionmasara',
   },
   bizum: '+34 681 890 404',
-  // Confirmado por la Fundación (17/12/2026): el Bizum está a nombre de la Fundación.
-  bizumConfirmado: true,
-  // La Fundación no quiere publicar el IBAN en la web: se pide por correo.
+  // No publicar datos de pago hasta que la Fundación confirme su titularidad.
+  bizumConfirmado: false,
   iban: '',
   beneficiario: 'Fundación Masara Karuna',
 }
@@ -81,4 +80,7 @@ export const colaboradores = [
   { nombre: 'Superacción - Sumando Huellas', logo: '/img/colaboradores/superaccion.png' },
   { nombre: 'Humaniza', logo: '/img/colaboradores/humaniza.png' },
   { nombre: 'NCCM', logo: '/img/colaboradores/nccm.png' },
+  { nombre: 'Escola Peter Pan', logo: '/img/colaboradores/escola-peter-pan.png', url: 'https://peterpan.cat/' },
+  { nombre: 'El Son de la Puntada', logo: '/img/colaboradores/el-son-de-la-puntada.png' },
+  { nombre: 'Coser para Ti', logo: '/img/colaboradores/coser-para-ti.png', url: 'https://coserparati.com/' },
 ]
