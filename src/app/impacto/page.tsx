@@ -21,6 +21,12 @@ const iniciales = (nombre: string) =>
 // En Wix los círculos de iniciales eran azul claro de Tailwind; aquí usan la paleta de la marca.
 const fondosIniciales = ['bg-primary/20', 'bg-secondary/25', 'bg-groc/30', 'bg-blau/20']
 const coloresCifras = ['text-primary', 'text-secondary', 'text-groc', 'text-blau']
+const coloresPrograma: Record<string, string> = {
+  'Tejiendo Futuros': 'bg-primary/10 text-primary',
+  'Aula Masara': 'bg-blau/10 text-blau',
+  'Territorio Creativo': 'bg-secondary/15 text-secondary',
+  'Iniciativa solidaria': 'bg-groc/20 text-foreground',
+}
 
 export default function Impacto() {
   return (
@@ -104,6 +110,9 @@ export default function Impacto() {
                   </div>
                 </div>
                 <div className="mt-6 border-t border-primary/15 pt-5">
+                  <p className={`mb-3 inline-flex rounded-full px-3 py-1 font-paragraph text-xs font-bold uppercase tracking-wide ${coloresPrograma[iniciativa.programa]}`}>
+                    {iniciativa.programa}
+                  </p>
                   <h3 className="font-heading text-xl leading-tight text-foreground md:text-2xl">{iniciativa.nombre}</h3>
                   <span className="mt-3 block h-0.5 w-12 bg-primary" aria-hidden="true" />
                   <p className="mt-4 font-paragraph text-sm leading-relaxed text-foreground/75">{iniciativa.descripcion}</p>

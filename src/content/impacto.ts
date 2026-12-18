@@ -68,6 +68,7 @@ export const impacto = {
   iniciativas: [
     {
       nombre: 'Tejiendo Lazos',
+      programa: 'Tejiendo Futuros',
       descripcion: 'Costura, bienestar y habilidades compartidas en dos ediciones con mujeres.',
       entidad: 'Casal dels Infants',
       lugar: 'Badalona',
@@ -79,6 +80,7 @@ export const impacto = {
     },
     {
       nombre: 'Chaqueta Trofeo + Costura Deportiva',
+      programa: 'Tejiendo Futuros',
       descripcion: 'Aprendizaje textil, expresión y cooperación con jóvenes.',
       entidad: 'Superacció',
       lugar: 'Barcelona',
@@ -90,6 +92,7 @@ export const impacto = {
     },
     {
       nombre: 'Eco-Dona Tech',
+      programa: 'Aula Masara',
       descripcion: 'Competencias digitales para favorecer la inclusión de mujeres.',
       entidad: 'Unió Segones Oportunitats',
       lugar: 'Badalona y Santa Coloma',
@@ -101,6 +104,7 @@ export const impacto = {
     },
     {
       nombre: 'Zona60',
+      programa: 'Aula Masara',
       descripcion: 'Autonomía digital, inteligencia artificial y seguridad para personas mayores.',
       entidad: 'LaFACT',
       lugar: 'Terrassa',
@@ -112,6 +116,7 @@ export const impacto = {
     },
     {
       nombre: 'Arpilleras · Tejiendo por la Paz',
+      programa: 'Territorio Creativo',
       descripcion: 'Arte textil con alumnado en una jornada de creación compartida.',
       entidad: 'Escola Peter Pan',
       lugar: 'Barcelona',
@@ -123,6 +128,7 @@ export const impacto = {
     },
     {
       nombre: 'El Son de la Puntada',
+      programa: 'Iniciativa solidaria',
       descripcion: 'Encuentro solidario de costura a beneficio de AECC y AFANOC.',
       entidad: 'El Son de la Puntada',
       lugar: 'Sitges',
