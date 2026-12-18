@@ -69,8 +69,12 @@ export default function Impacto() {
       <section id="proyectos-2026" className="w-full scroll-mt-24 bg-secondary/5 py-20 md:py-28">
         <div className="mx-auto max-w-[100rem] px-6 md:px-16 lg:px-24">
           <Revelar className="mx-auto mb-12 max-w-3xl text-center">
-            <p className="mb-3 font-paragraph text-sm font-bold uppercase tracking-widest text-primary">Nuestra experiencia en 2026</p>
-            <h2 className="mb-5 font-heading text-4xl text-foreground md:text-5xl">2026 en acción</h2>
+            <h2 className="font-heading text-4xl font-semibold uppercase tracking-wide text-foreground md:text-5xl">En acción</h2>
+            <div className="my-5 flex items-center justify-center gap-4 text-primary" aria-label="2026">
+              <span className="h-0.5 w-12 bg-current" aria-hidden="true" />
+              <span className="font-heading text-3xl font-bold tracking-widest md:text-4xl">2026</span>
+              <span className="h-0.5 w-12 bg-current" aria-hidden="true" />
+            </div>
             <p className="font-paragraph text-base text-foreground/75 md:text-lg">
               Seis iniciativas que muestran el trabajo detrás de nuestras cifras: aprendizaje, creación y comunidad en distintos territorios.
             </p>
@@ -101,7 +105,8 @@ export default function Impacto() {
                 </div>
                 <div className="mt-6 border-t border-primary/15 pt-5">
                   <h3 className="font-heading text-xl leading-tight text-foreground md:text-2xl">{iniciativa.nombre}</h3>
-                  <p className="mt-3 font-paragraph text-sm leading-relaxed text-foreground/75">{iniciativa.descripcion}</p>
+                  <span className="mt-3 block h-0.5 w-12 bg-primary" aria-hidden="true" />
+                  <p className="mt-4 font-paragraph text-sm leading-relaxed text-foreground/75">{iniciativa.descripcion}</p>
                 </div>
                 <div className="mt-auto pt-6 font-paragraph text-sm">
                   <p className="font-semibold text-primary">{iniciativa.entidad}</p>
