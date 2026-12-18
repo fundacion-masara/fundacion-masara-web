@@ -10,6 +10,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Web de la Fundación Masara Karuna
 
+> **Esta es la versión nueva de la web (rama `rediseno-hallmark`) y todavía NO está publicada.**
+> Aquí se puede probar todo lo que se quiera. Cada cambio va en una petición de cambios (PR) contra `rediseno-hallmark`, **nunca contra `main`**: `main` es la web que está publicada en fundacionmasara.org.
+> En esta rama, «súbelo» quiere decir fusionar el cambio en `rediseno-hallmark`, no en `main`. Para pasar esta versión a la web publicada hace falta el OK expreso de Guillermo.
+
 Web pública de la Fundación (fundacionmasara.org). Quien pide los cambios es el equipo de la Fundación, no programadores: responde en español, sin jerga, y explica en el resumen de cada cambio qué se verá distinto en la web.
 
 ## Dónde está cada cosa
