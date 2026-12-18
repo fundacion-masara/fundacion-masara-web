@@ -66,6 +66,53 @@ export default function Impacto() {
         </div>
       </section>
 
+      <section id="proyectos-2026" className="w-full scroll-mt-24 bg-secondary/5 py-20 md:py-28">
+        <div className="mx-auto max-w-[100rem] px-6 md:px-16 lg:px-24">
+          <Revelar className="mx-auto mb-12 max-w-3xl text-center">
+            <p className="mb-3 font-paragraph text-sm font-bold uppercase tracking-widest text-primary">Nuestra experiencia en 2026</p>
+            <h2 className="mb-5 font-heading text-4xl text-foreground md:text-5xl">2026 en acción</h2>
+            <p className="font-paragraph text-base text-foreground/75 md:text-lg">
+              Seis iniciativas que muestran el trabajo detrás de nuestras cifras: aprendizaje, creación y comunidad en distintos territorios.
+            </p>
+          </Revelar>
+          <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {impacto.iniciativas.map((iniciativa, i) => (
+              <Revelar
+                as="li"
+                key={iniciativa.nombre}
+                retraso={(i % 3) * 100}
+                className="flex h-full flex-col rounded-3xl border border-primary/15 bg-background p-6 shadow-sm"
+              >
+                <div className="flex items-center gap-5">
+                  <div
+                    role="img"
+                    aria-label={iniciativa.fotoAlt}
+                    className="size-[122px] shrink-0 rounded-2xl bg-no-repeat"
+                    style={{
+                      backgroundImage: 'url(/img/impacto/experiencia-2026.webp)',
+                      backgroundSize: '1000px 516px',
+                      backgroundPosition: `-${iniciativa.fotoX}px -97px`,
+                    }}
+                  />
+                  <div className="min-w-0 text-primary">
+                    <span className="block font-heading text-5xl leading-none md:text-6xl">{iniciativa.cifra}</span>
+                    <span className="mt-2 block font-paragraph text-sm font-semibold">{iniciativa.unidad}</span>
+                  </div>
+                </div>
+                <div className="mt-6 border-t border-primary/15 pt-5">
+                  <h3 className="font-heading text-xl leading-tight text-foreground md:text-2xl">{iniciativa.nombre}</h3>
+                  <p className="mt-3 font-paragraph text-sm leading-relaxed text-foreground/75">{iniciativa.descripcion}</p>
+                </div>
+                <div className="mt-auto pt-6 font-paragraph text-sm">
+                  <p className="font-semibold text-primary">{iniciativa.entidad}</p>
+                  <p className="mt-1 text-foreground/65">{iniciativa.lugar} · {iniciativa.duracion}</p>
+                </div>
+              </Revelar>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="w-full bg-cover bg-center bg-no-repeat py-24 md:py-32" style={{ backgroundImage: 'url(/img/impacto/fondo-donde.png)' }}>
         <div className="mx-auto max-w-[100rem] px-6 md:px-16 lg:px-24">
           <Revelar className="mb-16 text-center">
