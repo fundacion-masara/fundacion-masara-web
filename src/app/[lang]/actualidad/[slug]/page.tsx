@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { encuadrePortada } from '@/content/noticias'
 import Image from 'next/image'
 import { GaleriaCosida } from '@/components/galeria-cosida'
 import { TituloVivo } from '@/components/titulo-vivo'
@@ -79,7 +80,7 @@ export default async function Noticia(props: PageProps<'/[lang]/actualidad/[slug
             <GaleriaCosida fotos={n.galeria} className="mt-2xl" />
           ) : (
             <figure className="foto relative mt-2xl aspect-[16/9] max-h-[640px] w-full">
-              <Image src={n.imagen} alt={n.titulo} fill priority sizes="(min-width: 1440px) 1312px, 100vw" className="object-cover" />
+              <Image src={n.imagen} alt={n.titulo} fill priority sizes="(min-width: 1440px) 1312px, 100vw" className={encuadrePortada(n.imagen)} />
             </figure>
           )}
           <div className="mx-auto mt-2xl max-w-[42rem] text-lg leading-relaxed text-ink-2">
@@ -109,7 +110,7 @@ export default async function Noticia(props: PageProps<'/[lang]/actualidad/[slug
                     className="group grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] items-center gap-lg rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
                   >
                     <span className="foto relative block aspect-square">
-                      <Image src={o.imagen} alt="" fill sizes="200px" className="object-cover" />
+                      <Image src={o.imagen} alt="" fill sizes="200px" className={encuadrePortada(o.imagen)} />
                     </span>
                     <span>
                       <span className="text-sm text-muted">{formatearFecha(o.fecha)}</span>

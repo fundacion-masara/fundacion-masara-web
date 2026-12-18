@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { encuadrePortada } from '@/content/noticias'
 import Image from 'next/image'
 import Link from '@/components/enlace'
 import { CabeceraPagina } from '@/components/cabecera-pagina'
@@ -43,7 +44,7 @@ export default async function Actualidad(props: PageProps<'/[lang]/actualidad'>)
                       fill
                       priority
                       sizes="(min-width: 1024px) 58vw, 100vw"
-                      className="object-cover"
+                      className={encuadrePortada(principal.imagen)}
                     />
                   </div>
                 )}
@@ -72,7 +73,7 @@ export default async function Actualidad(props: PageProps<'/[lang]/actualidad'>)
                           alt={n.titulo}
                           fill
                           sizes="(min-width: 768px) 45vw, 100vw"
-                          className="object-cover"
+                          className={encuadrePortada(n.imagen)}
                         />
                       </div>
                       <time dateTime={n.fecha} className="mt-md block text-sm text-muted">

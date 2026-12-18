@@ -387,3 +387,8 @@ export function formatearFecha(iso: string) {
     year: 'numeric',
   })
 }
+
+/** Encuadre de la portada: un logo se ve entero y con aire; una foto llena el hueco. */
+export function encuadrePortada(src: string) {
+  return src.includes('/colaboradores/') ? 'object-contain p-[14%]' : 'object-cover'
+}
