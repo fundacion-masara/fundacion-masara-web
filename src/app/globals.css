@@ -787,6 +787,25 @@ li:nth-child(3n) > .nota-testimonio { --nota-giro: -0.4deg; }
   animation: cos-aparecer 0.35s var(--ease-out) both;
   animation-delay: calc(1s + var(--i, 0) * 140ms);
 }
+.detalle-programa.cosiendo .cos-tela,
+.detalle-programa.cosiendo .cos-hilvan {
+  animation: cos-tenir 0.7s var(--ease-out) both;
+  animation-delay: calc(0.5s + var(--i, 0) * 120ms);
+}
+.detalle-programa .cos-gira {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.detalle-programa.cosiendo .cos-gira {
+  animation: cos-girar 9s linear infinite;
+}
+@keyframes cos-tenir {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes cos-girar {
+  to { transform: rotate(360deg); }
+}
 .detalle-programa.cosiendo .cos-aguja {
   animation: cos-coser 1.8s ease-in-out 1s both;
 }
