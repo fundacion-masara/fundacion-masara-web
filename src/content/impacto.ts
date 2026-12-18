@@ -50,8 +50,8 @@ export const impacto = {
   anioCifras: '2026',
   lugares: [
     { nombre: 'Badalona', texto: 'Programas comunitarios en barrios vulnerables' },
-    { nombre: 'Santa Coloma de Gramenet', texto: 'Talleres de educación emocional y creatividad' },
-    { nombre: 'Barcelona', texto: 'Colaboraciones con entidades y centros educativos' },
+    { nombre: 'Santa Coloma de Gramenet', texto: 'Formación digital comunitaria para impulsar la autonomía y la inclusión social de mujeres' },
+    { nombre: 'Barcelona', texto: 'Programas comunitarios de inclusión social a través de la costura, la creación textil y el acompañamiento' },
     { nombre: 'Terrassa', texto: 'Formación digital y bienestar para personas mayores' },
     { nombre: 'Girona', texto: 'Proyectos de transformación social y empoderamiento comunitario' },
   ],
