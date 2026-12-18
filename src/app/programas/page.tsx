@@ -30,7 +30,13 @@ export default function Programas() {
           <Revelar retraso={100} className="grid h-[300px] grid-cols-3 gap-2 md:h-[420px]">
             {propuesta.programas.map((p, i) => (
               <div key={p.numero} className={`relative overflow-hidden rounded-xl bg-foreground/10 ${i === 1 ? 'translate-y-5' : ''}`}>
-                <Image src={p.imagen} alt={p.alt} fill priority={i === 0} sizes="(min-width: 1024px) 16vw, 33vw" className="object-cover" />
+                {p.imagen ? (
+                  <Image src={p.imagen} alt={p.alt} fill priority={i === 0} sizes="(min-width: 1024px) 16vw, 33vw" className="object-cover" />
+                ) : (
+                  <div className="flex h-full items-center justify-center bg-secondary/20 px-4 text-center">
+                    <span className="border-y border-dashed border-secondary/50 py-5 font-heading text-lg font-bold text-secondary md:text-2xl">Arte textil<br />en comunidad</span>
+                  </div>
+                )}
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-3 pb-4 pt-12">
                   <span className="font-heading text-sm font-bold text-white md:text-lg">{p.nombre}</span>
                 </div>
@@ -73,7 +79,13 @@ export default function Programas() {
               return (
                 <Revelar key={p.numero} retraso={i * 90} className="flex h-full flex-col overflow-hidden rounded-xl border border-foreground/10 bg-white/55">
                   <div className="relative h-64 bg-foreground/5 md:h-72">
-                    <Image src={p.imagen} alt={p.alt} fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
+                    {p.imagen ? (
+                      <Image src={p.imagen} alt={p.alt} fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
+                    ) : (
+                      <div className="flex h-full items-center justify-center bg-secondary/15 px-8 text-center">
+                        <span className="border-y border-dashed border-secondary/50 py-6 font-heading text-3xl font-bold text-secondary">Arte textil<br />en comunidad</span>
+                      </div>
+                    )}
                   </div>
                   <div className={`h-1.5 ${c.linea}`} aria-hidden="true" />
                   <div className="flex flex-1 flex-col p-6 md:p-8">
