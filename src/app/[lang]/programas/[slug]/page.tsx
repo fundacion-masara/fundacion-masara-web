@@ -16,6 +16,7 @@ import { idiomaDe } from '@/lib/idioma'
 import * as noticiasEs from '@/content/noticias'
 import * as noticiasCa from '@/content/ca/noticias'
 import { GaleriaCosida } from '@/components/galeria-cosida'
+import { DetallePrograma } from '@/components/detalle-programa'
 
 // Una página propia por programa. Las direcciones viejas de Wix (/programas/:id…) que no
 // corresponden a ningún programa visible van a la lista de programas.
@@ -67,7 +68,10 @@ export default async function Programa(props: PageProps<'/[lang]/programas/[slug
       <section className="w-full py-section-gap">
         <div className="container grid items-center gap-2xl lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <div>
-            <p className={`font-display text-6xl leading-none ${color}`}>{p.numero}</p>
+            <div className="flex max-w-[52ch] items-end justify-between gap-lg">
+              <p className={`font-display text-6xl leading-none ${color}`}>{p.numero}</p>
+              <DetallePrograma slug={p.slug} className="w-44 shrink-0 sm:w-72" />
+            </div>
             <p className="mt-lg max-w-[52ch] font-subtitulo text-2xl leading-snug text-ink">
               <TextoVivo texto={p.detalle} />
             </p>

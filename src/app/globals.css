@@ -764,3 +764,53 @@ li:nth-child(3n) > .nota-testimonio { --nota-giro: -0.4deg; }
 .pregunta[open] .pregunta-cruz { rotate: 45deg; }
 .pregunta summary:hover .pregunta-texto { color: var(--color-accent); }
 @media (prefers-reduced-motion: reduce) { .pregunta-cruz { transition: none; } }
+
+/* Detalle de cada programa: un dibujo a puntadas que se cose al aparecer. Terminado por defecto. */
+.detalle-programa {
+  overflow: visible;
+}
+.detalle-programa .cos-trazo {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.detalle-programa .cos-punto,
+.detalle-programa .cos-aguja,
+.detalle-programa .cos-encaje {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.detalle-programa.cosiendo .cos-trazo {
+  animation: cos-trazar 1.3s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 110ms);
+}
+.detalle-programa.cosiendo .cos-punto {
+  animation: cos-aparecer 0.35s var(--ease-out) both;
+  animation-delay: calc(1s + var(--i, 0) * 140ms);
+}
+.detalle-programa.cosiendo .cos-aguja {
+  animation: cos-coser 1.8s ease-in-out 1s both;
+}
+.detalle-programa.cosiendo .cos-encaje {
+  animation: cos-encajar 0.9s var(--ease-out) 0.5s both;
+}
+@keyframes cos-trazar {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes cos-aparecer {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes cos-coser {
+  from { transform: translate(0, 0); }
+  to { transform: translate(var(--ax, 0), var(--ay, 0)); }
+}
+@keyframes cos-encajar {
+  from { opacity: 0; transform: translateX(40px) rotate(6deg); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .detalle-programa.cosiendo * {
+    animation: none !important;
+  }
+}
