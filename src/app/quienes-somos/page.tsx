@@ -4,7 +4,7 @@ import { ArrowRight, ChartColumn, CircleCheckBig, Eye, FileText } from 'lucide-r
 import { CarruselHero } from '@/components/carrusel-hero'
 import { Colaboradores } from '@/components/colaboradores'
 import { Revelar } from '@/components/revelar'
-import { equipo, patronato, quienesSomos, transparencia, valores } from '@/content/quienes-somos'
+import { equipo, equipoPresentacion, patronato, quienesSomos, transparencia, valores } from '@/content/quienes-somos'
 
 export const metadata: Metadata = {
   title: 'Quiénes Somos',
@@ -59,7 +59,13 @@ export default function QuienesSomos() {
         style={{ backgroundImage: 'url(/img/quienes/fondo-equipo.png)' }}
       >
         <div className="mx-auto max-w-[100rem] px-6 py-20 md:px-16 lg:px-24">
-          <h2 className="mb-16 text-center font-heading text-4xl text-foreground md:text-6xl">Equipo y Colaboradores</h2>
+          <Revelar className="mx-auto mb-14 max-w-4xl rounded-3xl bg-background/90 px-5 py-8 text-center shadow-sm md:mb-16 md:px-12 md:py-12">
+            <p className="mb-4 font-paragraph text-sm font-bold uppercase tracking-widest text-primary">{equipoPresentacion.antetitulo}</p>
+            <h2 className="mb-7 font-heading text-4xl text-foreground md:text-6xl">{equipoPresentacion.titulo}</h2>
+            <div className="space-y-4 font-paragraph text-base leading-relaxed text-foreground/80 md:text-lg">
+              {equipoPresentacion.parrafos.map((parrafo) => <p key={parrafo.slice(0, 30)}>{parrafo}</p>)}
+            </div>
+          </Revelar>
           <ul className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
             {equipo.map((p, i) => (
               <Revelar as="li" key={p.nombre} retraso={(i % 4) * 80} className={`group flex h-full flex-col overflow-hidden rounded-3xl border-4 bg-background shadow-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl ${bordes[i % bordes.length]}`}>
