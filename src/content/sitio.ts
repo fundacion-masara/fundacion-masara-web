@@ -81,4 +81,7 @@ export const colaboradores = [
   { nombre: 'Superacción - Sumando Huellas', logo: '/img/colaboradores/superaccion.png' },
   { nombre: 'Humaniza', logo: '/img/colaboradores/humaniza.png' },
   { nombre: 'NCCM', logo: '/img/colaboradores/nccm.png' },
+  { nombre: 'Escola Peter Pan', logo: '/img/colaboradores/escola-peter-pan.png', url: 'https://peterpan.cat/' },
+  { nombre: 'El Son de la Puntada', logo: '/img/colaboradores/el-son-de-la-puntada.png' },
+  { nombre: 'Coser para Ti', logo: '/img/colaboradores/coser-para-ti.png', url: 'https://coserparati.com/' },
 ]
