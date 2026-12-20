@@ -59,7 +59,7 @@ export default function QuienesSomos() {
         style={{ backgroundImage: 'url(/img/quienes/fondo-equipo.png)' }}
       >
         <div className="mx-auto max-w-[100rem] px-6 py-20 md:px-16 lg:px-24">
-          <Revelar className="mx-auto mb-14 max-w-4xl text-center md:mb-16">
+          <Revelar className="mx-auto mb-14 max-w-4xl rounded-3xl bg-background/90 px-5 py-8 text-center shadow-sm md:mb-16 md:px-12 md:py-12">
             <p className="mb-4 font-paragraph text-sm font-bold uppercase tracking-widest text-primary">{equipoPresentacion.antetitulo}</p>
             <h2 className="mb-7 font-heading text-4xl text-foreground md:text-6xl">{equipoPresentacion.titulo}</h2>
             <div className="space-y-4 font-paragraph text-base leading-relaxed text-foreground/80 md:text-lg">
