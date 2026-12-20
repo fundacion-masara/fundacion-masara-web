@@ -69,18 +69,16 @@ const todosLosProgramas: Programa[] = [
     nombre: 'Aula Masara',
     etiquetas: 'Educació · Formació · Desenvolupament personal',
     resumen:
-      "L'apartat educatiu de la Fundació. Cursos, tallers i formacions en competències digitals, habilitats personals, orientació sociolaboral, creativitat, art i benestar.",
+      "Dissenyem i implementem programes formatius per a la infància, la joventut, les persones adultes i les persones grans. Adaptem cada proposta als objectius de l'entitat i al grup participant.",
     imagen: '/img/programas/aula-masara.jpg',
     detalle:
-      "Aula Masara és el nostre espai d'aprenentatge humà. No és només una aula, és un cercle de coneixement on cada persona creix al seu ritme. Oferim formació en competències digitals, habilitats transversals, orientació sociolaboral i expressió artística. Creiem que l'educació és el camí cap a l'autonomia i la dignitat.",
+      "Dissenyem i implementem programes formatius per a la infància, la joventut, les persones adultes i les persones grans. Cada proposta s'adapta al grup i als objectius de l'entitat: definim l'itinerari, coordinem l'equip, impartim les sessions i avaluem els resultats i l'impacte. Treballem habitualment en programes anuals o biennals. Combinem aprenentatge pràctic, metodologies participatives i atenció als diferents ritmes per enfortir capacitats, autonomia i benestar. Entre les entitats amb què treballem hi ha LaFACT (Zona60) i Unió Segona Oportunitat.",
     imagenDetalle: '/img/programas/detalle-aula-masara.jpg',
     puntos: [
       'Competències digitals',
-      'Habilitats transversals',
-      'Orientació sociolaboral',
-      'Formació artística',
       'Benestar i creixement personal',
-      'Aprenentatge humà i personalitzat',
+      'Meditació i ioga',
+      'Habilitats transversals i orientació sociolaboral',
     ],
   },
   {

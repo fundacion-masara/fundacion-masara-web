@@ -80,7 +80,7 @@ export default async function Noticia(props: PageProps<'/[lang]/actualidad/[slug
             <GaleriaCosida fotos={n.galeria} className="mt-2xl" />
           ) : (
             <figure className="foto relative mt-2xl aspect-[16/9] max-h-[640px] w-full">
-              <Image src={n.imagen} alt={n.titulo} fill priority sizes="(min-width: 1440px) 1312px, 100vw" className={encuadrePortada(n.imagen)} />
+              <Image src={n.imagen} alt={n.imagenAlt ?? n.titulo} fill priority sizes="(min-width: 1440px) 1312px, 100vw" className={encuadrePortada(n.imagen)} />
             </figure>
           )}
           <div className="mx-auto mt-2xl max-w-[42rem] text-lg leading-relaxed text-ink-2">

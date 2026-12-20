@@ -13,6 +13,24 @@ const lista = (...items: string[]): Bloque => ({ tipo: 'lista', items })
 
 export const noticias: Noticia[] = [
   {
+    slug: 'costura-y-acompanamiento-con-jovenes-de-superaccio',
+    wixId: '',
+    fecha: '2026-12-17',
+    titulo: 'Costura, creativitat i benestar: 20 joves de la mà de Superacció',
+    resumen:
+      'Cada dimarts, vint joves del projecte de Superacció que afronten situacions de vulnerabilitat es reuneixen a ESPAI amb tres acompanyants per aprendre costura, crear projectes tèxtils i compartir un procés d’aprenentatge en grup.',
+    imagen: '/img/actualidad/costura-jovenes-superaccio.jpg',
+    imagenAlt: 'Mans que tallen tela amb unes tisores durant una sessió de costura',
+    publicada: true,
+    etiquetas: ['Juventud', 'Costura', 'Aprendizaje', 'Superaccio'],
+    cuerpo: [
+      p('Teles, fils, agulles i moltes idees es troben cada dimarts a ESPAI. Vint joves i tres acompanyants participen en sessions de costura en què elaboren petits projectes tèxtils i aprenen fent.'),
+      p('Cada jove arriba amb el seu propi ritme, les seves preguntes i la seva manera de crear. L’equip acompanya el procés amb escolta i atenció a cada persona. La costura ofereix una oportunitat per practicar un ofici, expressar-se i guanyar confiança al costat del grup.'),
+      p('Aquesta col·laboració amb Superacció reflecteix com entenem l’aprenentatge a la Fundació Masara Karunâ: un espai compartit en què les capacitats de cada persona tenen lloc i el treball col·lectiu també construeix vincles.'),
+      p('La fotografia i les dades de les sessions procedeixen d’una publicació de Fundació Masara a Instagram del 23 de novembre de 2026.'),
+    ],
+  },
+  {
     slug: 'cuando-un-hombre-cose',
     wixId: '1c703639-11de-444f-9d31-623b62a8b0b0',
     fecha: '2026-09-18',

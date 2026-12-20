@@ -120,11 +120,11 @@ export default async function Privacidad(props: PageProps<'/[lang]/privacy'>) {
         <li>Prestadores de servicios de almacenamiento de datos personales y de gestión y comunicación empresarial.</li>
       </ul>
       <p>
-        La web se aloja en Vercel y los formularios se almacenan en Supabase, en una base de datos situada en la Unión
-        Europea. Estos servicios intervienen en el alojamiento y tratamiento técnico de los formularios.
-        Consulta las condiciones de tratamiento de{' '}
+        La web se aloja en Vercel y los formularios se envían por correo electrónico a la Fundación a través de Resend.
+        La web no guarda los formularios: llegan al buzón de correo de la Fundación y Resend conserva un registro de lo enviado. Estos servicios
+        intervienen en el alojamiento y el envío técnico de los formularios. Consulta las condiciones de tratamiento de{' '}
         <a href="https://vercel.com/legal/dpa" target="_blank" rel="noopener noreferrer">Vercel</a> y{' '}
-        <a href="https://supabase.com/legal/dpa" target="_blank" rel="noopener noreferrer">Supabase</a>.
+        <a href="https://resend.com/legal/dpa" target="_blank" rel="noopener noreferrer">Resend</a>.
       </p>
 
       <h2>5. Transferencias internacionales de datos</h2>

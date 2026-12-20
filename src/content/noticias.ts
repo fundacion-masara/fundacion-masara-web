@@ -18,6 +18,7 @@ export type Noticia = {
   imagen: string
   /** Fotos pequeñas para mostrar sueltas en lugar de la imagen grande (cuando la imagen es una tira de poca resolución). */
   galeria?: { src: string; alt: string; ancho: number; alto: number }[]
+  imagenAlt?: string
   cuerpo: Bloque[]
   publicada: boolean
   etiquetas?: string[]
@@ -54,6 +55,24 @@ export const noticias: Noticia[] = [
       h2('Lo que hacemos con ese tiempo'),
       p('[PENDIENTE: Lina o Sara cuentan a qué dedican ahora el tiempo que antes se iba en gestión: talleres, acompañamiento, nuevos proyectos.]'),
       p('Las herramientas no transforman vidas; las personas sí. Pero elegir bien las herramientas es también una forma de cuidar a quienes hacen ese trabajo, y de que su tiempo vaya a donde más falta hace.'),
+    ],
+  },
+  {
+    slug: 'costura-y-acompanamiento-con-jovenes-de-superaccio',
+    wixId: '',
+    fecha: '2026-12-17',
+    titulo: 'Costura, creatividad y bienestar: 20 jóvenes de la mano de Superacció',
+    resumen:
+      'Cada martes, veinte jóvenes del proyecto de Superacció que afrontan situaciones de vulnerabilidad se reúnen en ESPAI junto a tres acompañantes para aprender costura, crear proyectos textiles y compartir un proceso de aprendizaje en grupo.',
+    imagen: '/img/actualidad/costura-jovenes-superaccio.jpg',
+    imagenAlt: 'Manos cortando tela con unas tijeras durante una sesión de costura',
+    publicada: true,
+    etiquetas: ['Juventud', 'Costura', 'Aprendizaje', 'Superaccio'],
+    cuerpo: [
+      p('Telas, hilos, agujas y muchas ideas se encuentran cada martes en ESPAI. Veinte jóvenes y tres acompañantes participan en sesiones de costura en las que elaboran pequeños proyectos textiles y aprenden haciendo.'),
+      p('Cada joven llega con su propio ritmo, sus preguntas y su manera de crear. El equipo acompaña el proceso con escucha y atención a cada persona. La costura ofrece una oportunidad para practicar un oficio, expresarse y ganar confianza junto al grupo.'),
+      p('Esta colaboración con Superacció refleja cómo entendemos el aprendizaje en la Fundación Masara Karunâ: un espacio compartido en el que las capacidades de cada persona tienen lugar y el trabajo colectivo también construye vínculos.'),
+      p('La fotografía y los datos de las sesiones proceden de una publicación de Fundación Masara en Instagram del 23 de noviembre de 2026.'),
     ],
   },
   {
