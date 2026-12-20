@@ -13,6 +13,7 @@ export type Programa = {
   insignia?: {
     nombre: string
     texto: string
+    sostenibilidad?: string
     derivados: { nombre: string; texto: string }[]
   }
 }
@@ -67,6 +68,8 @@ const todosLosProgramas: Programa[] = [
       nombre: 'Tejiendo Futuros',
       texto:
         'Tejiendo Futuros es el programa estrella de la Escuela de Oficios Creativos. A través de la costura, el textil y la artesanía, generamos procesos de transformación personal y comunitaria profundos.',
+      sostenibilidad:
+        'En Tejiendo Lazos, junto al Casal dels Infants de Badalona, la costura y el bienestar se combinan con materiales reutilizados y aprendizaje compartido. El proyecto conecta a mujeres, fortalece la cooperación y explora vías de autogestión y microemprendimiento.',
       derivados: [
         { nombre: 'Tejiendo Lazos', texto: 'Programa de conexión comunitaria donde la costura es el hilo que une historias, personas y esperanzas.' },
         { nombre: 'Costura Terapéutica', texto: 'Procesos creativos terapéuticos donde la aguja se convierte en herramienta de sanación emocional.' },
