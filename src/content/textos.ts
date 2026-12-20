@@ -64,6 +64,9 @@ const es = {
     metaTitulo: "Impacto e Historias",
     notaFoto: "Taller en un aula",
     impactoEn: "Nuestro impacto en",
+    enAccion: "En acción",
+    enAccionTexto:
+      "Seis iniciativas que muestran el trabajo detrás de nuestras cifras: aprendizaje, creación y comunidad en distintos territorios.",
     mapa: "Mapa de la zona de Barcelona y Girona, en Cataluña, con las cinco ciudades donde trabaja la Fundación",
   },
   programas: {
@@ -229,6 +232,9 @@ const ca: Textos = {
     metaTitulo: "Impacte i històries",
     notaFoto: "Taller en una aula",
     impactoEn: "El nostre impacte el",
+    enAccion: "En acció",
+    enAccionTexto:
+      "Sis iniciatives que mostren la feina que hi ha darrere de les nostres xifres: aprenentatge, creació i comunitat en diferents territoris.",
     mapa: "Mapa de la zona de Barcelona i Girona, a Catalunya, amb les cinc ciutats on treballa la Fundació",
   },
   programas: {

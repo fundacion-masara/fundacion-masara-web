@@ -21,6 +21,13 @@ const coloresCifras = ['text-terracota', 'text-verde-oscuro', 'text-blau', 'text
 // Color de cada nota de testimonio
 const notas = ['nota--rojo', 'nota--verde', 'nota--azul', 'nota--granate', 'nota--amarillo']
 
+// Cada programa, siempre con el mismo color
+const notaPrograma: Record<string, string> = {
+  'Tejiendo Futuros': 'nota--rojo',
+  'Aula Masara': 'nota--azul',
+  'Territorio Creativo': 'nota--verde',
+}
+
 export default async function Impacto(props: PageProps<'/[lang]/impacto'>) {
   const lang = await idiomaDe(props.params)
   const { impacto } = lang === 'ca' ? ca : es
@@ -53,6 +60,47 @@ export default async function Impacto(props: PageProps<'/[lang]/impacto'>) {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      {/* En acción: las seis iniciativas del año, como notas cosidas */}
+      <section id="proyectos-2026" className="w-full scroll-mt-24 border-t border-rule py-section-gap">
+        <div className="container">
+          <div className="flex max-w-[48rem] flex-col gap-md">
+            <h2><TituloVivo texto={`${tx.enAccion} ${impacto.anioCifras}`} /></h2>
+            <p className="lead text-ink-2">{tx.enAccionTexto}</p>
+          </div>
+          <ul className="mt-2xl grid gap-xl md:grid-cols-2 lg:grid-cols-3">
+            {impacto.iniciativas.map((n, i) => (
+              <Revelar as="li" key={n.nombre} retraso={(i % 3) * 80}>
+                <article className={`nota-testimonio flex h-full flex-col ${notaPrograma[n.programa] ?? 'nota--amarillo'}`}>
+                  <div className="flex items-center gap-md">
+                    <div
+                      role="img"
+                      aria-label={n.fotoAlt}
+                      className="size-[122px] shrink-0 rounded-card bg-no-repeat"
+                      style={{
+                        backgroundImage: 'url(/img/impacto/experiencia-2026.webp)',
+                        backgroundSize: '1000px 516px',
+                        backgroundPosition: `-${n.fotoX}px -97px`,
+                      }}
+                    />
+                    <p className="min-w-0">
+                      <span className="block font-display text-display-s font-bold leading-none tabular-nums text-ink">{n.cifra}</span>
+                      <span className="mt-2xs block text-ink-2">{n.unidad}</span>
+                    </p>
+                  </div>
+                  <p className="mt-lg"><span className="etiqueta-tela inline-block">{n.programa}</span></p>
+                  <h3 className="mt-sm text-2xl">{n.nombre}</h3>
+                  <p className="mt-xs text-ink-2">{n.descripcion}</p>
+                  <p className="mt-auto pt-lg text-sm">
+                    <span className="block font-bold text-ink">{n.entidad}</span>
+                    <span className="text-ink-2">{n.lugar} · {n.duracion}</span>
+                  </p>
+                </article>
+              </Revelar>
+            ))}
+          </ul>
         </div>
       </section>
 
