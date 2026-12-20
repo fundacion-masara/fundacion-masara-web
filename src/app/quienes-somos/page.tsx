@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { ArrowRight, ChartColumn, CircleCheckBig, Eye, FileText } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowRight, ChartColumn, CircleCheckBig, Eye, FileText, HeartHandshake, Recycle, UsersRound } from 'lucide-react'
 import { CarruselHero } from '@/components/carrusel-hero'
 import { Colaboradores } from '@/components/colaboradores'
 import { Revelar } from '@/components/revelar'
-import { equipo, equipoPresentacion, patronato, quienesSomos, transparencia, valores } from '@/content/quienes-somos'
+import { equipo, equipoPresentacion, patronato, quienesSomos, sostenibilidadSocial, transparencia, valores } from '@/content/quienes-somos'
 
 export const metadata: Metadata = {
   title: 'Quiénes Somos',
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 // En Wix cada tarjeta del equipo llevaba un color al azar (y una ninguno); aquí rotan en orden.
 const bordes = ['border-primary', 'border-secondary', 'border-groc', 'border-blau']
 const iconosDocs = [FileText, ChartColumn, Eye, CircleCheckBig]
+const iconosSostenibilidad = [HeartHandshake, UsersRound, Recycle]
 
 export default function QuienesSomos() {
   return (
@@ -49,6 +51,36 @@ export default function QuienesSomos() {
                 </Revelar>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* Sostenibilidad social */}
+      <section id="sostenibilidad-social" className="w-full border-y border-foreground/10 bg-groc/10">
+        <div className="mx-auto max-w-[100rem] px-6 py-20 md:px-16 lg:px-24">
+          <Revelar className="mx-auto max-w-3xl text-center">
+            <p className="mb-4 font-paragraph text-sm font-bold uppercase tracking-widest text-primary">{sostenibilidadSocial.antetitulo}</p>
+            <h2 className="mb-6 font-heading text-4xl text-foreground md:text-5xl">{sostenibilidadSocial.titulo}</h2>
+            <p className="font-paragraph text-base leading-relaxed text-foreground/80 md:text-lg">{sostenibilidadSocial.introduccion}</p>
+          </Revelar>
+          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+            {sostenibilidadSocial.ejes.map((eje, i) => {
+              const Icono = iconosSostenibilidad[i]
+              return (
+                <Revelar as="li" key={eje.titulo} retraso={i * 80} className="rounded-3xl border border-primary/15 bg-background p-7 shadow-sm">
+                  <Icono className="mb-5 size-9 text-primary" strokeWidth={1.5} aria-hidden="true" />
+                  <h3 className="mb-3 font-heading text-xl text-foreground">{eje.titulo}</h3>
+                  <p className="font-paragraph text-sm leading-relaxed text-foreground/75">{eje.texto}</p>
+                </Revelar>
+              )
+            })}
+          </ul>
+          <Revelar className="mx-auto mt-8 flex max-w-4xl flex-col gap-5 rounded-2xl border border-secondary/20 bg-background p-7 md:flex-row md:items-center md:justify-between md:p-8">
+            <p className="max-w-2xl font-paragraph text-sm leading-relaxed text-foreground/80 md:text-base">{sostenibilidadSocial.ejemplo}</p>
+            <Link href={sostenibilidadSocial.enlaceUrl} className="inline-flex shrink-0 items-center gap-2 font-paragraph text-sm font-semibold text-primary hover:underline">
+              {sostenibilidadSocial.enlaceTexto}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </Revelar>
         </div>
       </section>
 

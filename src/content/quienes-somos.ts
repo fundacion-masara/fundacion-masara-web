@@ -15,6 +15,21 @@ export const valores = [
   { nombre: 'Conciencia', texto: 'Promovemos el autoconocimiento, la reflexión y la toma de decisiones conscientes para una vida más plena.' },
 ]
 
+export const sostenibilidadSocial = {
+  antetitulo: 'Nuestra forma de trabajar',
+  titulo: 'Sostenibilidad social que crea vínculos',
+  introduccion:
+    'Trabajamos desde los principios de la economía social y solidaria: situamos el cuidado, la dignidad y la participación de las personas en el centro. Para Masara, sostener un proyecto también significa crear oportunidades y relaciones que puedan perdurar.',
+  ejes: [
+    { titulo: 'Personas primero', texto: 'Creamos espacios de aprendizaje y acompañamiento que reconocen capacidades, ritmos y necesidades, con la autonomía como horizonte.' },
+    { titulo: 'Comunidad y cooperación', texto: 'Conectamos participantes, profesionales y entidades del territorio para compartir saberes y fortalecer redes de apoyo.' },
+    { titulo: 'Recursos con sentido', texto: 'Priorizamos los recursos locales y, en los proyectos textiles, reutilizamos materiales y promovemos la circularidad.' },
+  ],
+  ejemplo: 'En Tejiendo Lazos, esta mirada se concreta en creación textil, colaboración entre mujeres y participación comunitaria.',
+  enlaceTexto: 'Conoce Tejiendo Futuros',
+  enlaceUrl: '/programas/detalle#tejiendo-futuros',
+}
+
 export const equipo = [
   { nombre: 'Sara Compte Duran', cargo: 'Directora Ejecutiva | Responsable de Proyectos', foto: '/img/equipo/sara-compte-duran.jpg' },
   { nombre: 'Lina Hernández Pareja', cargo: 'Coordinadora de Proyectos | Gestión Operativa', foto: '/img/equipo/lina-hernandez-pareja.jpg' },

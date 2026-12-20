@@ -98,7 +98,7 @@ export default function DetalleProgramas() {
                 </div>
 
                 {p.insignia && (
-                  <div className="space-y-8 border-t border-foreground/10 pt-12">
+                  <div id="tejiendo-futuros" className="scroll-mt-28 space-y-8 border-t border-foreground/10 pt-12">
                     <Revelar className="space-y-4">
                       <p className="inline-block rounded-full border border-primary/20 px-4 py-2 font-heading text-sm font-bold uppercase tracking-wider text-primary">
                         Programa Insignia
@@ -106,6 +106,12 @@ export default function DetalleProgramas() {
                       <h3 className="font-heading text-3xl font-bold text-foreground lg:text-4xl">{p.insignia.nombre}</h3>
                       <p className="max-w-2xl font-paragraph text-base text-foreground/80">{p.insignia.texto}</p>
                     </Revelar>
+                    {p.insignia.sostenibilidad && (
+                      <Revelar className="max-w-4xl rounded-2xl border-l-4 border-secondary bg-background/85 p-6 md:p-8">
+                        <h4 className="mb-3 font-heading text-xl text-foreground">Sostenibilidad social en acción</h4>
+                        <p className="font-paragraph text-sm leading-relaxed text-foreground/80 md:text-base">{p.insignia.sostenibilidad}</p>
+                      </Revelar>
+                    )}
                     <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                       {p.insignia.derivados.map((d, j) => (
                         <Revelar
