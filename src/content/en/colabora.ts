@@ -2,32 +2,32 @@
 import type * as es from '../colabora'
 
 export const colabora: typeof es.colabora = {
-  titulo: 'Get involved',
+  titulo: 'Ways to get involved',
   imagen: '/img/programas/territorio-creativo.png',
   alt: 'A person rests a hand on someone else’s shoulder in a gesture of support',
   pestanas: [
-    { id: 'voluntariado', texto: 'Become a Volunteer' },
-    { id: 'empresas', texto: 'Corporate Partnerships' },
-    { id: 'centro-educativo', texto: 'Schools' },
-    { id: 'entidad', texto: 'Organisations' },
+    { id: 'voluntariado', texto: 'Volunteering' },
+    { id: 'empresas', texto: 'Companies' },
+    { id: 'centro-educativo', texto: 'Schools and universities' },
+    { id: 'entidad', texto: 'Community organisations' },
   ],
   voluntariado: {
-    titulo: 'Give your time and skills to transform lives',
+    titulo: 'Interested in volunteering?',
     texto:
-      'Give your time and skills to support our initiatives on the ground, at events or from home. Your help is invaluable.',
+      'You can join us at activities and events or volunteer from home. Tell us what you’d like to do and how much time you have.',
     modalidades: [
-      { titulo: 'In-person volunteering', texto: 'Join us on the ground at our activities and charity events.' },
-      { titulo: 'One-off volunteering', texto: 'Take part in specific actions without an ongoing commitment.' },
+      { titulo: 'Volunteer in person', texto: 'Join our team at activities and fundraising events.' },
+      { titulo: 'Occasional volunteering', texto: 'Take part in a single activity without making an ongoing commitment.' },
     ],
   },
   empresas: {
-    titulo: 'Partner with us and make a real impact',
+    titulo: 'How your company can get involved',
     texto:
-      'Get your company involved through sponsorship, in-kind donations or Corporate Social Responsibility (CSR) programmes. Together we can go further.',
+      'You can sponsor a project, contribute goods or services or work with us through your corporate social responsibility programme.',
     modalidades: [
-      { titulo: 'Sponsorship', texto: 'Link your company’s name to our initiatives and social projects.' },
-      { titulo: 'In-kind donation', texto: 'Contribute the materials, equipment or services we need for our work.' },
-      { titulo: 'CSR', texto: 'Make working with us part of your Corporate Social Responsibility programme.' },
+      { titulo: 'Sponsorship', texto: 'Associate your company’s name with one of our projects.' },
+      { titulo: 'Donations in kind', texto: 'Your business can supply materials, equipment or services our workshops need.' },
+      { titulo: 'Corporate social responsibility', texto: 'Include a partnership with Masara in your company’s social responsibility programme.' },
     ],
   },
   testimonios: {
@@ -48,34 +48,34 @@ export const colabora: typeof es.colabora = {
     ],
   },
   centroEducativo: {
-    titulo: 'Get your school involved',
+    titulo: 'Schools and universities',
     texto:
-      'Involve your school, college or university in educational projects, awareness campaigns and charity activities. Education is the foundation of change.',
+      'If you work at a school, college or university, we can develop activities together to suit your students.',
     puntos: [
-      'Educational projects adapted to each stage',
-      'Awareness campaigns in the classroom',
-      'Charity activities and student volunteering',
+      'Projects for different age groups',
+      'Classroom awareness campaigns',
+      'Community activities and student volunteering',
     ],
     imagen: '/img/programas/aula-masara.jpg',
     nota: 'A sewing class at Aula Masara',
     alt: 'A student, seen from behind, sewing in a workshop classroom with sewing machines',
   },
   entidad: {
-    titulo: 'Partner as an organisation',
-    subtitulo: 'We build networks with those who are already transforming realities.',
+    titulo: 'Working with other organisations',
+    subtitulo: 'What’s happening in your neighbourhood?',
     parrafos: [
-      'At Masara Karuna we believe social change is not built by a single organisation. Other foundations, NGOs and associations have spent years working with people, neighbourhoods and groups that we want to support too. So instead of competing for the same spaces, we would rather join forces.',
-      'If you are part of a social organisation and share our outlook (art, education and human support as real tools for transformation), our door is open.',
+      'Local associations, NGOs and foundations have spent years getting to know the people in their neighbourhoods. We’d like to hear about your work and where our experience might be useful.',
+      'If your work brings together art, education and personal support, we’d be glad to hear your ideas and explore how to put them into practice together.',
     ],
   },
   fiscal: {
-    titulo: 'Tax Benefits of Donating',
+    titulo: 'Can I claim tax relief on my donation?',
     texto:
-      'Check with the Foundation whether your contribution may be tax-deductible and what documents you need for your tax situation.',
+      'Ask the Foundation whether your donation qualifies for a deduction and what documents you need for your circumstances.',
     puntos: [
-      'Information on tax deduction requirements',
-      'Find out how to request a donation certificate',
-      'Full transparency in the use of funds',
+      'Requirements for tax relief',
+      'How to request a donation certificate',
+      'How we use funds',
     ],
     imagen: '/img/actualidad/beneficios-fiscales.jpg',
     nota: 'Masara fabric pouches',

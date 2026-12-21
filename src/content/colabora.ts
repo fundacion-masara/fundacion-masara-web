@@ -1,36 +1,36 @@
 export const colabora = {
-  titulo: 'Colabora con nosotros',
+  titulo: 'Cómo colaborar',
   // Rediseño (diciembre 2026): fotos reales de la Fundación en lugar de las de banco de imágenes.
   imagen: '/img/programas/territorio-creativo.png',
   alt: 'Una persona apoya la mano en el hombro de otra, en señal de acompañamiento',
   pestanas: [
-    { id: 'voluntariado', texto: 'Sé Voluntario' },
-    { id: 'empresas', texto: 'Alianzas con Empresas' },
-    { id: 'centro-educativo', texto: 'Centro Educativo' },
-    { id: 'entidad', texto: 'Entidad' },
+    { id: 'voluntariado', texto: 'Voluntariado' },
+    { id: 'empresas', texto: 'Empresas' },
+    { id: 'centro-educativo', texto: 'Centros educativos' },
+    { id: 'entidad', texto: 'Entidades sociales' },
   ],
   voluntariado: {
-    titulo: 'Ofrece tu tiempo y habilidades para transformar vidas',
+    titulo: '¿Te interesa el voluntariado?',
     texto:
-      'Ofrece tu tiempo y habilidades para apoyar nuestras iniciativas en el terreno, en eventos o desde casa. Tu ayuda es invaluable.',
+      'Puedes participar en actividades y eventos o colaborar desde casa. Cuéntanos qué te gustaría hacer y de cuánto tiempo dispones.',
     modalidades: [
-      { titulo: 'Voluntariado presencial', texto: 'Acompáñanos en el terreno en nuestras actividades y eventos solidarios.' },
-      { titulo: 'Voluntariado puntual', texto: 'Participa en acciones concretas sin necesidad de un compromiso continuado.' },
+      { titulo: 'Voluntariado presencial', texto: 'Puedes participar junto al equipo en las actividades y los eventos solidarios.' },
+      { titulo: 'Voluntariado puntual', texto: 'Puedes sumarte a una actividad concreta sin asumir un compromiso continuado.' },
     ],
   },
   empresas: {
-    titulo: 'Colabora con tu empresa y genera un impacto real',
+    titulo: 'Cómo puede colaborar tu empresa',
     texto:
-      'Colabora con tu empresa a través de patrocinios, donaciones en especie o programas de Responsabilidad Social Empresarial (RSE). Juntos podemos llegar más lejos.',
+      'Hay varias formas de participar. Podéis patrocinar un proyecto, aportar bienes o servicios o colaborar a través de vuestro programa de responsabilidad social empresarial.',
     modalidades: [
-      { titulo: 'Patrocinio', texto: 'Asocia el nombre de tu empresa a nuestras iniciativas y proyectos solidarios.' },
-      { titulo: 'Donación en especie', texto: 'Aporta materiales, equipos o servicios que necesitamos para nuestra labor.' },
-      { titulo: 'RSE', texto: 'Integra la colaboración con nosotros en tu programa de Responsabilidad Social Empresarial.' },
+      { titulo: 'Patrocinio', texto: 'Podéis vincular el nombre de la empresa a uno de nuestros proyectos.' },
+      { titulo: 'Donación en especie', texto: 'Los talleres necesitan materiales, equipos y servicios que vuestra empresa puede aportar.' },
+      { titulo: 'Responsabilidad social empresarial', texto: 'Podéis incluir la colaboración con Masara en vuestro programa de responsabilidad social.' },
     ],
   },
   // Confirmado por la Fundación (17/12/2026): testimonios reales y con permiso.
   testimonios: {
-    titulo: 'Lo que dicen nuestros colaboradores',
+    titulo: 'Experiencias de colaboración',
     lista: [
       {
         texto:
@@ -47,34 +47,34 @@ export const colabora = {
     ],
   },
   centroEducativo: {
-    titulo: 'Colabora con tu Centro Educativo',
+    titulo: 'Colaboración con centros educativos',
     texto:
-      'Involucra a tu escuela, instituto o universidad en proyectos educativos, campañas de sensibilización y actividades solidarias. La educación es la base del cambio.',
+      'Si formas parte de una escuela, un instituto o una universidad, podemos trabajar juntos en propuestas que se adapten a vuestro alumnado.',
     puntos: [
-      'Proyectos educativos adaptados a cada etapa',
+      'Proyectos educativos para cada etapa',
       'Campañas de sensibilización en el aula',
-      'Actividades solidarias y voluntariado estudiantil',
+      'Actividades solidarias y voluntariado del alumnado',
     ],
     imagen: '/img/programas/aula-masara.jpg',
     nota: 'Clase de costura en Aula Masara',
     alt: 'Un alumno de espaldas cose en un aula taller con máquinas de coser',
   },
   entidad: {
-    titulo: 'Colabora como entidad',
-    subtitulo: 'Tejemos red con quienes ya están transformando realidades.',
+    titulo: 'Colaboración entre entidades',
+    subtitulo: '¿Qué estáis trabajando en vuestro barrio?',
     parrafos: [
-      'En Masara Karuna creemos que el cambio social no se construye desde una sola organización. Otras fundaciones, ONG y asociaciones llevan años trabajando con personas, barrios y colectivos que nosotros también queremos acompañar. Por eso, en lugar de competir por los mismos espacios, preferimos sumar.',
-      'Si formas parte de una entidad social y compartes nuestra mirada (el arte, la educación y el acompañamiento humano como herramientas reales de transformación), aquí tienes la puerta abierta.',
+      'Las asociaciones, ONG y fundaciones que lleváis años en el barrio conocéis a las personas que viven en él. Nos interesa saber qué hacéis ya y dónde podría encajar nuestra experiencia.',
+      'Si trabajáis desde el arte, la educación y el acompañamiento, nos gustaría conocer vuestra propuesta y pensar juntos cómo llevarla a cabo.',
     ],
   },
   fiscal: {
-    titulo: 'Ventajas Fiscales por Donar',
+    titulo: '¿Puedo deducirme la donación?',
     texto:
-      'Consulta con la Fundación si tu aportación puede tener derecho a deducción y qué documentación necesitas según tu situación tributaria.',
+      'Puedes consultar con la Fundación si tu aportación da derecho a una deducción y qué documentación necesitas según tu situación fiscal.',
     puntos: [
-      'Información sobre los requisitos de deducción fiscal',
-      'Consulta cómo solicitar el certificado de donación',
-      'Transparencia total en el uso de fondos',
+      'Requisitos para aplicar la deducción',
+      'Cómo solicitar el certificado de donación',
+      'Información sobre el uso de los fondos',
     ],
     imagen: '/img/actualidad/beneficios-fiscales.jpg',
     nota: 'Bolsitas de tela de Masara',
