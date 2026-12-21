@@ -6,14 +6,15 @@ import { IconoImpacto } from '@/components/icono-impacto'
 import { Revelar } from '@/components/revelar'
 import * as es from '@/content/impacto'
 import * as ca from '@/content/ca/impacto'
+import * as en from '@/content/en/impacto'
 import { textos } from '@/content/textos'
-import { idiomaDe } from '@/lib/idioma'
+import { elegir, idiomaDe } from '@/lib/idioma'
 import { TextoVivo, TituloVivo } from '@/components/titulo-vivo'
 import { MapaCatalunya } from '@/components/mapa-catalunya'
 
 export async function generateMetadata(props: PageProps<'/[lang]/impacto'>): Promise<Metadata> {
   const lang = await idiomaDe(props.params)
-  return { title: textos(lang).impacto.metaTitulo, description: (lang === 'ca' ? ca : es).impacto.subtitulo }
+  return { title: textos(lang).impacto.metaTitulo, description: elegir(lang, { es, ca, en }).impacto.subtitulo }
 }
 
 const coloresCifras = ['text-terracota', 'text-verde-oscuro', 'text-blau', 'text-granate']
@@ -30,7 +31,7 @@ const notaPrograma: Record<string, string> = {
 
 export default async function Impacto(props: PageProps<'/[lang]/impacto'>) {
   const lang = await idiomaDe(props.params)
-  const { impacto } = lang === 'ca' ? ca : es
+  const { impacto } = elegir(lang, { es, ca, en })
   const tx = textos(lang).impacto
   const [destacado, ...resto] = [...impacto.testimonios].sort((a, b) => b.texto.length - a.texto.length)
 

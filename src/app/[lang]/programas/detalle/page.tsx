@@ -8,20 +8,21 @@ import { Revelar } from '@/components/revelar'
 import { tono } from '@/components/tonos'
 import * as es from '@/content/programas'
 import * as ca from '@/content/ca/programas'
+import * as en from '@/content/en/programas'
 import { textos } from '@/content/textos'
-import { idiomaDe } from '@/lib/idioma'
+import { elegir, idiomaDe } from '@/lib/idioma'
 import { TextoVivo, TituloVivo } from '@/components/titulo-vivo'
 import { Cruz } from '@/components/costura'
 import Link from '@/components/enlace'
 
 export async function generateMetadata(props: PageProps<'/[lang]/programas/detalle'>): Promise<Metadata> {
-  const { introProgramas } = (await idiomaDe(props.params)) === 'ca' ? ca : es
+  const { introProgramas } = elegir(await idiomaDe(props.params), { es, ca, en })
   return { title: introProgramas.tituloDetalle, description: introProgramas.subtituloDetalle }
 }
 
 export default async function DetalleProgramas(props: PageProps<'/[lang]/programas/detalle'>) {
   const lang = await idiomaDe(props.params)
-  const { introProgramas, programas } = lang === 'ca' ? ca : es
+  const { introProgramas, programas } = elegir(lang, { es, ca, en })
   const t = textos(lang).programas
   // Los textos de la introducción partidos en frases (sin cambiar ni una palabra).
   const frases = (texto: string) => texto.split(/(?<=\.)\s+/)

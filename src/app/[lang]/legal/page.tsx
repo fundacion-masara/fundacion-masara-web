@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import { TextoLegal } from '@/components/texto-legal'
-import { idiomaDe } from '@/lib/idioma'
+import { elegir, idiomaDe } from '@/lib/idioma'
 import { sitio } from '@/content/sitio'
 
+const titulos = { es: 'Aviso Legal', ca: 'Avís legal', en: 'Legal Notice' }
+
 export async function generateMetadata(props: PageProps<'/[lang]/legal'>): Promise<Metadata> {
-  return { title: (await idiomaDe(props.params)) === 'ca' ? 'Avís legal' : 'Aviso Legal', robots: { index: false } }
+  return { title: elegir(await idiomaDe(props.params), titulos), robots: { index: false } }
 }
 
 const F = 'FUNDACIÓN MASARA KARUNA'
@@ -12,7 +14,7 @@ const F = 'FUNDACIÓN MASARA KARUNA'
 export default async function AvisoLegal(props: PageProps<'/[lang]/legal'>) {
   const lang = await idiomaDe(props.params)
   return (
-    <TextoLegal titulo={lang === 'ca' ? 'Avís legal' : 'Aviso Legal'} lang={lang}>
+    <TextoLegal titulo={elegir(lang, titulos)} lang={lang}>
       <h2>1. Objeto</h2>
       <p>
         El presente aviso legal regula el uso y utilización del sitio web de la {F} ({sitio.url}/), del que es titular{' '}

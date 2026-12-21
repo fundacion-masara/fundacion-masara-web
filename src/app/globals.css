@@ -404,6 +404,15 @@ figure:has(> .foto--cosida):hover {
   pointer-events: none;
 }
 
+/* Banderas del selector de idioma */
+.bandera {
+  flex: none;
+  width: 1.75rem;
+  height: auto;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--color-rule);
+}
+
 /* Modelo dual: dos círculos que se cruzan, con el isotipo en el cruce. En reposo, solo la frase;
    el detalle aparece en el círculo que se señala o se toca. */
 .dual {

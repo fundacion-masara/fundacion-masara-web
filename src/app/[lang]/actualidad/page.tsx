@@ -7,8 +7,9 @@ import { Colaboradores } from '@/components/colaboradores'
 import { GaleriaCosida } from '@/components/galeria-cosida'
 import * as es from '@/content/noticias'
 import * as ca from '@/content/ca/noticias'
+import * as en from '@/content/en/noticias'
 import { textos } from '@/content/textos'
-import { idiomaDe } from '@/lib/idioma'
+import { elegir, idiomaDe } from '@/lib/idioma'
 
 export async function generateMetadata(props: PageProps<'/[lang]/actualidad'>): Promise<Metadata> {
   const t = textos(await idiomaDe(props.params)).actualidad
@@ -20,7 +21,7 @@ const enlaceTarjeta =
 
 export default async function Actualidad(props: PageProps<'/[lang]/actualidad'>) {
   const lang = await idiomaDe(props.params)
-  const { formatearFecha, noticiasPublicadas } = lang === 'ca' ? ca : es
+  const { formatearFecha, noticiasPublicadas } = elegir(lang, { es, ca, en })
   const t = textos(lang).actualidad
   const [principal, ...resto] = noticiasPublicadas
 

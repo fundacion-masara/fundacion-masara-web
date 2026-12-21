@@ -6,8 +6,9 @@ import { Copiar } from '@/components/copiar'
 import { Rotulo } from '@/components/rotulo'
 import { donaciones as donacionesEs } from '@/content/donaciones'
 import { donaciones as donacionesCa } from '@/content/ca/donaciones'
+import { donaciones as donacionesEn } from '@/content/en/donaciones'
 import { textos } from '@/content/textos'
-import { idiomaDe } from '@/lib/idioma'
+import { elegir, idiomaDe } from '@/lib/idioma'
 import { sitio } from '@/content/sitio'
 import { TituloVivo } from '@/components/titulo-vivo'
 import { Cruz } from '@/components/costura'
@@ -16,7 +17,7 @@ import { CalculadoraFiscal } from '@/components/calculadora-fiscal'
 export async function generateMetadata(props: PageProps<'/[lang]/donaciones'>): Promise<Metadata> {
   const lang = await idiomaDe(props.params)
   const t = textos(lang).dona
-  return { title: t.metaTitulo, description: `${(lang === 'ca' ? donacionesCa : donacionesEs).subtitulo} ${t.metaExtra}` }
+  return { title: t.metaTitulo, description: `${elegir(lang, { es: donacionesEs, ca: donacionesCa, en: donacionesEn }).subtitulo} ${t.metaExtra}` }
 }
 
 // Resalta el porcentaje o el tramo que encabeza cada ventaja fiscal.
@@ -46,7 +47,7 @@ function Nota({ titulo, children }: { titulo: string; children: React.ReactNode 
 
 export default async function Donaciones(props: PageProps<'/[lang]/donaciones'>) {
   const lang = await idiomaDe(props.params)
-  const d = lang === 'ca' ? donacionesCa : donacionesEs
+  const d = elegir(lang, { es: donacionesEs, ca: donacionesCa, en: donacionesEn })
   const t = textos(lang).dona
   return (
     <>

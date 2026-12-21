@@ -8,16 +8,18 @@ import { notFound } from 'next/navigation'
 import * as es from '@/content/noticias'
 import type { Bloque } from '@/content/noticias'
 import * as ca from '@/content/ca/noticias'
+import * as en from '@/content/en/noticias'
 import { textos } from '@/content/textos'
-import { idiomaDe } from '@/lib/idioma'
+import { elegir, idiomaDe } from '@/lib/idioma'
 
 export function generateStaticParams() {
   return es.noticiasPublicadas.map((n) => ({ slug: n.slug }))
 }
 
 export async function generateMetadata(props: PageProps<'/[lang]/actualidad/[slug]'>): Promise<Metadata> {
-  const { slug, lang } = await props.params
-  const n = (lang === 'ca' ? ca : es).noticiaPorSlug(slug)
+  const { slug } = await props.params
+  const lang = await idiomaDe(props.params)
+  const n = elegir(lang, { es, ca, en }).noticiaPorSlug(slug)
   if (!n) return {}
   return {
     title: n.titulo,
@@ -55,7 +57,7 @@ function Contenido({ bloque }: { bloque: Bloque }) {
 
 export default async function Noticia(props: PageProps<'/[lang]/actualidad/[slug]'>) {
   const lang = await idiomaDe(props.params)
-  const { formatearFecha, noticiaPorSlug, noticiasPublicadas } = lang === 'ca' ? ca : es
+  const { formatearFecha, noticiaPorSlug, noticiasPublicadas } = elegir(lang, { es, ca, en })
   const t = textos(lang).actualidad
   const n = noticiaPorSlug((await props.params).slug)
   if (!n) notFound()

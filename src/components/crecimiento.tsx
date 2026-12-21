@@ -2,14 +2,15 @@ import type { CSSProperties } from 'react'
 import Link from '@/components/enlace'
 import { introProgramas as introEs } from '@/content/programas'
 import { introProgramas as introCa } from '@/content/ca/programas'
+import { introProgramas as introEn } from '@/content/en/programas'
 import { textos } from '@/content/textos'
-import type { Idioma } from '@/lib/idioma'
+import { elegir, type Idioma } from '@/lib/idioma'
 import { TituloVivo } from '@/components/titulo-vivo'
 
 /** Bloque final de Programas: "Estamos en constante crecimiento". */
 export function Crecimiento({ lang }: { lang: Idioma }) {
   const t = textos(lang).comun
-  const introProgramas = lang === 'ca' ? introCa : introEs
+  const introProgramas = elegir(lang, { es: introEs, ca: introCa, en: introEn })
   return (
     <section
       className="acuarela w-full py-section-gap-s"

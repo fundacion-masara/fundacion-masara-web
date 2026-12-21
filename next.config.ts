@@ -39,6 +39,7 @@ const nextConfig: NextConfig = {
       // Las direcciones viejas de Wix (/programas/<id>) y los programas ocultos van a la lista de programas.
       { source: `/programas/:id((?!${conocidos}$).+)`, destination: '/programas', permanent: true },
       { source: `/ca/programas/:id((?!${conocidos}$).+)`, destination: '/ca/programas', permanent: true },
+      { source: `/en/programas/:id((?!${conocidos}$).+)`, destination: '/en/programas', permanent: true },
     ]
   },
 }

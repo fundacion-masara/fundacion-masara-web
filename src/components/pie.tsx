@@ -1,9 +1,10 @@
 import Image from 'next/image'
 import Link from '@/components/enlace'
 import { navegacionPie as navEs, sitio } from '@/content/sitio'
-import { navegacionPie as navCa, textosSitio } from '@/content/ca/sitio'
+import { navegacionPie as navCa, textosSitio as sitioCa } from '@/content/ca/sitio'
+import { navegacionPie as navEn, textosSitio as sitioEn } from '@/content/en/sitio'
 import { textos } from '@/content/textos'
-import type { Idioma } from '@/lib/idioma'
+import { elegir, type Idioma } from '@/lib/idioma'
 import { Hilos } from './costura'
 import { Redes } from './redes'
 
@@ -13,7 +14,7 @@ const enlace =
 /** Pie en mástil: el logo grande sobre los enlaces, la dirección y la línea legal. */
 export function Pie({ lang }: { lang: Idioma }) {
   const t = textos(lang).comun
-  const secciones = lang === 'ca' ? navCa : navEs
+  const secciones = elegir(lang, { es: navEs, ca: navCa, en: navEn })
   return (
     <footer className="w-full bg-paper-2">
       <Hilos />
@@ -27,7 +28,7 @@ export function Pie({ lang }: { lang: Idioma }) {
             >
               <Image src="/img/marca/logo-footer.png" alt="" width={320} height={160} className="h-auto w-44 md:w-52" />
             </Link>
-            <p className="mt-md max-w-[34ch] text-ink-2">{lang === 'ca' ? textosSitio.lema : sitio.lema}</p>
+            <p className="mt-md max-w-[34ch] text-ink-2">{elegir(lang, { es: sitio.lema, ca: sitioCa.lema, en: sitioEn.lema })}</p>
           </div>
 
           <nav aria-label={t.secciones} className="lg:col-span-3">

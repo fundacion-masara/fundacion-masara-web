@@ -8,13 +8,14 @@ import { CalculadoraFiscal } from '@/components/calculadora-fiscal'
 import { FormularioColabora } from '@/components/formularios'
 import { colabora as colaboraEs } from '@/content/colabora'
 import { colabora as colaboraCa } from '@/content/ca/colabora'
+import { colabora as colaboraEn } from '@/content/en/colabora'
 import { textos } from '@/content/textos'
-import { idiomaDe } from '@/lib/idioma'
+import { elegir, idiomaDe } from '@/lib/idioma'
 import { TextoVivo, TituloVivo } from '@/components/titulo-vivo'
 
 export async function generateMetadata(props: PageProps<'/[lang]/colabora'>): Promise<Metadata> {
   const lang = await idiomaDe(props.params)
-  return { title: lang === 'ca' ? 'Col·labora' : 'Colabora', description: textos(lang).colabora.metaDescripcion }
+  return { title: elegir(lang, { es: 'Colabora', ca: 'Col·labora', en: 'Get Involved' }), description: textos(lang).colabora.metaDescripcion }
 }
 
 /** Las maneras de colaborar dentro de cada opción, como notas de papel cosidas de colores. */
@@ -36,7 +37,7 @@ function Modalidades({ items, columnas, desde = 0 }: { items: { titulo: string; 
 
 export default async function Colabora(props: PageProps<'/[lang]/colabora'>) {
   const lang = await idiomaDe(props.params)
-  const c = lang === 'ca' ? colaboraCa : colaboraEs
+  const c = elegir(lang, { es: colaboraEs, ca: colaboraCa, en: colaboraEn })
   const t = textos(lang).colabora
   const tc = textos(lang).comun
   /** Las cuatro opciones de la portada de Colabora: color de cada retal y frase corta. */

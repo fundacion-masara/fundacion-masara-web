@@ -5,8 +5,9 @@ import { Colaboradores } from '@/components/colaboradores'
 import { Revelar } from '@/components/revelar'
 import * as es from '@/content/quienes-somos'
 import * as ca from '@/content/ca/quienes-somos'
+import * as en from '@/content/en/quienes-somos'
 import { textos } from '@/content/textos'
-import { idiomaDe } from '@/lib/idioma'
+import { elegir, idiomaDe } from '@/lib/idioma'
 import { TextoVivo, TituloVivo } from '@/components/titulo-vivo'
 import { Cruz } from '@/components/costura'
 
@@ -24,7 +25,7 @@ const sinFundir = ['Alba del Cid Sainz', 'Lourdes Soriano Samper']
 
 export default async function QuienesSomos(props: PageProps<'/[lang]/quienes-somos'>) {
   const lang = await idiomaDe(props.params)
-  const { equipo, patronato, quienesSomos, transparencia, valores } = lang === 'ca' ? ca : es
+  const { equipo, patronato, quienesSomos, transparencia, valores } = elegir(lang, { es, ca, en })
   const t = textos(lang).quienes
   // El texto de presentación partido en sus tres frases: qué hacemos, con quién, en qué creemos.
   const frases = quienesSomos.texto.split(/(?<=\.)\s+/)

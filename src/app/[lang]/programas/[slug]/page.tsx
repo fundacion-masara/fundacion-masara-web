@@ -11,10 +11,12 @@ import { TextoVivo, TituloVivo } from '@/components/titulo-vivo'
 import { tono } from '@/components/tonos'
 import * as es from '@/content/programas'
 import * as ca from '@/content/ca/programas'
+import * as en from '@/content/en/programas'
 import { textos } from '@/content/textos'
-import { idiomaDe } from '@/lib/idioma'
+import { elegir, idiomaDe } from '@/lib/idioma'
 import * as noticiasEs from '@/content/noticias'
 import * as noticiasCa from '@/content/ca/noticias'
+import * as noticiasEn from '@/content/en/noticias'
 import { GaleriaCosida } from '@/components/galeria-cosida'
 import { DetallePrograma } from '@/components/detalle-programa'
 
@@ -25,8 +27,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(props: PageProps<'/[lang]/programas/[slug]'>): Promise<Metadata> {
-  const { slug, lang } = await props.params
-  const p = (lang === 'ca' ? ca : es).programaPorSlug(slug)
+  const { slug } = await props.params
+  const lang = await idiomaDe(props.params)
+  const p = elegir(lang, { es, ca, en }).programaPorSlug(slug)
   if (!p) return {}
   return { title: p.nombre, description: p.resumen, openGraph: { images: [p.imagenDetalle] } }
 }
@@ -37,7 +40,7 @@ const coloresRetal = ['retal--rojo', 'retal--verde', 'retal--azul', 'retal--gran
 export default async function Programa(props: PageProps<'/[lang]/programas/[slug]'>) {
   const lang = await idiomaDe(props.params)
   const { slug } = await props.params
-  const { programaPorSlug, programas } = lang === 'ca' ? ca : es
+  const { programaPorSlug, programas } = elegir(lang, { es, ca, en })
   const t = textos(lang).programas
   const p = programaPorSlug(slug)
   // Las direcciones viejas de Wix se redirigen antes, en next.config.ts.
@@ -47,7 +50,7 @@ export default async function Programa(props: PageProps<'/[lang]/programas/[slug
   const anterior = programas[(i - 1 + programas.length) % programas.length]
   const siguiente = programas[(i + 1) % programas.length]
   const color = tono(i)
-  const n = lang === 'ca' ? noticiasCa : noticiasEs
+  const n = elegir(lang, { es: noticiasEs, ca: noticiasCa, en: noticiasEn })
   const noticia = p.noticia ? n.noticiaPorSlug(p.noticia) : undefined
   const t2 = textos(lang).programas2
 

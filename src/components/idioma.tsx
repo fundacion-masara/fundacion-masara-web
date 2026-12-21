@@ -15,7 +15,7 @@ export function useIdioma() {
   return useContext(ContextoIdioma)
 }
 
-/** Enlace interno que, en las páginas en catalán, apunta a la versión en catalán. */
+/** Enlace interno que, en las páginas en catalán o en inglés, apunta a la versión en ese idioma. */
 export function Enlace({ href, ...props }: ComponentProps<typeof NextLink>) {
   const lang = useIdioma()
   return <NextLink href={typeof href === 'string' ? ruta(lang, href) : href} {...props} />

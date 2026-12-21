@@ -11,7 +11,7 @@ import {
 import { textos } from '@/content/textos'
 import { useIdioma } from './idioma'
 
-// Las respuestas del servidor llegan en castellano; en las páginas en catalán se traducen aquí.
+// Las respuestas del servidor llegan en castellano; en las páginas en catalán y en inglés se traducen aquí.
 const respuestasCa: [RegExp, string][] = [
   [/^El formulario aún no está conectado\. Escríbenos a (.+)\.$/, 'El formulari encara no està connectat. Escriu-nos a $1.'],
   [/^No hemos podido enviarlo\. Inténtalo de nuevo o escríbenos a (.+)\.$/, 'No l’hem pogut enviar. Torna-ho a provar o escriu-nos a $1.'],
@@ -24,11 +24,24 @@ const respuestasCa: [RegExp, string][] = [
   [/^Selecciona cómo quieres colaborar\.$/, 'Tria com vols col·laborar.'],
   [/^¡Gracias por sumarte! Nos pondremos en contacto contigo muy pronto\.$/, 'Gràcies per sumar-t’hi! Ens posarem en contacte amb tu molt aviat.'],
 ]
+const respuestasEn: [RegExp, string][] = [
+  [/^El formulario aún no está conectado\. Escríbenos a (.+)\.$/, 'The form is not connected yet. Write to us at $1.'],
+  [/^No hemos podido enviarlo\. Inténtalo de nuevo o escríbenos a (.+)\.$/, 'We could not send it. Try again or write to us at $1.'],
+  [/^Gracias\.$/, 'Thank you.'],
+  [/^Rellena todos los campos\.$/, 'Please fill in all the fields.'],
+  [/^Revisa el email\.$/, 'Please check your email address.'],
+  [/^Debes aceptar la política de privacidad\.$/, 'You need to accept the privacy policy.'],
+  [/^¡Gracias! Te responderemos lo antes posible\.$/, 'Thank you! We will reply as soon as we can.'],
+  [/^Indica tu nombre\.$/, 'Please enter your name.'],
+  [/^Selecciona cómo quieres colaborar\.$/, 'Please choose how you would like to get involved.'],
+  [/^¡Gracias por sumarte! Nos pondremos en contacto contigo muy pronto\.$/, 'Thank you for joining us! We will be in touch very soon.'],
+]
 function useRespuesta() {
   const lang = useIdioma()
   return (m: string) => {
-    if (lang !== 'ca') return m
-    for (const [patron, ca] of respuestasCa) if (patron.test(m)) return m.replace(patron, ca)
+    if (lang === 'es') return m
+    for (const [patron, traducido] of lang === 'ca' ? respuestasCa : respuestasEn)
+      if (patron.test(m)) return m.replace(patron, traducido)
     return m
   }
 }

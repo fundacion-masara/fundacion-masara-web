@@ -6,9 +6,10 @@ import { Pie } from '@/components/pie'
 import { notFound } from 'next/navigation'
 import { ProveedorIdioma } from '@/components/idioma'
 import { sitio } from '@/content/sitio'
-import { textosSitio } from '@/content/ca/sitio'
+import { textosSitio as sitioCa } from '@/content/ca/sitio'
+import { textosSitio as sitioEn } from '@/content/en/sitio'
 import { textos } from '@/content/textos'
-import { esIdioma, idiomas } from '@/lib/idioma'
+import { elegir, esIdioma, idiomaDe, idiomas } from '@/lib/idioma'
 import '../globals.css'
 
 // Tipografías de la identidad de Masara (manual de marca, diciembre 2026). Se sirven desde la propia web.
@@ -25,26 +26,27 @@ const texto = localFont({
 })
 const mano = localFont({ src: '../fuentes/avera-brush.otf', weight: '400', variable: '--fuente-mano', display: 'swap' })
 
-// Solo existen /… (castellano) y /ca/… (catalán); cualquier otro idioma da 404 (ver más abajo).
+// Solo existen /… (castellano), /ca/… (catalán) y /en/… (inglés); cualquier otro idioma da 404 (ver más abajo).
 export function generateStaticParams() {
   return idiomas.map((lang) => ({ lang }))
 }
 
 export async function generateMetadata(props: LayoutProps<'/[lang]'>): Promise<Metadata> {
-  const { lang } = await props.params
-  const ca = lang === 'ca'
+  const lang = await idiomaDe(props.params)
   return {
   metadataBase: new URL(sitio.url),
   title: {
-    default: ca
-      ? 'Fundació Masara Karuna · Art, educació i acompanyament emocional'
-      : `${sitio.nombre} · Arte, educación y acompañamiento emocional`,
-    template: ca ? '%s · Fundació Masara' : `%s · ${sitio.nombreCorto}`,
+    default: elegir(lang, {
+      es: `${sitio.nombre} · Arte, educación y acompañamiento emocional`,
+      ca: 'Fundació Masara Karuna · Art, educació i acompanyament emocional',
+      en: `${sitio.nombre} · Art, education and emotional support`,
+    }),
+    template: lang === 'ca' ? '%s · Fundació Masara' : `%s · ${sitio.nombreCorto}`,
   },
-  description: ca ? textosSitio.descripcion : sitio.descripcion,
+  description: elegir(lang, { es: sitio.descripcion, ca: sitioCa.descripcion, en: sitioEn.descripcion }),
   openGraph: {
     type: 'website',
-    locale: ca ? 'ca_ES' : 'es_ES',
+    locale: elegir(lang, { es: 'es_ES', ca: 'ca_ES', en: 'en_GB' }),
     siteName: sitio.nombre,
     images: ['/img/inicio/hero.jpg'],
   },

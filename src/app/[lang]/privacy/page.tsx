@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import { TextoLegal } from '@/components/texto-legal'
-import { idiomaDe } from '@/lib/idioma'
+import { elegir, idiomaDe } from '@/lib/idioma'
 import { sitio } from '@/content/sitio'
 
+const titulos = { es: 'Política de Privacidad', ca: 'Política de privacitat', en: 'Privacy Policy' }
+
 export async function generateMetadata(props: PageProps<'/[lang]/privacy'>): Promise<Metadata> {
-  return { title: (await idiomaDe(props.params)) === 'ca' ? 'Política de privacitat' : 'Política de Privacidad', robots: { index: false } }
+  return { title: elegir(await idiomaDe(props.params), titulos), robots: { index: false } }
 }
 
 const F = 'FUNDACIÓN MASARA KARUNA'
@@ -14,7 +16,7 @@ const EMAIL_RGPD = 'info@fundacionmasara.org'
 export default async function Privacidad(props: PageProps<'/[lang]/privacy'>) {
   const lang = await idiomaDe(props.params)
   return (
-    <TextoLegal titulo={lang === 'ca' ? 'Política de privacitat' : 'Política de Privacidad'} lang={lang}>
+    <TextoLegal titulo={elegir(lang, titulos)} lang={lang}>
       <h2>Cláusula informativa de protección de datos personales</h2>
       <p>
         En la {F} nos preocupamos por la transparencia y la protección de datos de las personas que se relacionan con

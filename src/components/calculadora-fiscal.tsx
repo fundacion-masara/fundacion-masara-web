@@ -15,14 +15,15 @@ const PRIMER_TRAMO = 0.8
 const RESTO = 0.4
 const RESTO_FIEL = 0.45
 
-const euros = (n: number) =>
-  n.toLocaleString('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0 })
+const formatoEuros = (n: number, lang: string) =>
+  n.toLocaleString(lang === 'en' ? 'en-GB' : 'es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0 })
 
 export function CalculadoraFiscal() {
   const id = useId()
   const [importe, setImporte] = useState(100)
   const lang = useIdioma()
   const t = textos(lang).calculadora
+  const euros = (n: number) => formatoEuros(n, lang)
   const [fiel, setFiel] = useState(false)
 
   const deduccion = Math.min(importe, TRAMO) * PRIMER_TRAMO + Math.max(importe - TRAMO, 0) * (fiel ? RESTO_FIEL : RESTO)

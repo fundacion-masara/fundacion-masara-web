@@ -8,8 +8,9 @@ import { ModeloDual } from '@/components/modelo-dual'
 import { Rotulo } from '@/components/rotulo'
 import * as es from '@/content/inicio'
 import * as ca from '@/content/ca/inicio'
+import * as en from '@/content/en/inicio'
 import { textos } from '@/content/textos'
-import { idiomaDe } from '@/lib/idioma'
+import { elegir, idiomaDe } from '@/lib/idioma'
 import { sitio } from '@/content/sitio'
 import { TextoVivo, TituloVivo } from '@/components/titulo-vivo'
 
@@ -18,7 +19,7 @@ const botones = ['boton-coser--rojo', 'boton-coser--azul', 'boton-coser--verde']
 
 export default async function Inicio(props: PageProps<'/[lang]'>) {
   const lang = await idiomaDe(props.params)
-  const { hero, quienes, modeloDual, innovacion, seParte, apoya } = (lang === 'ca' ? ca : es).inicio
+  const { hero, quienes, modeloDual, innovacion, seParte, apoya } = elegir(lang, { es, ca, en }).inicio
   const t = textos(lang).inicio
   const tc = textos(lang).comun
 
@@ -63,8 +64,8 @@ export default async function Inicio(props: PageProps<'/[lang]'>) {
       <section className="w-full py-section-gap">
         <div className="container">
           {/* El rótulo a mano de la Fundación, a todo el ancho como en la web anterior; el texto queda para lectores de pantalla y buscadores. */}
-          {lang === 'ca' ? (
-            // El rótulo dibujado está en castellano; en catalán, el mismo título con las letras de la marca.
+          {lang !== 'es' ? (
+            // El rótulo dibujado está en castellano; en los otros idiomas, el mismo título con las letras de la marca.
             <h2 className="max-w-none text-center text-[clamp(2.5rem,6vw+0.5rem,6.5rem)] leading-none">
               <Rotulo texto={quienes.titulo} />
             </h2>

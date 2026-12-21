@@ -6,17 +6,18 @@ import { Colaboradores } from '@/components/colaboradores'
 import { tono } from '@/components/tonos'
 import * as es from '@/content/programas'
 import * as ca from '@/content/ca/programas'
+import * as en from '@/content/en/programas'
 import { textos } from '@/content/textos'
-import { idiomaDe } from '@/lib/idioma'
+import { elegir, idiomaDe } from '@/lib/idioma'
 
 export async function generateMetadata(props: PageProps<'/[lang]/programas'>): Promise<Metadata> {
   const lang = await idiomaDe(props.params)
-  return { title: textos(lang).programas.metaTitulo, description: (lang === 'ca' ? ca : es).introProgramas.subtitulo }
+  return { title: textos(lang).programas.metaTitulo, description: elegir(lang, { es, ca, en }).introProgramas.subtitulo }
 }
 
 export default async function Programas(props: PageProps<'/[lang]/programas'>) {
   const lang = await idiomaDe(props.params)
-  const { introProgramas, programas } = lang === 'ca' ? ca : es
+  const { introProgramas, programas } = elegir(lang, { es, ca, en })
   const t = textos(lang).programas
   return (
     <>

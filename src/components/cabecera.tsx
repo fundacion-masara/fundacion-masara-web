@@ -2,15 +2,16 @@
 
 import Image from 'next/image'
 import Link from '@/components/enlace'
-import NextLink from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { navegacion as navegacionEs } from '@/content/sitio'
 import { navegacion as navegacionCa } from '@/content/ca/sitio'
+import { navegacion as navegacionEn } from '@/content/en/sitio'
 import { textos } from '@/content/textos'
 import { useIdioma } from './idioma'
-import { sinIdioma } from '@/lib/idioma'
+import { SelectorIdioma } from './selector-idioma'
+import { elegir, sinIdioma } from '@/lib/idioma'
 
 export function Cabecera() {
   const ruta = sinIdioma(usePathname())
@@ -21,15 +22,7 @@ function CabeceraRuta({ ruta }: { ruta: string }) {
   const [abierto, setAbierto] = useState(false)
   const lang = useIdioma()
   const t = textos(lang).comun
-  const navegacion = lang === 'ca' ? navegacionCa : navegacionEs
-  // La misma página en el otro idioma.
-  const otro = lang === 'ca' ? ruta : ruta === '/' ? '/ca' : `/ca${ruta}`
-  const otroLang = lang === 'ca' ? 'es' : 'ca'
-  const cambioIdioma = (clase: string) => (
-    <NextLink href={otro} hrefLang={otroLang} lang={otroLang} aria-label={t.otroIdiomaEtiqueta} className={clase} onClick={() => setAbierto(false)}>
-      {t.otroIdioma}
-    </NextLink>
-  )
+  const navegacion = elegir(lang, { es: navegacionEs, ca: navegacionCa, en: navegacionEn })
 
   // Con el menú móvil abierto, la página de detrás no se desplaza; Escape lo cierra.
   useEffect(() => {
@@ -92,22 +85,25 @@ function CabeceraRuta({ ruta }: { ruta: string }) {
                 </Link>
               ),
             )}
-            {cambioIdioma('enlace-nav ml-xs')}
+            <SelectorIdioma ruta={ruta} className="ml-xs" />
             <Link href="/donaciones" className="boton ml-md">
               {t.dona}
             </Link>
           </nav>
 
-          <button
-            type="button"
-            onClick={() => setAbierto((v) => !v)}
-            className="enlace-nav lg:hidden"
-            aria-expanded={abierto}
-            aria-controls="menu-movil"
-            aria-label={abierto ? t.cerrarMenu : t.abrirMenu}
-          >
-            {abierto ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
-          </button>
+          <div className="flex items-center lg:hidden">
+            <SelectorIdioma ruta={ruta} />
+            <button
+              type="button"
+              onClick={() => setAbierto((v) => !v)}
+              className="enlace-nav"
+              aria-expanded={abierto}
+              aria-controls="menu-movil"
+              aria-label={abierto ? t.cerrarMenu : t.abrirMenu}
+            >
+              {abierto ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -141,7 +137,6 @@ function CabeceraRuta({ ruta }: { ruta: string }) {
                 )}
               </li>
             ))}
-            <li>{cambioIdioma('enlace-nav w-full text-lg')}</li>
             <li className="pt-sm">
               <Link href="/donaciones" onClick={() => setAbierto(false)} className="boton w-full justify-center">
                 {t.dona}
