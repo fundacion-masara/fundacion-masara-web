@@ -6,26 +6,26 @@ export type { Programa } from '../programas'
 
 export const introProgramas: typeof es.introProgramas = {
   titulo: 'Programes',
-  subtitulo: "Als tallers aprenem practicant i compartint el que sap cadascú.",
+  subtitulo: "Transformem vides a través de la creativitat, el vincle humà i l'acció social.",
   tituloDetalle: 'Programes de la Fundació Masara',
-  subtituloDetalle: "Oficis, creativitat i acció social",
+  subtituloDetalle: "On la creativitat, els oficis i l'acció social generen una transformació real",
   parrafos: [
-    'A Masara treballem amb persones que afronten desigualtats. Els programes combinen formació tècnica, creativitat, acompanyament psicosocial i treball comunitari.',
-    "Aprendre un ofici pot donar autonomia. L’art ens permet expressar-nos. L’educació ens ajuda a decidir amb més llibertat. En grup aprenem els uns dels altres.",
-    "Als tallers practiquem les tècniques d’un ofici i donem forma a idees pròpies. L’equip està pendent de com se sent cadascú mentre aprèn.",
+    'La Fundació Masara impulsa programes socials, educatius i creatius dirigits a persones i col·lectius en situació de vulnerabilitat, integrant formació tècnica, acompanyament psicosocial, creativitat i desenvolupament comunitari.',
+    "Creiem que els oficis no són només tècniques, sinó camins cap a l'autonomia, la dignitat i la transformació personal. L'art no és un luxe, és una necessitat. L'educació és el camí cap a la llibertat. La comunitat és el cor de tot canvi real.",
+    "A la Fundació Masara integrem formació tècnica rigorosa amb processos creatius, acompanyament emocional i desenvolupament comunitari. Cada taller, cada projecte, cada trobada és un espai on les mans creen, el cor sana i la comunitat s'enforteix.",
   ],
   // En la web antigua decía "cinco pilares" pero solo listaba cuatro.
-  pilaresTitulo: 'Quatre principis que guien els programes',
+  pilaresTitulo: 'Els nostres programes es basen en quatre pilars fonamentals:',
   pilares: [
-    { nombre: 'Creativitat aplicada', texto: 'Provar idees pròpies per afrontar reptes personals i compartits.' },
-    { nombre: 'Sostenibilitat', texto: 'Dissenyar projectes perquè les millores perdurin.' },
-    { nombre: 'Comunitat', texto: 'Aprendre en grup i donar-nos suport.' },
-    { nombre: 'Benestar integral', texto: 'Aprendre una tècnica, expressar emocions i relacionar-nos amb els altres.' },
+    { nombre: 'Creativitat Aplicada', texto: 'La creativitat com a eina de transformació social i personal' },
+    { nombre: 'Sostenibilitat', texto: 'Projectes que generen un impacte durador i una transformació real' },
+    { nombre: 'Comunitat', texto: 'El poder dels vincles humans i el suport mutu' },
+    { nombre: 'Benestar Integral', texto: 'Formació tècnica, emocional i social integrada' },
   ],
   crecimiento: {
-    titulo: 'Nous programes',
+    titulo: 'Estem en constant creixement',
     texto:
-      "Aviat ampliarem els programes. Si tens una proposta o t’agradaria dissenyar un projecte amb el nostre equip, ens agradarà escoltar-te.",
+      "Properament ampliarem la nostra oferta de programes. Si tens una proposta o vols cocrear amb nosaltres, estarem encantats d'escoltar-te. Creiem en el poder de la col·laboració i la cocreació per generar un impacte social real.",
   },
 }
 
@@ -37,29 +37,29 @@ const todosLosProgramas: Programa[] = [
     nombre: 'Escuela de Oficios Creativos',
     etiquetas: 'Inclusió · Autoestima · Oportunitats sociolaborals',
     resumen:
-      "A l’Escola pots aprendre costura, tècniques tèxtils, artesania i fusteria creativa. Volem afavorir la inclusió, l’autoestima i les oportunitats laborals. Del programa principal, Tejiendo Futuros, van néixer Tejiendo Lazos, Costura Terapéutica, Chaqueta Trofeo i Formación en Costura.",
+      "Els oficis —costura, tèxtil, artesania, fusteria creativa— com a eines d'inclusió, autoestima i oportunitats sociolaborals. El programa principal és Tejiendo Futuros, del qual neixen projectes derivats: Tejiendo Lazos, Costura Terapéutica, Chaqueta Trofeo i Formació en Costura.",
     imagen: '/img/programas/costura-retales.webp',
     imagenAlt: 'Una mà guia dos retalls, un de vermell i un de flors, sota l’agulla de la màquina de cosir.',
     detalle:
-      "A l’Escuela de Oficios Creativos pots aprendre a fer anar una màquina de cosir, interpretar un patró i confeccionar una peça de roba. L’equip combina la formació tècnica amb l’acompanyament emocional. Hi ha espai per provar les teves idees i aprendre amb altres persones.",
+      "La Escuela de Oficios Creativos és el cor de la nostra proposta formativa. Creiem que els oficis no són només tècniques, sinó camins cap a l'autonomia, la dignitat i la transformació personal. Integrem formació tècnica rigorosa amb processos creatius, acompanyament emocional i desenvolupament comunitari. Cada taller és un espai on les mans creen, el cor sana i la comunitat s'enforteix.",
     imagenDetalle: '/img/programas/detalle-escuela-oficios.jpg',
     puntos: [
       'Formació tècnica rigorosa',
-      'Creació de projectes propis',
+      'Processos creatius transformadors',
       'Acompanyament emocional',
-      'Treball comunitari',
+      'Desenvolupament comunitari',
       'Sostenibilitat i benestar',
-      'Inclusió social',
+      'Inclusió social real',
     ],
     insignia: {
       nombre: 'Tejiendo Futuros',
       texto:
-        "Tejiendo Futuros és el programa principal de l’Escuela de Oficios Creativos. Les persones que hi participen aprenen costura, tècniques tèxtils i artesania mentre comparteixen experiències i treballen en grup.",
+        "Tejiendo Futuros és el programa estrella de la Escuela de Oficios Creativos. A través de la costura, el tèxtil i l'artesania, generem processos de transformació personal i comunitària profunds.",
       derivados: [
-        { nombre: 'Tejiendo Lazos', texto: 'Un espai per cosir en grup, compartir històries i conèixer altres persones del barri.' },
-        { nombre: 'Costura Terapéutica', texto: "Costura amb acompanyament terapèutic per afavorir l’expressió emocional." },
-        { nombre: 'Chaqueta Trofeo', texto: "Cada participant crea una peça de roba única per reconèixer i celebrar el que ha aconseguit." },
-        { nombre: 'Formació en Costura', texto: "Formació en costura, disseny i producció tèxtil per guanyar autonomia a la feina." },
+        { nombre: 'Tejiendo Lazos', texto: 'Programa de connexió comunitària on la costura és el fil que uneix històries, persones i esperances.' },
+        { nombre: 'Costura Terapéutica', texto: "Processos creatius terapèutics on l'agulla es converteix en una eina de sanació emocional." },
+        { nombre: 'Chaqueta Trofeo', texto: "Projecte de reconeixement i celebració d'assoliments personals a través de peces úniques i significatives." },
+        { nombre: 'Formació en Costura', texto: "Formació tècnica integral en costura, disseny i producció tèxtil per a l'autonomia laboral." },
       ],
     },
   },
@@ -69,10 +69,10 @@ const todosLosProgramas: Programa[] = [
     nombre: 'Aula Masara',
     etiquetas: 'Educació · Formació · Desenvolupament personal',
     resumen:
-      "Dissenyem i impartim formació per a infants, joves, persones adultes i gent gran. Adaptem cada proposta al grup i als objectius de l’entitat.",
+      "Dissenyem i implementem programes formatius per a la infància, la joventut, les persones adultes i les persones grans. Adaptem cada proposta als objectius de l'entitat i al grup participant.",
     imagen: '/img/programas/aula-masara.jpg',
     detalle:
-      "A l’Aula Masara treballem amb persones de totes les edats. Amb cada entitat decidim què aprendrà el grup i en quin ordre. Coordinem l’equip, impartim les sessions i avaluem els resultats i l’impacte. Els programes solen durar un o dos anys. Combinem pràctica i participació i respectem els ritmes d’aprenentatge per afavorir l’autonomia, el desenvolupament de capacitats i el benestar. Col·laborem, entre altres entitats, amb LaFACT (Zona60) i Unió Segona Oportunitat.",
+      "Dissenyem i implementem programes formatius per a la infància, la joventut, les persones adultes i les persones grans. Cada proposta s'adapta al grup i als objectius de l'entitat: definim l'itinerari, coordinem l'equip, impartim les sessions i avaluem els resultats i l'impacte. Treballem habitualment en programes anuals o biennals. Combinem aprenentatge pràctic, metodologies participatives i atenció als diferents ritmes per enfortir capacitats, autonomia i benestar. Entre les entitats amb què treballem hi ha LaFACT (Zona60) i Unió Segona Oportunitat.",
     imagenDetalle: '/img/programas/detalle-aula-masara.jpg',
     puntos: [
       'Competències digitals',
@@ -109,18 +109,18 @@ const todosLosProgramas: Programa[] = [
     nombre: 'Crear para Sanar',
     etiquetas: 'Art · Expressió emocional · Reconstrucció personal',
     resumen:
-      "Si passes per dificultats personals o socials, potser arran d’una experiència migratòria, a Crear para Sanar pots expressar a través de l’art el que estàs vivint.",
+      "Un programa sensible i profund, dirigit a persones que han viscut vulnerabilitat emocional, social o migratòria. A través de l'art i l'expressió emocional, acompanyem processos de reconstrucció personal.",
     imagen: '/img/programas/crear-para-sanar.png',
     detalle:
-      "Crear para Sanar és el nostre programa d’art terapèutic. Oferim activitats creatives, acompanyament emocional i espais per compartir el dol. Per a nosaltres, l’art és una necessitat i una manera de tornar a connectar amb altres persones.",
+      "Crear para Sanar és el nostre programa d'art terapèutic. Creiem en el poder transformador de la creativitat. A través de processos artístics, espais de dol, acompanyament emocional i expressió creativa, facilitem la reconstrucció personal i comunitària. L'art no és un luxe, és una necessitat.",
     imagenDetalle: '/img/programas/detalle-crear-para-sanar.png',
     puntos: [
-      'Creació amb finalitats terapèutiques',
-      'Espais per compartir el dol i rebre acompanyament',
-      'Art i capacitat d’afrontar dificultats en comunitat',
+      'Processos creatius terapèutics',
+      'Espais de dol i acompanyament',
+      'Art i resiliència comunitària',
       'Expressió emocional',
       'Reconstrucció personal',
-      'Cura i recuperació en grup',
+      'Sanació col·lectiva',
     ],
   },
   {
@@ -129,18 +129,18 @@ const todosLosProgramas: Programa[] = [
     nombre: 'Territorio Creativo',
     etiquetas: 'Educació social · Comunitat · Cultura amb impacte',
     resumen:
-      "Organitzem tallers de sensibilització, activitats creatives i projectes culturals amb escoles, entitats, administracions i veïnat.",
+      "Educació, consciència social i comunitat. Tallers de sensibilització, intervencions creatives i projectes culturals amb impacte social, en col·laboració amb escoles, entitats, administracions i ciutadania.",
     imagen: '/img/programas/territorio-creativo.png',
     detalle:
-      "A Territorio Creativo defensem el dret a crear. En una jornada d’art tèxtil, per exemple, l’alumnat pot treballar un tema com la pau mentre elabora una peça en grup. Així abordem qüestions socials amb escoles, entitats, administracions i veïnat.",
+      "Territorio Creativo és el nostre programa d'intervenció cultural i educativa. Creiem que la creativitat és un dret i una eina de transformació social. A través de tallers, intervencions creatives, projectes culturals i sensibilització comunitària, generem espais on l'educació i la cultura es troben amb l'acció social.",
     imagenDetalle: '/img/programas/detalle-territorio-creativo.png',
     puntos: [
-      'Tallers de creació en comunitat',
+      'Tallers creatius comunitaris',
       'Sensibilització social',
       'Intervencions creatives',
       'Projectes culturals',
-      'Aprenentatge participatiu',
-      'Canvis a la comunitat',
+      'Educació participativa',
+      'Impacte col·lectiu',
     ],
   },
   {
@@ -149,18 +149,18 @@ const todosLosProgramas: Programa[] = [
     nombre: 'Masara Lab',
     etiquetas: 'Col·laboració institucional · Metodologia · Innovació social',
     resumen:
-      "A Masara Lab dissenyem projectes socials amb entitats, empreses i administracions. Formem els equips i compartim la nostra metodologia de treball.",
+      "L'espai més institucional i professional de la Fundació. Aquí col·laborem amb entitats, empreses i administracions per dissenyar projectes socials, formar equips i transferir la nostra metodologia d'impacte.",
     imagen: '/img/programas/masara-lab.png',
     detalle:
-      "Si treballes en un ajuntament, una entitat o una empresa, podem dissenyar plegats un projecte social. A Masara Lab compartim la metodologia amb els equips i estudiem com adaptar-la a la seva feina i donar continuïtat al projecte.",
+      "Masara Lab és el nostre espai d'innovació i col·laboració. Aquí cocreem solucions socials amb entitats, administracions i empreses. Creiem en la força de la col·laboració estratègica, la transferència metodològica i el disseny de projectes sostenibles. Masara Lab és on la innovació social es fa realitat.",
     imagenDetalle: '/img/programas/detalle-masara-lab.png',
     puntos: [
-      'Disseny i desenvolupament conjunt de programes',
-      'Aplicació de la metodologia en altres equips',
+      'Coproducció de programes',
+      'Transferència metodològica',
       'Formació professional',
       'Disseny de projectes sostenibles',
       'Programes culturals',
-      'Aliances entre organitzacions',
+      'Col·laboració estratègica',
     ],
   },
 ]

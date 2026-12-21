@@ -2,15 +2,15 @@
 import type * as es from '../impacto'
 
 export const impacto: typeof es.impacto = {
-  titulo: 'Impacte i històries',
-  subtitulo: 'Què fem, on treballem i com ho expliquen les persones que hi han participat.',
+  titulo: 'Impacte i Històries',
+  subtitulo: 'Testimonis reals de transformació social a través de l\'educació, l\'art i la consciència',
   // Rediseño (diciembre 2026): una sesión real en un aula en lugar de la foto de banco del apretón de manos.
   imagen: '/img/actualidad/apoyo-emocional-jovenes.png',
   alt: 'Un grup de nenes i nens en una aula mira una pantalla durant un taller',
-  antetituloTestimonios: 'Testimonis',
-  tituloTestimonios: 'Masara en primera persona',
+  antetituloTestimonios: 'Impacte real',
+  tituloTestimonios: 'Veus que ens uneixen',
   subtituloTestimonios:
-    'Participants, famílies i professionals expliquen com han viscut els tallers i la col·laboració amb la Fundació.',
+    'Veus de voluntaris, educadors i directors que treballen colze a colze amb nosaltres cada dia.',
   testimonios: [
     {
       nombre: 'Aitana Roig',
@@ -49,20 +49,20 @@ export const impacto: typeof es.impacto = {
         'Vaig conèixer Masara Karuna per casualitat, a través d\'una amiga que m\'havia parlat del projecte. Treballo com a dissenyador gràfic per compte propi i em vaig oferir a fer un cop de mà puntual amb algunes coses de comunicació visual, pensant que seria una cosa d\'unes setmanes. Això va ser fa més d\'un any i encara hi sóc, implicat en diversos projectes en paral·lel.',
     },
   ],
-  tituloDonde: 'On treballem',
-  subtituloDonde: 'Aquests són els programes que duem a terme a cinc ciutats de Catalunya.',
+  tituloDonde: 'On Treballem',
+  subtituloDonde: 'La nostra presència a Catalunya ens permet arribar a comunitats diverses.',
   mapa: '/img/impacto/mapa.png',
   anioCifras: '2026',
   // lon/lat: posición de cada ciudad en el mapa de Cataluña de la página de Impacto.
   lugares: [
-    { nombre: 'Badalona', lon: 2.247, lat: 41.45, texto: 'Programes comunitaris en barris que afronten desigualtats' },
-    { nombre: 'Santa Coloma de Gramenet', lon: 2.209, lat: 41.452, texto: 'Formació perquè les dones puguin fer servir eines digitals pel seu compte i participar en la comunitat' },
-    { nombre: 'Barcelona', lon: 2.17, lat: 41.387, texto: 'Tallers de costura i creació tèxtil amb acompanyament per afavorir la inclusió social' },
+    { nombre: 'Badalona', lon: 2.247, lat: 41.45, texto: 'Programes comunitaris en barris vulnerables' },
+    { nombre: 'Santa Coloma de Gramenet', lon: 2.209, lat: 41.452, texto: 'Formació digital comunitària per impulsar l’autonomia i la inclusió social de dones' },
+    { nombre: 'Barcelona', lon: 2.17, lat: 41.387, texto: 'Programes comunitaris d’inclusió social a través de la costura, la creació tèxtil i l’acompanyament' },
     { nombre: 'Terrassa', lon: 2.008, lat: 41.563, texto: 'Formació digital i benestar per a persones grans' },
-    { nombre: 'Girona', lon: 2.821, lat: 41.979, texto: 'Projectes perquè el veïnat participi en les decisions que l’afecten' },
+    { nombre: 'Girona', lon: 2.821, lat: 41.979, texto: 'Projectes de transformació social i empoderament comunitari' },
   ],
   cifras: [
-    { valor: '492', texto: 'Persones diferents que hi van participar', icono: 'personas' },
+    { valor: '492', texto: 'Persones participants úniques', icono: 'personas' },
     { valor: '6', texto: 'Projectes', icono: 'proyectos' },
     { valor: '89', texto: 'Sessions realitzades', icono: 'sesiones' },
     { valor: '178', texto: 'Hores de formació', icono: 'formacion' },
@@ -76,7 +76,7 @@ export const impacto: typeof es.impacto = {
     {
       nombre: 'Tejiendo Lazos',
       programa: 'Tejiendo Futuros',
-      descripcion: 'En dues edicions, les dones van compartir tècniques de costura i van treballar el benestar en grup.',
+      descripcion: 'Costura, benestar i habilitats compartides en dues edicions amb dones.',
       entidad: 'Casal dels Infants',
       lugar: 'Badalona',
       duracion: '4 mesos',
@@ -88,7 +88,7 @@ export const impacto: typeof es.impacto = {
     {
       nombre: 'Chaqueta Trofeo + Costura Deportiva',
       programa: 'Tejiendo Futuros',
-      descripcion: 'Els joves van aprendre a cosir i van treballar plegats per expressar les seves idees a les peces de roba.',
+      descripcion: 'Aprenentatge tèxtil, expressió i cooperació amb joves.',
       entidad: 'Superacció',
       lugar: 'Barcelona',
       duracion: '4 mesos',
@@ -100,7 +100,7 @@ export const impacto: typeof es.impacto = {
     {
       nombre: 'Eco-Dona Tech',
       programa: 'Aula Masara',
-      descripcion: 'Les participants van practicar habilitats digitals per tenir més autonomia en el dia a dia.',
+      descripcion: 'Competències digitals per afavorir la inclusió de dones.',
       entidad: 'Unió Segones Oportunitats',
       lugar: 'Badalona i Santa Coloma',
       duracion: '9 mesos',
@@ -112,7 +112,7 @@ export const impacto: typeof es.impacto = {
     {
       nombre: 'Zona60',
       programa: 'Aula Masara',
-      descripcion: 'Les persones grans van aprendre a fer servir la tecnologia amb més seguretat i van conèixer la intel·ligència artificial.',
+      descripcion: 'Autonomia digital, intel·ligència artificial i seguretat per a persones grans.',
       entidad: 'LaFACT',
       lugar: 'Terrassa',
       duracion: '6 mesos',
@@ -124,7 +124,7 @@ export const impacto: typeof es.impacto = {
     {
       nombre: 'Arpilleras · Tejiendo por la Paz',
       programa: 'Territorio Creativo',
-      descripcion: 'L’alumnat va compartir una jornada de creació tèxtil.',
+      descripcion: 'Art tèxtil amb alumnat en una jornada de creació compartida.',
       entidad: 'Escola Peter Pan',
       lugar: 'Barcelona',
       duracion: '1 jornada',
