@@ -690,6 +690,19 @@ li:nth-child(3n) > .nota-testimonio { --nota-giro: -0.4deg; }
   pointer-events: none;
 }
 .calculadora > *, .papel-cosido > * { position: relative; z-index: 1; }
+/* Particular o empresa: dos botones, uno marcado */
+.calculadora-tipo {
+  padding: var(--spacing-xs) var(--spacing-lg);
+  border: 2px solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background 200ms ease, border-color 200ms ease;
+}
+.calculadora-tipo:hover { border-color: var(--color-accent); }
+.calculadora-tipo:has(:checked) { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.calculadora-tipo:has(:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 .calculadora-barra { accent-color: var(--color-accent); }
 .calculadora-hacienda { transform-origin: left; transition: transform 300ms ease; }
 @media (prefers-reduced-motion: reduce) {
