@@ -4,6 +4,7 @@ import Link from '@/components/enlace'
 import { Colaboradores } from '@/components/colaboradores'
 import { Copiar } from '@/components/copiar'
 import { Cruz, Hilo, NotaMano } from '@/components/costura'
+import { Ejes } from '@/components/ejes'
 import { ModeloDual } from '@/components/modelo-dual'
 import { Rotulo } from '@/components/rotulo'
 import * as es from '@/content/inicio'
@@ -13,9 +14,6 @@ import { textos } from '@/content/textos'
 import { elegir, idiomaDe } from '@/lib/idioma'
 import { sitio } from '@/content/sitio'
 import { TextoVivo, TituloVivo } from '@/components/titulo-vivo'
-
-// Colores de la marca para identificar cada línea y cada eje (los del logo).
-const botones = ['boton-coser--rojo', 'boton-coser--azul', 'boton-coser--verde']
 
 export default async function Inicio(props: PageProps<'/[lang]'>) {
   const lang = await idiomaDe(props.params)
@@ -125,7 +123,7 @@ export default async function Inicio(props: PageProps<'/[lang]'>) {
         </div>
       </section>
 
-      {/* Innovación social: los tres ejes como tres grandes botones de coser, que giran al señalarlos */}
+      {/* Innovación social: los tres ejes en tres círculos a pincel enlazados */}
       <section className="w-full bg-paper-2 py-section-gap">
         <div className="container">
           <div className="flex max-w-[48rem] flex-col gap-md">
@@ -134,24 +132,7 @@ export default async function Inicio(props: PageProps<'/[lang]'>) {
               <TextoVivo texto={innovacion.texto} />
             </p>
           </div>
-          <ul className="mt-2xl grid gap-2xl sm:grid-cols-3">
-            {innovacion.ejes.map((e, i) => (
-              <li key={e.nombre} tabIndex={0} className="boton-coser-grupo flex flex-col items-center text-center outline-none">
-                <span className={`boton-coser ${botones[i % botones.length]}`} aria-hidden="true">
-                  <span className="boton-coser-agujeros">
-                    <span />
-                    <span />
-                    <span />
-                    <span />
-                  </span>
-                </span>
-                <h3 className="mt-lg text-3xl">
-                  <TituloVivo texto={e.nombre} />
-                </h3>
-                <p className="mt-xs max-w-[24ch] text-ink-2">{e.texto}</p>
-              </li>
-            ))}
-          </ul>
+          <Ejes ejes={innovacion.ejes} />
         </div>
       </section>
 
