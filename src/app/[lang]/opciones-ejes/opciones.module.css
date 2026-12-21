@@ -1,0 +1,78 @@
+.indice { position: sticky; top: 5.5rem; z-index: 20; display: flex; justify-content: center; gap: 8px; padding: 8px; pointer-events: none; }
+.indice a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--color-ink); color: var(--color-paper); font-weight: 700; pointer-events: auto; }
+.indice a:hover { background: var(--color-accent); }
+.opcion { padding-block: var(--section-gap-s); background: var(--color-paper-2); }
+.opcion:nth-of-type(even) { background: var(--color-paper); }
+.etiqueta { width: fit-content; margin-bottom: 40px; padding: 10px 18px; border-radius: 6px; background: var(--color-ink); color: var(--color-paper); }
+
+.opcion h3 { font-size: var(--text-3xl); line-height: 1.1; }
+.opcion li p { font-size: var(--text-lg); line-height: 1.4; color: var(--color-ink-2); }
+.centrado { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.centrado h3 { margin-top: 24px; }
+.centrado p { margin-top: 8px; max-width: 24ch; }
+.tres { display: grid; gap: 64px 40px; margin-top: 64px; }
+.simbolo { width: 5.5rem; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 1 · manchas */
+.mancha { display: grid; place-items: center; width: 12.5rem; height: 11.5rem; background: var(--c); color: var(--color-paper); transition: border-radius 700ms ease, rotate 700ms ease; }
+.mancha0 { border-radius: 58% 42% 37% 63% / 45% 58% 42% 55%; }
+.mancha1 { border-radius: 40% 60% 62% 38% / 58% 42% 58% 42%; }
+.mancha2 { border-radius: 63% 37% 48% 52% / 40% 52% 48% 60%; }
+.centrado:hover .mancha { border-radius: 48% 52% 55% 45% / 52% 46% 54% 48%; rotate: -4deg; }
+
+/* 2 · aro a pincel: el del símbolo de Masara, sin las dos figuras */
+.aro { position: relative; display: grid; place-items: center; width: 13rem; aspect-ratio: 480 / 457; color: var(--c); }
+.aro::before {
+  content: ''; position: absolute; inset: 0; background: var(--c);
+  mask: url(/img/marca/isotipo-rojo.png) center / 100% 100% no-repeat, radial-gradient(closest-side, transparent 80%, black 81%);
+  mask-composite: intersect;
+  transition: rotate 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.centrado:hover .aro::before { rotate: 120deg; }
+
+/* 3 · tres círculos */
+.cruce { display: flex; flex-direction: column; align-items: center; margin-top: 64px; }
+.cruce li {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  width: min(100%, 21rem); aspect-ratio: 1; padding: 3rem; border-radius: 50%; text-align: center;
+  border: 2px solid var(--c); background: color-mix(in oklab, var(--c) 14%, transparent); transition: background 300ms ease;
+}
+.cruce li + li { margin-top: -2.5rem; }
+.cruce li:hover { background: color-mix(in oklab, var(--c) 26%, transparent); }
+.cruce h3 { color: var(--c); font-size: clamp(2.75rem, 3.4vw, 3.75rem); line-height: 1; }
+.cruce p { max-width: 17ch; }
+
+/* 4 · palabras */
+.palabras { margin-top: 64px; }
+.palabras li { display: grid; gap: 8px; padding-block: 24px; border-top: 2px solid var(--c); }
+.palabras h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.9rem, 9vw, 8.5rem); line-height: 0.95; text-transform: uppercase; color: var(--c); }
+.palabras p { font-size: var(--text-xl); }
+
+/* 5 · fotos */
+.fotos { display: grid; gap: 32px; margin-top: 64px; }
+.fotos li { display: flex; flex-direction: column; overflow: hidden; border-radius: 6px; background: var(--c); }
+.foto { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+.foto img { transition: scale 700ms ease; }
+.fotos li:hover img { scale: 1.04; }
+.pie { padding: 24px; }
+.fotos li h3, .fotos li p { color: var(--color-paper); }
+.pie p { margin-top: 8px; }
+
+/* 6 · semilla */
+.crece { display: grid; row-gap: 56px; margin-top: 40px; }
+.crece svg { width: 100%; max-width: 30rem; fill: none; stroke: var(--c); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.lleno { fill: color-mix(in oklab, var(--c) 28%, transparent); transition: fill 400ms ease; }
+.crece li:hover .lleno { fill: color-mix(in oklab, var(--c) 60%, transparent); }
+.suelo { stroke: var(--color-ink); stroke-width: 3; }
+
+@media (min-width: 640px) {
+  .tres, .fotos, .crece { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .palabras li { grid-template-columns: minmax(0, 1fr) 16rem; align-items: center; gap: 40px; }
+}
+@media (min-width: 900px) {
+  .cruce { flex-direction: row; justify-content: center; }
+  .cruce li { width: min(37%, 27rem); }
+  .cruce li + li { margin-top: 0; margin-left: -3.5rem; }
+  .foto { aspect-ratio: 4 / 5; }
+}
+@media (prefers-reduced-motion: reduce) { .opcion * { transition: none !important; } }

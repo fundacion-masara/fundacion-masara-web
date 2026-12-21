@@ -1,0 +1,33 @@
+.grupo { padding-top: 64px; }
+.grupo p { font-family: var(--font-display); font-size: var(--text-section); text-transform: uppercase; }
+.opcion { padding-block: 56px 96px; border-bottom: 2px solid var(--color-ink); }
+.etiqueta { width: fit-content; margin-bottom: 48px; padding: 10px 18px; border-radius: 6px; background: var(--color-ink); color: var(--color-paper); }
+.granate { color: var(--color-granate); }
+.azul { color: var(--color-blau); }
+.verde { color: var(--color-verde-oscuro); }
+.teja { color: var(--color-accent); }
+.texto { font-size: var(--text-lg); line-height: 1.55; }
+
+.frase { margin-top: 64px; max-width: 26ch; font-family: var(--font-subtitulo); font-weight: 700; font-size: clamp(2rem, 4.6vw, 4.5rem); line-height: 1.12; text-wrap: pretty; }
+
+.franja { margin-top: 64px; padding-block: 88px; background: var(--color-blau); color: var(--color-paper); }
+.franjaFrase { font-family: var(--font-subtitulo); font-weight: 700; font-size: clamp(1.75rem, 3vw, 3rem); line-height: 1.2; }
+
+.bloques { display: grid; gap: 24px; margin-top: 64px; }
+.bloques > div { padding: clamp(1.75rem, 4vw, 3.5rem); border-radius: 6px; color: var(--color-paper); }
+.bloques h3 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-section); line-height: 1; text-transform: uppercase; color: inherit; }
+.bloques p { margin-top: 24px; font-size: var(--text-lg); line-height: 1.55; }
+.fondoGranate { background: var(--color-granate); }
+.fondoVerde { background: var(--color-verde-oscuro); }
+
+.filas > div { display: grid; gap: 16px; padding-block: 48px; }
+.filas > div + div { border-top: 1px solid var(--color-rule); }
+.filas dt { font-family: var(--font-display); font-size: var(--text-section); line-height: 1; text-transform: uppercase; }
+.filas dd { max-width: 48ch; font-size: clamp(1.25rem, 1.8vw, 1.75rem); line-height: 1.45; }
+
+.foto { position: relative; aspect-ratio: 5 / 4; overflow: hidden; border-radius: 6px; }
+.acuarela { margin-top: 88px; padding-block: 88px; background: url(/img/acuarelas/rosada.webp) center / cover; }
+.creemos { margin-top: 16px; max-width: 34ch; font-size: clamp(2rem, 3.8vw, 3.75rem); line-height: 1.1; color: var(--color-granate); }
+
+@media (min-width: 768px) { .bloques { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .filas > div { grid-template-columns: 5fr 7fr; gap: 64px; } }
