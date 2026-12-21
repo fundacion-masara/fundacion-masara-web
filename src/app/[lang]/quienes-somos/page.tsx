@@ -29,7 +29,11 @@ export default async function QuienesSomos(props: PageProps<'/[lang]/quienes-som
   const t = textos(lang).quienes
   // El texto de presentación partido en sus tres frases: qué hacemos, con quién, en qué creemos.
   const frases = quienesSomos.texto.split(/(?<=\.)\s+/)
-  const presentacion = [frases[0], frases.slice(1, -1).join(' '), frases[frases.length - 1]]
+  const presentacion = [
+    { titulo: t.queHacemos, texto: frases[0], color: 'text-accent' },
+    { titulo: t.conQuien, texto: frases.slice(1, -1).join(' '), color: 'text-granate' },
+    { titulo: t.enQueCreemos, texto: frases[frases.length - 1], color: 'text-blau' },
+  ]
   return (
     <>
       <CabeceraPagina
@@ -40,24 +44,15 @@ export default async function QuienesSomos(props: PageProps<'/[lang]/quienes-som
         nota={quienesSomos.nota}
       />
 
-      {/* El texto de presentación en tres partes: la frase de qué hacemos, grande, y debajo
-          con quién trabajamos y en qué creemos, cada una con su título */}
+      {/* El texto de presentación en tres filas: qué hacemos, con quién y en qué creemos */}
       <section className="w-full py-section-gap">
-        <div className="container">
-          <div className="grid items-center gap-xl md:grid-cols-[auto_minmax(0,1fr)] md:gap-2xl">
-            <Image src="/img/marca/isotipo-rojo.png" alt="" width={480} height={457} className="isotipo h-auto w-24 md:w-32" />
-            <p className="max-w-[38ch] font-subtitulo text-2xl leading-snug text-ink md:text-3xl"><TextoVivo texto={presentacion[0]} /></p>
-          </div>
-          <div className="mt-2xl grid gap-xl md:grid-cols-2 md:gap-2xl">
-            <div className="border-t-2 border-dashed border-rule pt-lg">
-              <h2 className="text-2xl text-granate"><TituloVivo texto={t.conQuien} /></h2>
-              <p className="mt-sm text-ink-2"><TextoVivo texto={presentacion[1]} /></p>
+        <div className="container divide-y divide-rule">
+          {presentacion.map((p) => (
+            <div key={p.titulo} className="grid gap-md py-2xl first:pt-0 last:pb-0 lg:grid-cols-12 lg:gap-2xl">
+              <h2 className={`lg:col-span-5 ${p.color}`}><TituloVivo texto={p.titulo} /></h2>
+              <p className="max-w-[48ch] text-[clamp(1.25rem,1.8vw,1.75rem)] leading-[1.45] lg:col-span-7"><TextoVivo texto={p.texto} /></p>
             </div>
-            <div className="border-t-2 border-dashed border-rule pt-lg">
-              <h2 className="text-2xl text-blau"><TituloVivo texto={t.enQueCreemos} /></h2>
-              <p className="mt-sm text-ink-2"><TextoVivo texto={presentacion[2]} /></p>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 

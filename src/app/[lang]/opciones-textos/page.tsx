@@ -3,16 +3,12 @@ import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from '@/components/enlace'
 import { inicio } from '@/content/inicio'
-import { quienesSomos } from '@/content/quienes-somos'
 import css from './opciones.module.css'
 
-// PÁGINA TEMPORAL (solo en castellano): cómo diferenciar la presentación de Inicio y la de Quiénes Somos. Se borra al elegir.
-export const metadata: Metadata = { title: 'Opciones: Inicio y Quiénes Somos', robots: { index: false, follow: false } }
+// PÁGINA TEMPORAL (solo en castellano): opciones para la presentación de Inicio. Se borra al elegir.
+export const metadata: Metadata = { title: 'Opciones para Inicio', robots: { index: false, follow: false } }
 
 const { hero, quienes } = inicio
-const partes = quienesSomos.texto.split(/(?<=\.)\s+/)
-const [que, quien, creemos] = [partes[0], partes.slice(1, -1).join(' '), partes[partes.length - 1]]
-
 // Los colectivos de la frase, cada uno en un color de la marca
 const tonos: Record<string, string> = { mujeres: css.granate, niñas: css.azul, niños: css.verde, jóvenes: css.teja, 'personas mayores': css.granate }
 const enColor = hero.texto.split(/(mujeres|niñas|niños|jóvenes|personas mayores)/).map((p, i) => (tonos[p] ? <span key={i} className={tonos[p]}>{p}</span> : p))
@@ -63,37 +59,6 @@ export default function OpcionesTextos() {
             <div className={css.fondoVerde}><h3>En qué creemos</h3><p>{quienes.parrafos[1]}</p></div>
           </div>
           <div className="mt-xl flex justify-center"><Conoce /></div>
-        </div>
-      </Opcion>
-
-      <div className={`container ${css.grupo}`}><p>Para Quiénes Somos</p></div>
-
-      <Opcion n="B1" nombre="Tres preguntas" idea="Qué hacemos, con quién y en qué creemos, una debajo de otra y con letra grande.">
-        <div className="container">
-          <dl className={css.filas}>
-            <div><dt className={css.teja}>Qué hacemos</dt><dd>{que}</dd></div>
-            <div><dt className={css.granate}>Con quién trabajamos</dt><dd>{quien}</dd></div>
-            <div><dt className={css.azul}>En qué creemos</dt><dd>{creemos}</dd></div>
-          </dl>
-        </div>
-      </Opcion>
-
-      <Opcion n="B2" nombre="Foto y frase a pincel" idea="Una foto junto al texto, y lo que creéis destacado a mano sobre la acuarela. La foto es de prueba.">
-        <div className="container grid items-center gap-xl lg:grid-cols-2 lg:gap-2xl">
-          <div className={css.foto}>
-            <Image src="/img/programas/detalle-red-karuna.png" alt="Una mano apoyada en el hombro de otra persona, en gesto de apoyo" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-          </div>
-          <div>
-            <p className="font-subtitulo text-2xl leading-snug text-ink md:text-3xl">{que}</p>
-            <h3 className={`mt-xl text-2xl ${css.granate}`}>Con quién trabajamos</h3>
-            <p className={`mt-sm ${css.texto}`}>{quien}</p>
-          </div>
-        </div>
-        <div className={css.acuarela}>
-          <div className="container">
-            <h3 className="text-2xl">En qué creemos</h3>
-            <p className={`mano ${css.creemos}`}>{creemos}</p>
-          </div>
         </div>
       </Opcion>
     </>

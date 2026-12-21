@@ -20,14 +20,4 @@
 .fondoGranate { background: var(--color-granate); }
 .fondoVerde { background: var(--color-verde-oscuro); }
 
-.filas > div { display: grid; gap: 16px; padding-block: 48px; }
-.filas > div + div { border-top: 1px solid var(--color-rule); }
-.filas dt { font-family: var(--font-display); font-size: var(--text-section); line-height: 1; text-transform: uppercase; }
-.filas dd { max-width: 48ch; font-size: clamp(1.25rem, 1.8vw, 1.75rem); line-height: 1.45; }
-
-.foto { position: relative; aspect-ratio: 5 / 4; overflow: hidden; border-radius: 6px; }
-.acuarela { margin-top: 88px; padding-block: 88px; background: url(/img/acuarelas/rosada.webp) center / cover; }
-.creemos { margin-top: 16px; max-width: 34ch; font-size: clamp(2rem, 3.8vw, 3.75rem); line-height: 1.1; color: var(--color-granate); }
-
 @media (min-width: 768px) { .bloques { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 900px) { .filas > div { grid-template-columns: 5fr 7fr; gap: 64px; } }

@@ -49,6 +49,7 @@ const es = {
   quienes: {
     metaTitulo: "Quiénes Somos",
     metaDescripcion: "Misión, valores, equipo, patronato y transparencia de la Fundación Masara Karuna.",
+    queHacemos: "Qué hacemos",
     conQuien: "Con quién trabajamos",
     enQueCreemos: "En qué creemos",
     valores: "Nuestros Valores",
@@ -215,6 +216,7 @@ const ca: Textos = {
   quienes: {
     metaTitulo: "Qui som",
     metaDescripcion: "Missió, valors, equip, patronat i transparència de la Fundació Masara Karuna.",
+    queHacemos: "Què fem",
     conQuien: "Amb qui treballem",
     enQueCreemos: "En què creiem",
     valores: "Els nostres valors",
@@ -379,6 +381,7 @@ const en: Textos = {
   quienes: {
     metaTitulo: "About Us",
     metaDescripcion: "Mission, values, team, board of trustees and transparency of Fundación Masara Karuna.",
+    queHacemos: "What we do",
     conQuien: "Who we work with",
     enQueCreemos: "What we believe",
     valores: "Our Values",
