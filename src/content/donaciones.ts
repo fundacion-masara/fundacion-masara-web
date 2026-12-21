@@ -1,10 +1,10 @@
 export const donaciones = {
-  titulo: ['Dona oportunidades,', 'dona dignidad,', 'dona vida.'],
+  titulo: ['Crea oportunidades,', 'defiende la dignidad,', 'cambia vidas.'],
   subtitulo: 'Tu ayuda no solo sostiene proyectos. Sostiene Vidas.',
   imagen: '/img/donar/hero.jpg',
   bizum: {
-    titulo: 'Dona por Bizum',
-    texto: 'Dona desde tu móvil al número de Bizum de la Fundación.',
+    titulo: 'Colabora por Bizum',
+    texto: 'Envía tu aportación desde el móvil al número de Bizum de la Fundación.',
     qr: '/img/donar/qr-bizum.png',
     ventajas: 'Realiza la operación desde tu aplicación bancaria y comprueba el destinatario antes de confirmar.',
     consejo:

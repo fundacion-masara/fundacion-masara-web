@@ -46,7 +46,7 @@ export const navegacion: EnlaceNav[] = [
   { texto: 'Programas', href: '/programas' },
   { texto: 'Actualidad', href: '/actualidad' },
   {
-    texto: 'Colabora',
+    texto: 'Participa',
     href: '/colabora',
     hijos: [
       { texto: 'Sé Voluntario', href: '/colabora#voluntariado' },
@@ -63,7 +63,7 @@ export const navegacionPie = [
   { texto: 'Quiénes Somos', href: '/quienes-somos' },
   { texto: 'Impacto', href: '/impacto' },
   { texto: 'Programas', href: '/programas' },
-  { texto: 'Colabora', href: '/colabora' },
+  { texto: 'Participa', href: '/colabora' },
   { texto: 'Actualidad', href: '/actualidad' },
   { texto: 'Contacto', href: '/contacto' },
 ]
