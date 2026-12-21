@@ -5,7 +5,7 @@ export const impacto = {
   imagen: '/img/actualidad/apoyo-emocional-jovenes.png',
   alt: 'Un grupo de niñas y niños en un aula mira una pantalla durante un taller',
   antetituloTestimonios: 'Impacto real',
-  tituloTestimonios: 'Lo que dicen quienes lo viven',
+  tituloTestimonios: 'Voces que nos unen',
   subtituloTestimonios:
     'Voces de voluntarios, educadores y directores que trabajan codo a codo con nosotros cada día.',
   testimonios: [

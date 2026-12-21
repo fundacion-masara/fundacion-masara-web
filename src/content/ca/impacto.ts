@@ -8,7 +8,7 @@ export const impacto: typeof es.impacto = {
   imagen: '/img/actualidad/apoyo-emocional-jovenes.png',
   alt: 'Un grup de nenes i nens en una aula mira una pantalla durant un taller',
   antetituloTestimonios: 'Impacte real',
-  tituloTestimonios: 'El que diuen els qui ho viuen',
+  tituloTestimonios: 'Veus que ens uneixen',
   subtituloTestimonios:
     'Veus de voluntaris, educadors i directors que treballen colze a colze amb nosaltres cada dia.',
   testimonios: [
