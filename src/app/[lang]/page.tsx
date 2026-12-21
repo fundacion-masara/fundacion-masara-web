@@ -4,6 +4,7 @@ import Link from '@/components/enlace'
 import { Colaboradores } from '@/components/colaboradores'
 import { Copiar } from '@/components/copiar'
 import { Cruz, Hilo, NotaMano } from '@/components/costura'
+import { ModeloDual } from '@/components/modelo-dual'
 import { Rotulo } from '@/components/rotulo'
 import * as es from '@/content/inicio'
 import * as ca from '@/content/ca/inicio'
@@ -13,7 +14,6 @@ import { sitio } from '@/content/sitio'
 import { TextoVivo, TituloVivo } from '@/components/titulo-vivo'
 
 // Colores de la marca para identificar cada línea y cada eje (los del logo).
-const mitades = ['bg-granate', 'bg-blau']
 const botones = ['boton-coser--rojo', 'boton-coser--azul', 'boton-coser--verde']
 
 export default async function Inicio(props: PageProps<'/[lang]'>) {
@@ -107,43 +107,20 @@ export default async function Inicio(props: PageProps<'/[lang]'>) {
         </div>
       </section>
 
-      {/* Modelo dual: dos mitades de color (el rojo y el azul de las dos figuras del isotipo),
-          unidas en el centro por el isotipo, que se inclina hacia la mitad que se señala. */}
-      <section className="dual w-full py-section-gap">
+      {/* Modelo dual: dos círculos que se cruzan; el detalle sale al señalarlos */}
+      <section className="w-full py-section-gap">
         <div className="container">
-          <div className="flex max-w-[48rem] flex-col gap-md">
-            <h2><TituloVivo texto={modeloDual.titulo} /></h2>
-            <p className="lead text-ink-2">{modeloDual.subtitulo}</p>
+          <div className="mx-auto flex max-w-[60rem] flex-col items-center gap-md text-center">
+            <h2 className="text-display-s"><TituloVivo texto={modeloDual.titulo} /></h2>
+            <p className="text-xl text-ink-2 md:text-2xl">{modeloDual.subtitulo}</p>
           </div>
-        </div>
-        <div className="container mt-2xl">
-          <div className="relative grid lg:grid-cols-2">
-            {modeloDual.lineas.map((l, i) => (
-              <div key={l.titulo} className={`dual-mitad dual-mitad--${i ? 'b' : 'a'} ${mitades[i]} ${i ? 'order-3' : 'order-1'}`}>
-                <div className="dual-contenido flex flex-col gap-lg">
-                  <p className="mano text-2xl text-paper/85">{i ? t.manoPersonas : t.manoEntidades}</p>
-                  <h3 className="text-3xl text-paper">{l.titulo}</h3>
-                  {l.parrafos.map((p) => (
-                    <p key={p.slice(0, 24)} className="text-paper/90">
-                      {p}
-                    </p>
-                  ))}
-                  <ul className="lista-cruz lista-cruz--clara divide-y divide-paper/20 border-y border-paper/20">
-                    {l.puntos.map((pt) => (
-                      <li key={pt} className="py-sm text-paper">
-                        {pt}
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="text-paper/85">“{l.cita}”</p>
-                </div>
-              </div>
-            ))}
-            {/* El nudo: el isotipo de las dos figuras de la mano, cosido sobre la costura central */}
-            <div className="dual-nudo order-2" aria-hidden="true">
-              <Image src="/img/marca/isotipo-rojo.png" alt="" width={480} height={457} className="h-auto w-full" />
-            </div>
-          </div>
+          <ModeloDual
+            lineas={modeloDual.lineas.map((l, i) => ({
+              frase: i ? t.manoPersonas : t.manoEntidades,
+              titulo: l.titulo,
+              puntos: l.puntos,
+            }))}
+          />
         </div>
       </section>
 
