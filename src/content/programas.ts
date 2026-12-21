@@ -53,8 +53,8 @@ const todosLosProgramas: Programa[] = [
     etiquetas: 'Inclusión · Autoestima · Oportunidades sociolaborales',
     resumen:
       'En la Escuela puedes aprender costura, técnicas textiles, artesanía y carpintería creativa. Buscamos favorecer la inclusión, la autoestima y las oportunidades laborales. Nuestro programa principal, Tejiendo Futuros, dio origen a Tejiendo Lazos, Costura Terapéutica, Chaqueta Trofeo y Formación en Costura.',
-    imagen: '/img/programas/escuela-oficios-taller.jpg',
-    imagenAlt: 'Participantes sentados alrededor de mesas durante una sesión formativa con una ponente y una pantalla.',
+    imagen: '/img/programas/costura-retales.webp',
+    imagenAlt: 'Una mano guía dos retales, uno rojo y otro de flores, bajo la aguja de la máquina de coser.',
     detalle:
       'En la Escuela de Oficios Creativos puedes aprender a manejar una máquina de coser, interpretar un patrón y confeccionar una prenda. El equipo combina la formación técnica con el acompañamiento emocional. Hay espacio para probar tus propias ideas y aprender con otras personas.',
     imagenDetalle: '/img/programas/detalle-escuela-oficios.jpg',
