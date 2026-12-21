@@ -2,15 +2,15 @@
 import type * as es from '../impacto'
 
 export const impacto: typeof es.impacto = {
-  titulo: 'Impacte i Històries',
-  subtitulo: 'Testimonis reals de transformació social a través de l\'educació, l\'art i la consciència',
+  titulo: 'Els nostres projectes en xifres i paraules',
+  subtitulo: 'Descobreix què vam fer, amb qui vam treballar i com ho van viure les persones que hi van participar.',
   // Rediseño (diciembre 2026): una sesión real en un aula en lugar de la foto de banco del apretón de manos.
   imagen: '/img/actualidad/apoyo-emocional-jovenes.png',
   alt: 'Un grup de nenes i nens en una aula mira una pantalla durant un taller',
-  antetituloTestimonios: 'Impacte real',
-  tituloTestimonios: 'Veus que ens uneixen',
+  antetituloTestimonios: 'Testimonis',
+  tituloTestimonios: 'En paraules seves',
   subtituloTestimonios:
-    'Veus de voluntaris, educadors i directors que treballen colze a colze amb nosaltres cada dia.',
+    'Participants, famílies i col·laboradors expliquen què recorden dels tallers.',
   testimonios: [
     {
       nombre: 'Aitana Roig',
@@ -50,16 +50,16 @@ export const impacto: typeof es.impacto = {
     },
   ],
   tituloDonde: 'On Treballem',
-  subtituloDonde: 'La nostra presència a Catalunya ens permet arribar a comunitats diverses.',
+  subtituloDonde: 'Consulta al mapa quines activitats fem a cada municipi.',
   mapa: '/img/impacto/mapa.png',
   anioCifras: '2026',
   // lon/lat: posición de cada ciudad en el mapa de Cataluña de la página de Impacto.
   lugares: [
-    { nombre: 'Badalona', lon: 2.247, lat: 41.45, texto: 'Programes comunitaris en barris vulnerables' },
-    { nombre: 'Santa Coloma de Gramenet', lon: 2.209, lat: 41.452, texto: 'Formació digital comunitària per impulsar l’autonomia i la inclusió social de dones' },
-    { nombre: 'Barcelona', lon: 2.17, lat: 41.387, texto: 'Programes comunitaris d’inclusió social a través de la costura, la creació tèxtil i l’acompanyament' },
+    { nombre: 'Badalona', lon: 2.247, lat: 41.45, texto: 'Costura i formació digital amb dones' },
+    { nombre: 'Santa Coloma de Gramenet', lon: 2.209, lat: 41.452, texto: 'Tallers de competències digitals per a dones' },
+    { nombre: 'Barcelona', lon: 2.17, lat: 41.387, texto: 'Tallers de costura i art tèxtil amb joves i escolars' },
     { nombre: 'Terrassa', lon: 2.008, lat: 41.563, texto: 'Formació digital i benestar per a persones grans' },
-    { nombre: 'Girona', lon: 2.821, lat: 41.979, texto: 'Projectes de transformació social i empoderament comunitari' },
+    { nombre: 'Girona', lon: 2.821, lat: 41.979, texto: 'Projectes amb la comunitat local' },
   ],
   cifras: [
     { valor: '492', texto: 'Persones participants úniques', icono: 'personas' },
@@ -76,7 +76,7 @@ export const impacto: typeof es.impacto = {
     {
       nombre: 'Tejiendo Lazos',
       programa: 'Tejiendo Futuros',
-      descripcion: 'Costura, benestar i habilitats compartides en dues edicions amb dones.',
+      descripcion: 'Dos grups de dones van aprendre a cosir i van compartir les seves tècniques.',
       entidad: 'Casal dels Infants',
       lugar: 'Badalona',
       duracion: '4 mesos',
@@ -88,7 +88,7 @@ export const impacto: typeof es.impacto = {
     {
       nombre: 'Chaqueta Trofeo + Costura Deportiva',
       programa: 'Tejiendo Futuros',
-      descripcion: 'Aprenentatge tèxtil, expressió i cooperació amb joves.',
+      descripcion: 'Els joves van aprendre a cosir treballant plegats en projectes tèxtils.',
       entidad: 'Superacció',
       lugar: 'Barcelona',
       duracion: '4 mesos',
@@ -100,7 +100,7 @@ export const impacto: typeof es.impacto = {
     {
       nombre: 'Eco-Dona Tech',
       programa: 'Aula Masara',
-      descripcion: 'Competències digitals per afavorir la inclusió de dones.',
+      descripcion: 'Tallers perquè les participants facin servir eines digitals amb més autonomia.',
       entidad: 'Unió Segones Oportunitats',
       lugar: 'Badalona i Santa Coloma',
       duracion: '9 mesos',

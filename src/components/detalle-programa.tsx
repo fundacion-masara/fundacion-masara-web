@@ -353,7 +353,7 @@ const dibujos: Record<string, () => ReactNode> = {
   'escuela-de-oficios-creativos': Chaqueta,
   'aula-masara': Libreta,
   'red-karuna': Red,
-  'crear-para-sanar': Corazon,
+  'crear-para-expresarse': Corazon,
   'territorio-creativo': Barrio,
   'masara-lab': Puzle,
 }

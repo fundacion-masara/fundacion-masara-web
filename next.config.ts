@@ -35,6 +35,11 @@ const nextConfig: NextConfig = {
     const conocidos = ['detalle', 'weaving-futures', ...programas.map((p) => p.slug)].join('$|')
     return [
       ...deNoticias,
+      ...['', '/ca', '/en'].map((prefijo) => ({
+        source: `${prefijo}/programas/crear-para-sanar`,
+        destination: `${prefijo}/programas/crear-para-expresarse`,
+        permanent: true,
+      })),
       { source: '/programas/weaving-futures', destination: '/programas/detalle', permanent: true },
       // Las direcciones viejas de Wix (/programas/<id>) y los programas ocultos van a la lista de programas.
       { source: `/programas/:id((?!${conocidos}$).+)`, destination: '/programas', permanent: true },

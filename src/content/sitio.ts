@@ -2,9 +2,9 @@ export const sitio = {
   nombre: 'Fundación Masara Karuna',
   nombreCorto: 'Fundación Masara',
   url: 'https://www.fundacionmasara.org',
-  lema: 'Transformación social consciente',
+  lema: 'Aprendemos juntos, a cualquier edad.',
   descripcion:
-    'Fundación social de Barcelona que transforma vidas a través del arte, la educación y el acompañamiento emocional de mujeres, infancia y jóvenes en situación vulnerable.',
+    'En Barcelona y Girona, Masara organiza talleres de costura, arte y habilidades digitales con escuelas, entidades sociales e instituciones.',
   email: 'info@fundacionmasara.org',
   telefono: '+34 681 890 404',
   telefonoHref: 'tel:+34681890404',

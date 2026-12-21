@@ -3,21 +3,21 @@ import type * as es from '../quienes-somos'
 
 export const quienesSomos: typeof es.quienesSomos = {
   titulo: 'About Us',
-  frase: 'A social foundation in Barcelona working with education, creativity, art and the development of awareness.',
+  frase: 'Masara began in Barcelona to make education, art and crafts accessible to people of all ages.',
   texto:
-    'We are a social foundation that drives personal and community transformation through education, creativity, art and the development of awareness. We work with women, children and young people in vulnerable situations, creating safe spaces where they can learn, express themselves and regain confidence. This becomes a real way to rebuild opportunities, strengthen self-esteem and open up new paths in life. We believe that social transformation does not come from policies or structures alone, but also from the human processes that strengthen dignity, creativity and a sense of community.',
+    'We run sewing, art and digital skills workshops with schools, charities and public bodies. We work with children, young people and adults of all ages, paying particular attention to women who face barriers to education. We believe everyone should be able to choose what to learn and how to share their skills.',
   foto: '/img/programas/detalle-crear-para-sanar.png',
-  nota: 'A Crear para Sanar workshop',
+  nota: 'A Crear para Expresarse workshop',
   alt: 'Several people working with fabrics, patterns and papers on a workshop table',
 }
 
 export const valores: typeof es.valores = [
-  { nombre: 'Positive Activism', texto: 'We believe in transformative action rooted in love, hope and building solutions together.' },
-  { nombre: 'Creativity', texto: 'Art and creativity are powerful tools for expression, healing and personal and collective empowerment.' },
-  { nombre: 'Closeness', texto: 'We work through closeness, active listening and deep respect for each person and their story.' },
-  { nombre: 'Sensitivity', texto: 'We nurture empathy, compassion and the ability to connect with our own emotions and those of others.' },
-  { nombre: 'Social Transformation', texto: 'We work for deep, lasting change that improves the quality of life of people and communities.' },
-  { nombre: 'Awareness', texto: 'We encourage self-knowledge, reflection and conscious decision-making for a fuller life.' },
+  { nombre: 'Commitment', texto: 'When we see a problem, we work with the people affected to find a solution.' },
+  { nombre: 'Creativity', texto: 'A piece of fabric, a drawing or a word can help us tell a story.' },
+  { nombre: 'Closeness', texto: 'We take time to listen before suggesting an activity.' },
+  { nombre: 'Sensitivity', texto: 'Each person decides what to share with the group.' },
+  { nombre: 'Social Transformation', texto: 'We want more people to be able to learn a craft and get involved in their neighbourhood.' },
+  { nombre: 'Independence', texto: 'We encourage everyone to make their own decisions and try out new skills independently.' },
 ]
 
 export const equipo: typeof es.equipo = [
@@ -37,15 +37,15 @@ export const equipo: typeof es.equipo = [
 
 export const equipoPresentacion: typeof es.equipoPresentacion = {
   antetitulo: 'Team and Collaborators',
-  titulo: 'A team whose support is rooted in experience',
+  titulo: 'Meet the workshop team',
   parrafos: [
-    'At Masara, professionals and collaborators design and carry out the Foundation’s projects together. We share an outlook that recognises each person beyond their background or path in life. We work through listening, respect for each process and compassion in action. We bring experience in education, psychosocial support, creativity and crafts, along with years of training and personal growth.',
-    'The whole team brings “The thread that unites us”, Masara’s methodology, into their work. We combine hands-on learning, creativity and support to strengthen independence and build bonds, adapting each proposal to the people and the organisation we work with.',
+    'Our team brings together educators, psychosocial support workers, artists and craftspeople. We plan each session with people who know the group and work alongside participants to answer questions as they arise.',
+    'We call our approach “El hilo que nos une”, the thread that connects us. We start with a practical task, such as making a garment. We show how to begin, leave time to practise and adapt the next step to each person.',
   ],
 }
 
 export const patronato: typeof es.patronato = {
-  texto: 'The governing body that ensures the foundation fulfils its mission',
+  texto: 'The board of trustees oversees the Foundation and makes sure its resources serve its mission.',
   miembros: [
     { nombre: 'Magín Pont Clemente', cargo: 'Chair and founder', foto: '/img/patronato/magin-pont.jpg' },
     { nombre: 'Sara Compte Durán', cargo: 'Secretary and founder', foto: '/img/patronato/sara-compte.jpg' },
@@ -57,9 +57,9 @@ export const patronato: typeof es.patronato = {
 
 export const transparencia: typeof es.transparencia = {
   antetitulo: 'Our commitment',
-  titulo: 'Full Transparency',
+  titulo: 'How we report on our work',
   texto:
-    'We believe transparency matters. We share information about our operations, impact and management so you can see exactly how we work and the impact we create.',
+    'See which documents are available about our work, finances and decisions. Contact us if you need more information.',
   documentos: [
     { nombre: 'Annual Reports', texto: 'Detailed documents on our activities, results and financial management.' },
     {

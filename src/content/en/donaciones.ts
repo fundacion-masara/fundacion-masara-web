@@ -2,15 +2,15 @@
 import type * as es from '../donaciones'
 
 export const donaciones: typeof es.donaciones = {
-  titulo: ['Give opportunities,', 'give dignity,', 'give life.'],
-  subtitulo: 'Your help does more than sustain projects. It sustains lives.',
+  titulo: ['Create opportunities,', 'stand up for dignity,', 'change lives.'],
+  subtitulo: 'Your donation helps keep Masara’s workshops running. You can give through Bizum using your banking app.',
   imagen: '/img/donar/hero.jpg',
   bizum: {
     titulo: 'Donate via Bizum',
-    texto: 'Donate from your phone to the Foundation’s Bizum number.',
+    texto: 'Open Bizum in your banking app and enter the Foundation’s number.',
     qr: '/img/donar/qr-bizum.png',
-    ventajas: 'Make the payment from your banking app and check the recipient before confirming.',
-    consejo: 'If you would like a receipt for your donation, write to the Foundation after sending it.',
+    ventajas: 'Make sure the amount is correct and the recipient is the Foundation.',
+    consejo: 'If you need a receipt, contact us after making your donation.',
   },
   // Sin uso desde diciembre 2026: la Fundación solo recibe donaciones por Bizum.
   transferencia: {
@@ -20,7 +20,7 @@ export const donaciones: typeof es.donaciones = {
     importante: 'Contact the Foundation so we can identify your contribution and tell you how to request a receipt.',
   },
   fiscal: {
-    titulo: 'Donating has tax benefits',
+    titulo: 'Tax relief on donations',
     particulares: [
       '80% tax relief on the first €250 you give',
       '40% tax relief on anything above that amount',
@@ -34,17 +34,17 @@ export const donaciones: typeof es.donaciones = {
   },
   faq: [
     {
-      pregunta: 'Is it safe to donate online?',
+      pregunta: 'Where do I make the payment?',
       respuesta:
-        'This website does not process payments or ask for card details. Contact the Foundation to confirm the recipient and the details before making a contribution from your bank.',
+        'You make the payment in your banking app. We will never ask for your card details on this website.',
     },
     {
-      pregunta: 'Can I change my monthly donation?',
-      respuesta: 'This website has no user accounts and does not manage monthly payments. Each Bizum donation is made from your banking app.',
+      pregunta: 'Will I be charged every month?',
+      respuesta: 'No. Each Bizum payment is a one-off. You decide if and when to give again.',
     },
     {
-      pregunta: 'Will I get a receipt?',
-      respuesta: 'Write to the Foundation to find out how to obtain a receipt and, where applicable, a tax certificate. This website does not issue them automatically.',
+      pregunta: 'How do I request a receipt or tax certificate?',
+      respuesta: 'Contact us and we will explain what we need for a receipt and whether we can issue a tax certificate for your donation.',
     },
     {
       pregunta: 'What payment methods do you accept?',

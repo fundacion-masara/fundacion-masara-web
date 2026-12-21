@@ -2,32 +2,32 @@
 import type * as es from '../colabora'
 
 export const colabora: typeof es.colabora = {
-  titulo: 'Get involved',
+  titulo: 'Get involved with Masara',
   imagen: '/img/programas/territorio-creativo.png',
   alt: 'A person rests a hand on someone else’s shoulder in a gesture of support',
   pestanas: [
     { id: 'voluntariado', texto: 'Become a Volunteer' },
     { id: 'empresas', texto: 'Corporate Partnerships' },
     { id: 'centro-educativo', texto: 'Schools' },
-    { id: 'entidad', texto: 'Organisations' },
+    { id: 'entidad', texto: 'Charity or public body' },
   ],
   voluntariado: {
-    titulo: 'Give your time and skills to transform lives',
+    titulo: 'Share your time or skills.',
     texto:
-      'Give your time and skills to support our initiatives on the ground, at events or from home. Your help is invaluable.',
+      'Would you like to help at a workshop, prepare an event or volunteer from home? Tell us what you enjoy and when you are free. We can look for a suitable role together.',
     modalidades: [
-      { titulo: 'In-person volunteering', texto: 'Join us on the ground at our activities and charity events.' },
-      { titulo: 'One-off volunteering', texto: 'Take part in specific actions without an ongoing commitment.' },
+      { titulo: 'In-person volunteering', texto: 'Help the team prepare materials or support the group during an activity.' },
+      { titulo: 'One-off volunteering', texto: 'If you only have a day to spare, ask about upcoming events.' },
     ],
   },
   empresas: {
-    titulo: 'Partner with us and make a real impact',
+    titulo: 'Support a project through your business.',
     texto:
-      'Get your company involved through sponsorship, in-kind donations or Corporate Social Responsibility (CSR) programmes. Together we can go further.',
+      'We can agree on a project, identify the resources it needs and decide how to review the results with your team.',
     modalidades: [
-      { titulo: 'Sponsorship', texto: 'Link your company’s name to our initiatives and social projects.' },
-      { titulo: 'In-kind donation', texto: 'Contribute the materials, equipment or services we need for our work.' },
-      { titulo: 'CSR', texto: 'Make working with us part of your Corporate Social Responsibility programme.' },
+      { titulo: 'Sponsorship', texto: 'Help fund a workshop or programme.' },
+      { titulo: 'In-kind donation', texto: 'Check what our workshops need before sending materials or equipment.' },
+      { titulo: 'Joint project', texto: 'Plan an activity with us as part of your company’s social responsibility work.' },
     ],
   },
   testimonios: {
@@ -48,9 +48,9 @@ export const colabora: typeof es.colabora = {
     ],
   },
   centroEducativo: {
-    titulo: 'Get your school involved',
+    titulo: 'A workshop for your class',
     texto:
-      'Involve your school, college or university in educational projects, awareness campaigns and charity activities. Education is the foundation of change.',
+      'Tell us the age of your students and what you want to explore. We can plan a one-day activity or a project spanning several sessions.',
     puntos: [
       'Educational projects adapted to each stage',
       'Awareness campaigns in the classroom',
@@ -61,21 +61,21 @@ export const colabora: typeof es.colabora = {
     alt: 'A student, seen from behind, sewing in a workshop classroom with sewing machines',
   },
   entidad: {
-    titulo: 'Partner as an organisation',
-    subtitulo: 'We build networks with those who are already transforming realities.',
+    titulo: 'Charities and public bodies',
+    subtitulo: 'Plan a project for your community.',
     parrafos: [
-      'At Masara Karuna we believe social change is not built by a single organisation. Other foundations, NGOs and associations have spent years working with people, neighbourhoods and groups that we want to support too. So instead of competing for the same spaces, we would rather join forces.',
-      'If you are part of a social organisation and share our outlook (art, education and human support as real tools for transformation), our door is open.',
+      'If you work for a charity, foundation or public body, you know your community well. Tell us what you have tried and what you would like to do next.',
+      'We can adapt a workshop, train your team or design a programme together. To get started, tell us the location, group size and possible dates.',
     ],
   },
   fiscal: {
-    titulo: 'Tax Benefits of Donating',
+    titulo: 'Can you claim tax relief?',
     texto:
-      'Check with the Foundation whether your contribution may be tax-deductible and what documents you need for your tax situation.',
+      'Contact us before donating if you need information about eligibility or how to request a certificate.',
     puntos: [
       'Information on tax deduction requirements',
       'Find out how to request a donation certificate',
-      'Full transparency in the use of funds',
+      'Ask how we use donations',
     ],
     imagen: '/img/actualidad/beneficios-fiscales.jpg',
     nota: 'Masara fabric pouches',

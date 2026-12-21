@@ -4,22 +4,22 @@ import type * as es from '../quienes-somos'
 export const quienesSomos: typeof es.quienesSomos = {
   titulo: 'Qui som',
   // Frase corta de la cabecera, sacada del texto de abajo (rediseño, diciembre 2026).
-  frase: 'Una fundació social de Barcelona que treballa amb l\'educació, la creativitat, l\'art i el desenvolupament de la consciència.',
+  frase: 'Masara va néixer a Barcelona per apropar l’educació, l’art i els oficis a persones de totes les edats.',
   texto:
-    'Som una fundació social que impulsa processos de transformació personal i comunitària a través de l\'educació, la creativitat, l\'art i el desenvolupament de la consciència. Treballem amb dones, nenes, nens i joves en situació de vulnerabilitat, creem espais segurs on les persones vulnerables es poden formar, expressar i recuperar la confiança, això es converteix en una forma real de reconstruir oportunitats, enfortir l\'autoestima i obrir nous camins de vida. Creiem que la transformació social no succeeix únicament des de les polítiques o les estructures, sinó també des dels processos humans que enforteixen la dignitat, la creativitat i el sentit de comunitat.',
+    'Organitzem tallers de costura, expressió artística i competències digitals amb escoles, ONG i administracions públiques. Hi participen infants, joves, persones adultes i gent gran, amb una atenció especial a les dones que troben barreres per formar-se. Creiem que cada persona ha de poder triar què vol aprendre i com compartir el que sap.',
   // Rediseño (diciembre 2026): una foto real de un taller en lugar del carrusel de fotos de banco.
   foto: '/img/programas/detalle-crear-para-sanar.png',
-  nota: 'Taller de Crear para Sanar',
+  nota: 'Taller de Crear para Expresarse',
   alt: 'Diverses persones treballen amb teles, patrons i papers sobre una taula de taller',
 }
 
 export const valores: typeof es.valores = [
-  { nombre: 'Activisme Positiu', texto: 'Creiem en l\'acció transformadora des de l\'amor, l\'esperança i la construcció col·lectiva de solucions.' },
-  { nombre: 'Creativitat', texto: 'L\'art i la creativitat són eines poderoses d\'expressió, sanació i empoderament personal i col·lectiu.' },
-  { nombre: 'Proximitat', texto: 'Treballem des de la proximitat, l\'escolta activa i el respecte profund per cada persona i la seva història.' },
-  { nombre: 'Sensibilitat', texto: 'Cultivem l\'empatia, la compassió i la capacitat de connectar amb les emocions pròpies i alienes.' },
-  { nombre: 'Transformació Social', texto: 'Treballem per canvis profunds i sostenibles que millorin la qualitat de vida de les persones i les comunitats.' },
-  { nombre: 'Consciència', texto: 'Promovem l\'autoconeixement, la reflexió i la presa de decisions conscients per a una vida més plena.' },
+  { nombre: 'Compromís', texto: 'Quan detectem una dificultat, busquem solucions amb les persones a qui afecta.' },
+  { nombre: 'Creativitat', texto: 'Una tela, un dibuix o una paraula ens poden ajudar a explicar una història.' },
+  { nombre: 'Proximitat', texto: 'Ens prenem temps per escoltar abans de proposar una activitat.' },
+  { nombre: 'Sensibilitat', texto: 'Cada persona decideix què vol compartir amb el grup.' },
+  { nombre: 'Transformació Social', texto: 'Treballem perquè més persones puguin aprendre un ofici i participar en la vida del barri.' },
+  { nombre: 'Autonomia', texto: 'Animem cada participant a prendre les seves decisions i a provar pel seu compte el que ha après.' },
 ]
 
 export const equipo: typeof es.equipo = [
@@ -39,15 +39,15 @@ export const equipo: typeof es.equipo = [
 
 export const equipoPresentacion: typeof es.equipoPresentacion = {
   antetitulo: 'Equip i col·laboradors',
-  titulo: 'Un equip que acompanya des de l’experiència',
+  titulo: 'L’equip dels tallers',
   parrafos: [
-    'A Masara, professionals i col·laboradors dissenyem i implementem els projectes de la Fundació. Ens uneix una mirada que reconeix cada persona més enllà del seu origen o la seva trajectòria. Treballem des de l’escolta, el respecte per cada procés i la compassió en acció. Aportem experiència en educació, acompanyament psicosocial, creativitat i oficis, juntament amb anys de formació i creixement personal.',
-    'Tot l’equip incorpora a la seva feina «El fil que ens uneix», la metodologia de Masara. Combinem aprenentatge pràctic, creativitat i acompanyament per enfortir l’autonomia i crear vincles, adaptant cada proposta a les persones i a l’entitat amb què col·laborem.',
+    'A Masara hi treballem professionals de l’educació, el suport psicosocial, l’art i els oficis. Preparem les sessions amb qui coneix el grup i som al taller per resoldre dubtes i acompanyar cada participant.',
+    'Anomenem «El hilo que nos une» la nostra manera de treballar. Partim d’una tasca concreta, com ara fer una peça de roba. Mostrem com començar, deixem temps per practicar i adaptem el pas següent al que necessita cadascú.',
   ],
 }
 
 export const patronato: typeof es.patronato = {
-  texto: 'Òrgan de govern que vetlla pel compliment de la missió de la fundació',
+  texto: 'El patronat dirigeix la Fundació i vetlla perquè els recursos es destinin a complir la seva missió.',
   miembros: [
     { nombre: 'Magín Pont Clemente', cargo: 'President i fundador', foto: '/img/patronato/magin-pont.jpg' },
     { nombre: 'Sara Compte Durán', cargo: 'Secretària i fundadora', foto: '/img/patronato/sara-compte.jpg' },
@@ -59,9 +59,9 @@ export const patronato: typeof es.patronato = {
 
 export const transparencia: typeof es.transparencia = {
   antetitulo: 'El nostre compromís',
-  titulo: 'Transparència Total',
+  titulo: 'Com rendim comptes',
   texto:
-    'Creiem en la importància de la transparència. Compartim informació sobre les nostres operacions, impacte i gestió perquè puguis conèixer exactament com treballem i l\'impacte que generem.',
+    'Aquí pots consultar quins documents hi ha disponibles sobre les activitats, els comptes i com prenem decisions. Si necessites més informació, escriu-nos.',
   documentos: [
     { nombre: 'Informes Anuals', texto: 'Documents detallats sobre les nostres activitats, resultats i gestió financera.' },
     {

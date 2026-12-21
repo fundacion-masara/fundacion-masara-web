@@ -18,7 +18,7 @@ export const noticias: Noticia[] = [
     fecha: '2026-12-17',
     titulo: 'Costura, creativitat i benestar: 20 joves de la mà de Superacció',
     resumen:
-      'Cada dimarts, vint joves del projecte de Superacció que afronten situacions de vulnerabilitat es reuneixen a ESPAI amb tres acompanyants per aprendre costura, crear projectes tèxtils i compartir un procés d’aprenentatge en grup.',
+      'Cada dimarts, vint joves de Superacció es troben a ESPAI amb tres acompanyants per aprendre a cosir i crear les seves peces.',
     imagen: '/img/actualidad/costura-jovenes-superaccio.jpg',
     imagenAlt: 'Mans que tallen tela amb unes tisores durant una sessió de costura',
     publicada: true,
@@ -26,7 +26,7 @@ export const noticias: Noticia[] = [
     cuerpo: [
       p('Teles, fils, agulles i moltes idees es troben cada dimarts a ESPAI. Vint joves i tres acompanyants participen en sessions de costura en què elaboren petits projectes tèxtils i aprenen fent.'),
       p('Cada jove arriba amb el seu propi ritme, les seves preguntes i la seva manera de crear. L’equip acompanya el procés amb escolta i atenció a cada persona. La costura ofereix una oportunitat per practicar un ofici, expressar-se i guanyar confiança al costat del grup.'),
-      p('Aquesta col·laboració amb Superacció reflecteix com entenem l’aprenentatge a la Fundació Masara Karunâ: un espai compartit en què les capacitats de cada persona tenen lloc i el treball col·lectiu també construeix vincles.'),
+      p('En aquestes sessions amb Superacció, qui acaba d’aprendre un pas pot explicar-lo a la persona que té al costat. Així també s’aprèn a treballar en equip.'),
       p('La fotografia i les dades de les sessions procedeixen d’una publicació de Fundació Masara a Instagram del 23 de novembre de 2026.'),
     ],
   },
@@ -54,7 +54,7 @@ export const noticias: Noticia[] = [
     ],
     cuerpo: [
       { tipo: 'cita', texto: 'Què passa quan algú descobreix que pot aprendre alguna cosa que mai no s’havia imaginat?' },
-      p('Sovint, quan parlem d’inclusió social, ho fem des del que falta: formació, feina, xarxes de suport, oportunitats. I sí, tot això és necessari, però hi ha una altra manera d’abordar-ho, potser més incòmoda, perquè ens obliga a mirar d’una altra manera: la pregunta no és només què necessita aquesta persona, sinó què ja té i, sobretot, què pot arribar a construir si troba el context adequat.'),
+      p('Quan parlem d’inclusió solem començar pel que falta, com ara l’accés a la formació, a la feina o a una xarxa de suport. També val la pena preguntar què sap fer ja cadascú i què li agradaria aprendre.'),
       p('Aquesta va ser la pregunta que va moure un projecte de la Fundació Masara Karuna amb un grup de joves arribats de diferents països d’Àfrica. Dotze nois, quatre mesos i una màquina de cosir com a punt de partida. La iniciativa, creada originalment pel psicòleg Carlos Mogollón, no es va aplicar aquí de manera genèrica; la seva adaptació per a aquest grup concret va ser un treball conjunt entre ell i l’equip de la fundació, ajustant cada peça del procés a les realitats, edats i trajectòries dels participants.'),
       p('Perquè, encara que soni paradoxal, la costura no va ser només un ofici, va ser el vehicle; la destinació real era una altra: aprendre a aprendre, guanyar autonomia, construir vincles, recompondre l’autoestima i, de passada, obrir una porta cap al futur.'),
       h2('Començar des de zero (i el que això desperta)'),
@@ -76,7 +76,7 @@ export const noticias: Noticia[] = [
       h2('Més que un taller: un espai de transformació'),
       p('A la Fundació Masara Karuna ho abordem amb una metodologia concreta, sense espai per a la improvisació: el disseny, l’acompanyament professional i l’avaluació constant en formen part.'),
       p('Amb aquests principis, el projecte es va executar al 100%: 16 sessions, 42 hores d’acompanyament, una assistència mitjana del 69,1%. I, sobretot, un impacte que va transcendir allò tècnic.'),
-      p('Perquè no es tracta de dir que la creativitat ho cura tot; seria ingenu. L’exclusió social, els processos migratoris i la salut mental són problemes complexos, amb múltiples capes; però hi ha evidència sòlida, avalada per l’Organització Mundial de la Salut (OMS) després de revisar més de 3.000 estudis, que les activitats artístiques i creatives afavoreixen el benestar, l’expressió emocional i la interacció social, especialment en contextos de vulnerabilitat.'),
+      p('Una revisió de més de 3.000 estudis de l’Organització Mundial de la Salut recull com les activitats artístiques poden afavorir el benestar, l’expressió emocional i les relacions amb altres persones.'),
       p('Això sí, amb una condició: l’activitat no és la metodologia; el que marca la diferència és el rigor amb què es dissenya, s’aplica i s’avalua. Sense això, és un taller. Amb això, és una intervenció social.'),
       h2('Una jaqueta que explica una història'),
       p('En aquest projecte, la costura va ser el mitjà per treballar diverses dimensions alhora.'),
@@ -141,26 +141,26 @@ export const noticias: Noticia[] = [
     slug: 'arte-transformacion-social-bienestar-emocional',
     wixId: 'cedcabc1-49ee-436f-aa47-cbe39e613660',
     fecha: '2026-04-30',
-    titulo: 'Com l’art impulsa la transformació social i el benestar emocional',
+    titulo: 'Què compartim quan creem en grup',
     resumen:
-      'Explorem el poder de l’art com a eina per fomentar el canvi social, la inclusió i el desenvolupament comunitari en diversos contextos.',
+      'Com es converteix una idea individual en una obra de tot el grup?',
     imagen: '/img/actualidad/arte-transformacion-social.png',
     publicada: true,
     cuerpo: [
-      p('L’art, en les seves múltiples expressions, ha demostrat ser una poderosa eina per a la transformació social. Des de murals comunitaris que narren històries de resiliència fins a tallers de teatre que empoderen grups marginats, les pràctiques artístiques ofereixen espais segurs per a l’expressió, el diàleg i la construcció d’identitats col·lectives. Aquest article aprofundeix en com l’art pot catalitzar el canvi, promoure l’empatia i enfortir el teixit social, abordant temes com la justícia social, la igualtat i la sostenibilitat a través de la creativitat.'),
+      p('Imagina un mural al pati d’una escola. Abans de pintar cal decidir quina història s’explica, escoltar propostes i trobar un lloc per a cada dibuix. Qui prefereix no parlar davant la classe pot ensenyar un esbós. Qui gaudeix organitzant pot repartir tasques. Al final, cada participant pot assenyalar la seva part del mural i reconèixer què han fet els altres.'),
     ],
   },
   {
     slug: 'apoyo-emocional-jovenes-vulnerables',
     wixId: '2b711e19-f947-4e3b-9343-ea493e9c8e46',
     fecha: '2026-04-30',
-    titulo: 'La importància del suport emocional en joves en situació de vulnerabilitat',
+    titulo: 'Com escoltar un jove que necessita suport',
     resumen:
-      'Analitzem la importància del suport emocional i les estratègies efectives per acompanyar joves que afronten situacions de vulnerabilitat.',
+      'Una pregunta senzilla pot obrir una conversa. També importa saber quan cal donar temps.',
     imagen: '/img/actualidad/apoyo-emocional-jovenes.png',
     publicada: true,
     cuerpo: [
-      p('Els joves en situació de vulnerabilitat sovint afronten reptes significatius que afecten el seu benestar emocional i el seu desenvolupament. Aquest article subratlla la necessitat crítica de programes de suport emocional que els proporcionin eines per gestionar l’estrès, construir resiliència i desenvolupar habilitats socials. S’exploren diferents enfocaments, des de la teràpia individual i grupal fins a les mentories i les activitats recreatives, i es destaca com aquestes intervencions poden marcar una diferència substancial en la vida dels joves, ajudant-los a superar adversitats i a construir un futur més prometedor.'),
+      p('«Vols que t’escolti o prefereixes que pensem plegats què podem fer?» Preguntar abans de donar consells deixa espai perquè cada jove decideixi què necessita. De vegades és més fàcil parlar mentre es comparteix una tasca. Si avui no vol parlar, podem acordar un altre moment. Quan la situació requereix atenció especialitzada, podem ajudar-lo a buscar suport professional.'),
     ],
   },
   {
@@ -169,11 +169,11 @@ export const noticias: Noticia[] = [
     fecha: '2026-04-30',
     titulo: 'Com col·laborar amb una fundació social a Barcelona: guia pràctica',
     resumen:
-      'Guia pràctica per a particulars i empreses interessats a donar suport a causes socials a Barcelona mitjançant la col·laboració amb fundacions locals.',
+      'Què pots preguntar abans d’oferir el teu temps, aportar materials o donar suport a un projecte.',
     imagen: '/img/actualidad/colaborar-fundacion-barcelona.jpg',
     publicada: true,
     cuerpo: [
-      p('Barcelona és una ciutat vibrant amb una forta xarxa de fundacions socials que treballen incansablement per millorar la vida dels seus ciutadans. Si estàs buscant com contribuir, ja sigui com a voluntari, donant o mitjançant aliances corporatives, aquest article t’ofereix una guia completa. Detallem els passos per identificar la fundació adequada segons els teus interessos, les diferents formes de col·laboració (des de donacions econòmiques fins al voluntariat de competències) i els beneficis d’implicar-se en el teixit social de la ciutat. Descobreix com el teu suport pot generar un impacte positiu i durador en la comunitat barcelonina.'),
+      p('Comença preguntant què necessita l’entitat. Si vols fer voluntariat, explica quins dies tens lliures i quines tasques t’interessen. Si ofereixes materials, confirma abans de quin tipus i en quina quantitat els poden aprofitar. Si formes part d’una empresa o institució, pregunta pels objectius del projecte, el pressupost i com es compartiran els resultats. A Masara ens pots enviar la proposta des de la pàgina de participació.'),
     ],
   },
   {
@@ -182,11 +182,11 @@ export const noticias: Noticia[] = [
     fecha: '2026-04-30',
     titulo: 'Beneficis fiscals de donar a una fundació a Espanya',
     resumen:
-      'Informació clau sobre els avantatges fiscals per a particulars i empreses que fan donacions a fundacions i ONG a Espanya.',
+      'Què convé comprovar abans de demanar una deducció per la teva donació.',
     imagen: '/img/actualidad/beneficios-fiscales.jpg',
     publicada: true,
     cuerpo: [
-      p('Donar a una fundació no només és un acte de generositat, sinó que a Espanya també comporta importants beneficis fiscals, tant per a persones físiques com jurídiques. Aquest article desglossa la normativa vigent, explicant com les donacions es poden traduir en deduccions a l’IRPF (Impost sobre la Renda de les Persones Físiques) i a l’Impost de Societats. Es tracten els requisits per aplicar aquestes deduccions, els límits establerts i la documentació necessària per justificar les aportacions. Conèixer aquests incentius pot motivar més persones i empreses a donar suport a causes socials, maximitzant l’impacte de la seva contribució.'),
+      p('Abans de fer una aportació, pregunta a la fundació si pot emetre un certificat de donació i quines dades necessita. La deducció depèn dels requisits legals, de la teva situació fiscal i de si hi col·labores a títol personal o des d’una empresa. A la nostra pàgina de donacions pots fer un càlcul orientatiu. Per confirmar quin import et correspon, consulta el teu assessor fiscal.'),
     ],
   },
 

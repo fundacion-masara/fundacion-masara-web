@@ -1,14 +1,14 @@
 export const donaciones = {
   titulo: ['Crea oportunidades,', 'defiende la dignidad,', 'cambia vidas.'],
-  subtitulo: 'Tu ayuda no solo sostiene proyectos. Sostiene Vidas.',
+  subtitulo: 'Tu aportación ayuda a mantener los talleres de Masara. Puedes colaborar por Bizum desde la aplicación de tu banco.',
   imagen: '/img/donar/hero.jpg',
   bizum: {
     titulo: 'Colabora por Bizum',
-    texto: 'Envía tu aportación desde el móvil al número de Bizum de la Fundación.',
+    texto: 'Abre Bizum en la aplicación de tu banco e introduce el número de la Fundación.',
     qr: '/img/donar/qr-bizum.png',
-    ventajas: 'Realiza la operación desde tu aplicación bancaria y comprueba el destinatario antes de confirmar.',
+    ventajas: 'Comprueba que el importe sea correcto y que el destinatario sea la Fundación.',
     consejo:
-      'Si quieres justificante de tu donación, escribe a la Fundación después de enviarla.',
+      'Si necesitas un justificante, escríbenos después de enviar tu aportación.',
   },
   // Sin uso desde diciembre 2026: la Fundación solo recibe donaciones por Bizum.
   transferencia: {
@@ -19,7 +19,7 @@ export const donaciones = {
       'Contacta con la Fundación para identificar tu aportación y consultar cómo solicitar el justificante.',
   },
   fiscal: {
-    titulo: 'Donar tiene ventajas fiscales',
+    titulo: 'Qué puedes deducir',
     particulares: [
       'Desgravación del 80% de los primeros 250€ que aportes',
       'Desgravación del 40% a partir de este importe',
@@ -34,17 +34,17 @@ export const donaciones = {
   },
   faq: [
     {
-      pregunta: '¿Es seguro donar en línea?',
+      pregunta: '¿Dónde hago el pago?',
       respuesta:
-        'Esta web no procesa pagos ni solicita datos de tarjeta. Contacta con la Fundación para confirmar el destinatario y los datos antes de realizar una aportación desde tu banco.',
+        'El pago se hace en la aplicación de tu banco. En esta web nunca te pediremos los datos de tu tarjeta.',
     },
     {
-      pregunta: '¿Puedo cambiar mi donación mensual?',
-      respuesta: 'La web no dispone de cuenta de usuario ni gestiona cobros mensuales. Cada donación por Bizum se hace desde tu aplicación del banco.',
+      pregunta: '¿La aportación se repite cada mes?',
+      respuesta: 'No. Cada envío por Bizum es puntual. Tú decides si quieres volver a colaborar y cuándo.',
     },
     {
-      pregunta: '¿Recibiré un recibo?',
-      respuesta: 'Escribe a la Fundación para consultar cómo obtener el justificante y, si corresponde, el certificado fiscal. Esta web no los emite automáticamente.',
+      pregunta: '¿Cómo pido un justificante o un certificado fiscal?',
+      respuesta: 'Escríbenos y te indicaremos qué datos necesitamos para el justificante y si podemos emitir un certificado fiscal en tu caso.',
     },
     {
       pregunta: '¿Qué métodos de pago aceptan?',

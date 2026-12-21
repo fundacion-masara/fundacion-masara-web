@@ -5,9 +5,9 @@ export const inicio: typeof es.inicio = {
   hero: {
     // El titular largo se partió en dos: titular y frase (rediseño Hallmark, diciembre 2026).
     titulo: 'Eduquem, creem i acompanyem.',
-    frase: 'Per reduir desigualtats, fomentar l\'autonomia i teixir comunitat.',
+    frase: 'Als nostres tallers pots aprendre a cosir, crear amb altres persones o guanyar confiança a l’hora de fer servir el mòbil.',
     texto:
-      'Al costat de dones, nenes, nens, joves i persones grans que afronten desigualtats, impulsem oportunitats d\'aprenentatge, autonomia i participació comunitària.',
+      'Volem que tothom pugui aprendre coses noves, a qualsevol edat.',
     imagen: '/img/programas/escuela-oficios-taller.jpg',
     nota: 'Una sessió de la Escuela de Oficios Creativos',
     alt: 'Una educadora fa una sessió amb un grup de persones grans assegudes al voltant d\'una taula en forma de U',
@@ -18,66 +18,66 @@ export const inicio: typeof es.inicio = {
     // El rótulo escrito a mano de la Fundación (el texto de arriba es su versión para lectores de pantalla).
     rotulo: '/img/inicio/foto-quienes.png',
     parrafos: [
-      'Som una fundació social nascuda a Barcelona dedicada a impulsar processos de transformació social conscient. Treballem amb dones, infància i joves en situació de vulnerabilitat a través de programes que integren educació, creativitat i acompanyament terapèutic com a eines reals de canvi personal i comunitari.',
-      'Creiem que la dignitat humana es reforça quan les persones troben espais segurs per expressar-se, crear, aprendre i reconstruir el seu propi camí. Per això combinem el treball directe amb comunitats i la col·laboració amb entitats per generar un impacte profund, sostenible i humà.',
+      'Som una fundació social nascuda a Barcelona. Treballem amb escoles i entitats del barri per apropar la formació a qui té més dificultats per accedir-hi.',
+      'En un mateix taller, una persona pot estar fent la primera puntada i una altra ensenyant un truc que va aprendre a casa. Totes dues hi tenen molt a aportar.',
     ],
-    cita: 'Cuidar és la nostra manera de transformar',
+    cita: 'Aquí també aprenem de tu.',
   },
   modeloDual: {
-    titulo: 'Model Dual d\'Impacte',
-    subtitulo: 'Dues línies complementàries que maximitzen el nostre impacte transformador',
+    titulo: 'Com treballem',
+    subtitulo: 'Escoltem les persones que hi participaran i preparem cada taller amb les organitzacions que coneixen el grup.',
     lineas: [
       {
-        titulo: 'Col·laboració amb Entitats',
+        titulo: 'Amb ONG i institucions',
         parrafos: [
-          'Enfortim l\'ecosistema social mitjançant aliances estratègiques amb organitzacions, entitats i administracions.',
-          'Co-creem projectes propis o dissenyats a mida, desenvolupats des de la nostra metodologia pròpia i adaptats a cada context i comunitat.',
+          'Partim del que ja ha fet l’entitat i del que sap del grup.',
+          'Acordem plegats què aprendrem, com organitzarem les sessions i quins resultats revisarem.',
         ],
-        cita: 'En col·laborar conjuntament en projectes i metodologies, no només potenciem les capacitats internes de les organitzacions, sinó que amplifiquem l\'impacte positiu en les persones i comunitats a les quals serveixen.',
+        cita: 'Cada projecte comença amb una conversa.',
         puntos: [
-          'Aliances estratègiques amb entitats socials',
-          'Projectes propis i dissenyats a mida',
-          'Metodologia pròpia i treball col·laboratiu',
-          'Amplificació de l\'impacte comunitari',
+          'Coneixem el grup',
+          'Acordem objectius',
+          'Preparem les sessions',
+          'Revisem els resultats',
         ],
       },
       {
-        titulo: 'Treball amb la Comunitat',
+        titulo: 'Als tallers',
         parrafos: [
-          'Desenvolupem projectes d\'intervenció directa en totes les etapes vitals: infància, joventut, adultesa i maduresa. Amb un focus especial en dones en situació de vulnerabilitat.',
+          'Als tallers hi ha persones de diferents edats i experiències. Adaptem les activitats perquè cadascú pugui seguir-les al seu ritme.',
         ],
-        cita: 'Els nostres programes integren educació, creativitat, art i acompanyament emocional per fomentar la consciència individual i col·lectiva, el desenvolupament personal i la transformació social.',
+        cita: 'Compartir el que saps és una altra manera d’aprendre.',
         puntos: [
-          'Intervenció en totes les etapes vitals',
-          'Focus especial en dones vulnerables',
-          'Processos artístics i educació emocional',
-          'Desenvolupament personal i comunitari',
+          'Partim del que ja saps',
+          'Practiquem pas a pas',
+          'Resolem dubtes en grup',
+          'Respectem el teu ritme',
         ],
       },
     ],
   },
   innovacion: {
-    titulo: 'Innovació social a través de l\'art i la consciència',
+    titulo: 'Què fem als tallers',
     texto:
-      'Som una entitat referent en innovació social i educativa que impulsa processos d\'inclusió, benestar i empoderament a través de processos artístics, creativitat i educació emocional.',
+      'De vegades comencem amb un retall de roba. D’altres, amb una pregunta sobre com protegir les dades del mòbil. El que aprenem en grup també ens serveix fora de l’aula.',
     ejes: [
-      { nombre: 'Art', texto: 'Eina de transformació social', foto: '/img/programas/crear-para-sanar.png', encuadre: '45% 60%', alt: 'Una persona escriu en un quadern durant un taller' },
-      { nombre: 'Consciència', texto: 'Consciència individual i col·lectiva', foto: '/img/programas/territorio-creativo.png', encuadre: '45% 50%', alt: 'Una mà recolzada a l’espatlla d’una altra persona, en gest de suport' },
-      { nombre: 'Regeneració', texto: 'Economia regenerativa i activisme conscient', foto: '/img/programas/masara-lab.png', encuadre: '20% 100%', alt: 'Un grup de persones grans assegudes al voltant d’una taula mira una pantalla' },
+      { nombre: 'Art', texto: 'Expressar una idea amb imatges i materials', foto: '/img/programas/crear-para-sanar.png', encuadre: '45% 60%', alt: 'Una persona escriu en un quadern durant un taller' },
+      { nombre: 'Suport mutu', texto: 'Demanar ajuda i compartir el que saps', foto: '/img/programas/territorio-creativo.png', encuadre: '45% 50%', alt: 'Una mà recolzada a l’espatlla d’una altra persona, en gest de suport' },
+      { nombre: 'Tecnologia', texto: 'Fer servir el mòbil amb seguretat', foto: '/img/programas/masara-lab.png', encuadre: '20% 100%', alt: 'Un grup de persones grans assegudes al voltant d’una taula mira una pantalla' },
     ],
   },
   seParte: {
-    titulo: 'Sigues part del canvi',
-    subtitulo: 'Descobreix com pots sumar-te a la nostra causa i forma part de la nostra comunitat.',
+    titulo: 'Com hi vols participar?',
+    subtitulo: 'Pots fer voluntariat o proposar una activitat des de la teva organització.',
     opciones: [
-      { titulo: 'Entitat', texto: 'Col·labora amb nosaltres des de la teva organització social o cultural.', href: '/colabora#entidad' },
-      { titulo: 'Empresa', texto: 'Responsabilitat social corporativa amb impacte real i mesurable.', href: '/colabora#empresas' },
-      { titulo: 'Centre educatiu', texto: 'Programes educatius transformadors per a la teva escola o institut.', href: '/colabora#centro-educativo' },
-      { titulo: 'Voluntariat', texto: 'Aporta el teu temps, talent i cor a la nostra comunitat.', href: '/colabora#voluntariado' },
+      { titulo: 'Entitat', texto: 'Explica’ns què necessita el grup amb qui treballes.', href: '/colabora#entidad' },
+      { titulo: 'Empresa', texto: 'Patrocina un projecte o aporta materials per als tallers.', href: '/colabora#empresas' },
+      { titulo: 'Centre educatiu', texto: 'Prepara amb nosaltres una activitat per a la teva classe.', href: '/colabora#centro-educativo' },
+      { titulo: 'Voluntariat', texto: 'Comparteix el que saps o ajuda a preparar una activitat.', href: '/colabora#voluntariado' },
     ],
   },
   apoya: {
-    titulo: 'Uneix-te a la nostra missió',
-    subtitulo: 'La teva donació és un acte d\'amor que transforma vides.',
+    titulo: 'Dona suport als tallers',
+    subtitulo: 'La teva aportació ens ajuda a donar continuïtat als projectes.',
   },
 }

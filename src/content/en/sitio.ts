@@ -6,9 +6,9 @@ import type * as es from '../sitio'
 export type { EnlaceNav } from '../sitio'
 
 export const textosSitio: { lema: string; descripcion: string; ubicacion: string } = {
-  lema: 'Conscious social transformation',
+  lema: 'Learning together at every age.',
   descripcion:
-    'A Barcelona-based social foundation transforming lives through art, education and emotional support for women, children and young people in vulnerable situations.',
+    'Masara works with schools, charities and public institutions in Barcelona and Girona to run workshops in sewing, art and digital skills.',
   ubicacion: 'Barcelona, Catalonia',
 }
 
