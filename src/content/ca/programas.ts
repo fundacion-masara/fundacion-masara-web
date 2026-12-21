@@ -38,8 +38,8 @@ const todosLosProgramas: Programa[] = [
     etiquetas: 'Inclusió · Autoestima · Oportunitats sociolaborals',
     resumen:
       "A l’Escola pots aprendre costura, tècniques tèxtils, artesania i fusteria creativa. Volem afavorir la inclusió, l’autoestima i les oportunitats laborals. Del programa principal, Tejiendo Futuros, van néixer Tejiendo Lazos, Costura Terapéutica, Chaqueta Trofeo i Formación en Costura.",
-    imagen: '/img/programas/escuela-oficios-taller.jpg',
-    imagenAlt: 'Participants asseguts al voltant de taules durant una sessió formativa amb una ponent i una pantalla.',
+    imagen: '/img/programas/costura-retales.webp',
+    imagenAlt: 'Una mà guia dos retalls, un de vermell i un de flors, sota l’agulla de la màquina de cosir.',
     detalle:
       "A l’Escuela de Oficios Creativos pots aprendre a fer anar una màquina de cosir, interpretar un patró i confeccionar una peça de roba. L’equip combina la formació tècnica amb l’acompanyament emocional. Hi ha espai per provar les teves idees i aprendre amb altres persones.",
     imagenDetalle: '/img/programas/detalle-escuela-oficios.jpg',
