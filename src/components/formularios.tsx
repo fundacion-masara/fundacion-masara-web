@@ -1,7 +1,7 @@
 'use client'
 
 import Link from '@/components/enlace'
-import { useActionState } from 'react'
+import { useActionState, useEffect, useRef } from 'react'
 import { CheckCircle2, Loader2 } from 'lucide-react'
 import {
   enviarContacto,
@@ -103,8 +103,11 @@ function Resultado({ estado }: { estado: EstadoFormulario }) {
 
 function Hecho({ mensaje }: { mensaje: string }) {
   const traducir = useRespuesta()
+  const aviso = useRef<HTMLDivElement>(null)
+  // Al enviar, el formulario desaparece y la página se encoge: sin esto el aviso queda fuera de la pantalla.
+  useEffect(() => aviso.current?.scrollIntoView({ block: 'center', behavior: 'instant' }), [])
   return (
-    <div role="status" className="flex flex-col items-start gap-md border-l-4 border-verde py-md pl-lg">
+    <div ref={aviso} role="status" className="flex flex-col items-start gap-md border-l-4 border-verde py-md pl-lg">
       <CheckCircle2 className="size-8 text-verde-oscuro" aria-hidden="true" />
       <p className="text-lg text-ink">{traducir(mensaje)}</p>
     </div>
