@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { encuadrePortada } from '@/content/noticias'
 import Image from 'next/image'
 import Link from '@/components/enlace'
+import { TituloVivo } from '@/components/titulo-vivo'
 import { CabeceraPagina } from '@/components/cabecera-pagina'
 import { Colaboradores } from '@/components/colaboradores'
 import { GaleriaCosida } from '@/components/galeria-cosida'
@@ -53,7 +54,7 @@ export default async function Actualidad(props: PageProps<'/[lang]/actualidad'>)
                   <time dateTime={principal.fecha} className="text-sm text-muted">
                     {formatearFecha(principal.fecha)}
                   </time>
-                  <h2 className="mt-sm group-hover:text-accent">{principal.titulo}</h2>
+                  <h2 className="mt-sm"><TituloVivo texto={principal.titulo} /></h2>
                   <p className="mt-md max-w-[52ch] text-ink-2">{principal.resumen}</p>
                   <span className="mt-lg inline-block text-sm font-semibold text-accent underline underline-offset-4">{t.leerMas}</span>
                 </div>

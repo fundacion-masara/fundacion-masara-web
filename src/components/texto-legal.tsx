@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { TituloVivo } from '@/components/titulo-vivo'
 
 /** Maqueta común de las páginas legales: columna estrecha y tipografía de lectura. */
 /** En catalán y en inglés, el texto legal se muestra en castellano con este aviso hasta tener una traducción revisada. */
@@ -6,7 +7,7 @@ export function TextoLegal({ titulo, children, lang = 'es' }: { titulo: string; 
   return (
     <section className="w-full py-2xl lg:py-3xl">
       <div className="container">
-        <h1 className="text-display-s">{titulo}</h1>
+        <h1 className="text-display-s"><TituloVivo texto={titulo} /></h1>
         {lang !== 'es' && (
           <p className="mt-lg max-w-[42rem] border-l-4 border-groc pl-md text-ink">
             {lang === 'ca' ? 'Aquest text legal només està disponible en castellà.' : 'This legal text is only available in Spanish.'}

@@ -35,7 +35,7 @@ const enlace =
 function Contenido({ bloque }: { bloque: Bloque }) {
   switch (bloque.tipo) {
     case 'h2':
-      return <h2 className="mt-2xl text-3xl">{bloque.texto}</h2>
+      return <h2 className="mt-2xl text-3xl"><TituloVivo texto={bloque.texto} /></h2>
     case 'cita':
       return (
         <blockquote className="my-xl border-l-4 border-terracota pl-lg">
@@ -75,7 +75,7 @@ export default async function Noticia(props: PageProps<'/[lang]/actualidad/[slug
             <time dateTime={n.fecha} className="text-sm text-muted">
               {formatearFecha(n.fecha)}
             </time>
-            <h1 className="mt-sm text-display-s">{n.titulo}</h1>
+            <h1 className="mt-sm text-display-s"><TituloVivo texto={n.titulo} /></h1>
             <p className="lead mt-lg text-ink-2">{n.resumen}</p>
           </header>
           {n.galeria ? (

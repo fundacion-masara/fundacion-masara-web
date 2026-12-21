@@ -70,7 +70,7 @@ export default async function Inicio(props: PageProps<'/[lang]'>) {
           ) : (
             <h2 className="max-w-none">
               <span className="sr-only">{quienes.titulo}</span>
-              <Image src={quienes.rotulo} alt="" width={2240} height={226} sizes="(min-width: 1440px) 1312px, 100vw" className="h-auto w-full" />
+              <span aria-hidden="true" className="rotulo-dibujado" style={{ '--dibujo': `url(${quienes.rotulo})` } as CSSProperties} />
             </h2>
           )}
         </div>
