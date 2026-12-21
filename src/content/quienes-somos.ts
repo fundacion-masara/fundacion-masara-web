@@ -34,6 +34,15 @@ export const equipo = [
   { nombre: 'Tatiana González Martínez', cargo: 'Socióloga y formadora en perspectiva de género y liderazgo femenino', foto: '/img/equipo/tatiana-gonzalez-martinez.webp' },
 ]
 
+export const equipoPresentacion = {
+  antetitulo: 'Equipo y colaboradores',
+  titulo: 'Un equipo que acompaña desde la experiencia',
+  parrafos: [
+    'En Masara, profesionales y colaboradores diseñamos e implementamos los proyectos de la Fundación. Nos une una mirada que reconoce a cada persona más allá de su origen o trayectoria. Trabajamos desde la escucha, el respeto a cada proceso y la compasión en acción. Aportamos experiencia en educación, acompañamiento psicosocial, creatividad y oficios, junto con años de formación y crecimiento personal.',
+    'Todo el equipo incorpora a su trabajo «El hilo que nos une», la metodología de Masara. Combinamos aprendizaje práctico, creatividad y acompañamiento para fortalecer la autonomía y crear vínculos, adaptando cada propuesta a las personas y a la entidad con la que colaboramos.',
+  ],
+}
+
 export const patronato = {
   texto: 'Órgano de gobierno que vela por el cumplimiento de la misión de la fundación',
   miembros: [

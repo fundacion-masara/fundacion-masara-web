@@ -25,7 +25,7 @@ const sinFundir = ['Alba del Cid Sainz', 'Lourdes Soriano Samper']
 
 export default async function QuienesSomos(props: PageProps<'/[lang]/quienes-somos'>) {
   const lang = await idiomaDe(props.params)
-  const { equipo, patronato, quienesSomos, transparencia, valores } = elegir(lang, { es, ca, en })
+  const { equipo, equipoPresentacion, patronato, quienesSomos, transparencia, valores } = elegir(lang, { es, ca, en })
   const t = textos(lang).quienes
   // El texto de presentación partido en sus tres frases: qué hacemos, con quién, en qué creemos.
   const frases = quienesSomos.texto.split(/(?<=\.)\s+/)
@@ -78,10 +78,20 @@ export default async function QuienesSomos(props: PageProps<'/[lang]/quienes-som
         </div>
       </section>
 
-      {/* Equipo: retratos limpios, nombre y cargo debajo */}
+      {/* Equipo: cómo trabaja (título a un lado, texto al otro) y retratos limpios, nombre y cargo debajo */}
       <section id="equipo" className="w-full py-section-gap">
         <div className="container">
-          <h2><TituloVivo texto={t.equipo} /></h2>
+          <div className="grid gap-lg lg:grid-cols-12 lg:gap-2xl">
+            <div className="lg:col-span-5">
+              <p className="mb-sm font-subtitulo text-lg font-bold text-accent">{equipoPresentacion.antetitulo}</p>
+              <h2><TituloVivo texto={equipoPresentacion.titulo} /></h2>
+            </div>
+            <div className="grid content-start gap-md text-ink-2 lg:col-span-7">
+              {equipoPresentacion.parrafos.map((p) => (
+                <p key={p.slice(0, 30)}><TextoVivo texto={p} /></p>
+              ))}
+            </div>
+          </div>
           <ul className="mt-2xl grid grid-cols-2 gap-x-lg gap-y-xl md:grid-cols-3 lg:grid-cols-4">
             {equipo.map((p, i) => (
               <Revelar as="li" key={p.nombre} retraso={(i % 4) * 60}>

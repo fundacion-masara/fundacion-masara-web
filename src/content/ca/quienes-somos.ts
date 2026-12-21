@@ -37,6 +37,15 @@ export const equipo: typeof es.equipo = [
   { nombre: 'Tatiana González Martínez', cargo: 'Sociòloga i formadora en perspectiva de gènere i lideratge femení', foto: '/img/equipo/tatiana-gonzalez-martinez.webp' },
 ]
 
+export const equipoPresentacion: typeof es.equipoPresentacion = {
+  antetitulo: 'Equip i col·laboradors',
+  titulo: 'Un equip que acompanya des de l’experiència',
+  parrafos: [
+    'A Masara, professionals i col·laboradors dissenyem i implementem els projectes de la Fundació. Ens uneix una mirada que reconeix cada persona més enllà del seu origen o la seva trajectòria. Treballem des de l’escolta, el respecte per cada procés i la compassió en acció. Aportem experiència en educació, acompanyament psicosocial, creativitat i oficis, juntament amb anys de formació i creixement personal.',
+    'Tot l’equip incorpora a la seva feina «El fil que ens uneix», la metodologia de Masara. Combinem aprenentatge pràctic, creativitat i acompanyament per enfortir l’autonomia i crear vincles, adaptant cada proposta a les persones i a l’entitat amb què col·laborem.',
+  ],
+}
+
 export const patronato: typeof es.patronato = {
   texto: 'Òrgan de govern que vetlla pel compliment de la missió de la fundació',
   miembros: [
