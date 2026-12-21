@@ -74,7 +74,7 @@ export const inicio = {
     ],
   },
   apoya: {
-    titulo: 'Apoya nuestra misión',
+    titulo: 'Únete a nuestra misión',
     subtitulo: 'Tu donación es un acto de amor que transforma vidas.',
   },
 }

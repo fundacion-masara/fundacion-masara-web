@@ -204,7 +204,7 @@ export default async function Inicio(props: PageProps<'/[lang]'>) {
       {/* Apoya nuestra misión: sobre la acuarela de la marca, el número de Bizum cosido como una etiqueta */}
       <section
         className="acuarela w-full py-section-gap"
-        style={{ '--acuarela': 'url(/img/acuarelas/hilo-cruces.webp)', '--acuarela-op': 0.85 } as CSSProperties}
+        style={{ '--acuarela': 'url(/img/acuarelas/hilo.webp)', '--acuarela-op': 0.85 } as CSSProperties}
       >
         <div className="container grid items-center gap-2xl lg:grid-cols-12">
           <div className="flex flex-col gap-md lg:col-span-6">

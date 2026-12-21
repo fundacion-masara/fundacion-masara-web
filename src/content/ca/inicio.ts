@@ -77,7 +77,7 @@ export const inicio: typeof es.inicio = {
     ],
   },
   apoya: {
-    titulo: 'Dona suport a la nostra missió',
+    titulo: 'Uneix-te a la nostra missió',
     subtitulo: 'La teva donació és un acte d\'amor que transforma vides.',
   },
 }
