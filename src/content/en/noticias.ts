@@ -15,7 +15,7 @@ export const noticias: Noticia[] = [
     fecha: '2026-12-17',
     titulo: 'Sewing, creativity and wellbeing: 20 young people hand in hand with Superacció',
     resumen:
-      'Every Tuesday, twenty young people from Superacció’s project who are facing vulnerable situations meet at ESPAI with three mentors to learn to sew, create textile projects and share a group learning experience.',
+      'Every Tuesday, twenty young people from Superacció meet at ESPAI with three group leaders to learn to sew and make their own pieces.',
     imagen: '/img/actualidad/costura-jovenes-superaccio.jpg',
     imagenAlt: 'Hands cutting fabric with scissors during a sewing session',
     publicada: true,
@@ -23,7 +23,7 @@ export const noticias: Noticia[] = [
     cuerpo: [
       p('Fabrics, threads, needles and plenty of ideas come together every Tuesday at ESPAI. Twenty young people and three mentors take part in sewing sessions where they make small textile projects and learn by doing.'),
       p('Each young person arrives with their own pace, their own questions and their own way of creating. The team supports the process by listening and paying attention to each person. Sewing offers a chance to practise a craft, express themselves and gain confidence as part of the group.'),
-      p('This partnership with Superacció reflects how we understand learning at the Masara Karunâ Foundation: a shared space where each person’s abilities have a place and where working together also builds bonds.'),
+      p('In these sessions with Superacció, anyone who has just learnt a step can show it to the person beside them. It is also a way to practise teamwork.'),
       p('The photograph and the session details come from a Masara Foundation Instagram post of 23 November 2026.'),
     ],
   },
@@ -51,7 +51,7 @@ export const noticias: Noticia[] = [
     ],
     cuerpo: [
       { tipo: 'cita', texto: 'What happens when someone discovers they can learn something they never imagined?' },
-      p('When we talk about social inclusion, we often start from what is missing: training, work, support networks, opportunities. And yes, all of that is necessary. But there is another way to approach it, perhaps a more uncomfortable one, because it forces us to look differently. The question is not only what this person needs, but what they already have and, above all, what they could build if they found the right setting.'),
+      p('When we talk about inclusion, we often start with gaps in access to education, work or support. It is also worth asking what each person already knows and what they would like to learn.'),
       p('That was the question behind a Masara Karuna Foundation project with a group of young men from different African countries. Twelve boys, four months and a sewing machine as a starting point. The initiative, originally created by psychologist Carlos Mogollón, was not applied here in a generic way. He and the foundation’s team worked together to adapt it to this particular group, adjusting every part of the process to the participants’ circumstances, ages and life paths.'),
       p('Because, paradoxical as it may sound, sewing was not just a trade. It was the vehicle. The real destination was another: learning to learn, gaining independence, building bonds, rebuilding self-esteem and, along the way, opening a door to the future.'),
       h2('Starting from scratch (and what that awakens)'),
@@ -73,7 +73,7 @@ export const noticias: Noticia[] = [
       h2('More than a workshop: a space for transformation'),
       p('At the Masara Karuna Foundation we approach this with a specific methodology that leaves no room for improvisation: design, professional support and constant evaluation are all part of the process.'),
       p('On that basis, the project was completed in full: 16 sessions, 42 hours of support and an average attendance of 69.1%. And, above all, an impact that went beyond the technical.'),
-      p('This is not about saying that creativity cures everything; that would be naive. Social exclusion, migration and mental health are complex problems with many layers. But there is solid evidence, endorsed by the World Health Organization (WHO) after reviewing more than 3,000 studies, that artistic and creative activities support wellbeing, emotional expression and social interaction, especially in vulnerable contexts.'),
+      p('A World Health Organization review of more than 3,000 studies describes how arts activities can support wellbeing, emotional expression and social connections.'),
       p('On one condition, though: the activity is not the methodology. What makes the difference is the rigour with which it is designed, applied and evaluated. Without that, it is a workshop. With it, it is a social intervention.'),
       h2('A jacket that tells a story'),
       p('In this project, sewing was the means of working on several dimensions at once.'),
@@ -138,26 +138,26 @@ export const noticias: Noticia[] = [
     slug: 'arte-transformacion-social-bienestar-emocional',
     wixId: 'cedcabc1-49ee-436f-aa47-cbe39e613660',
     fecha: '2026-04-30',
-    titulo: 'How art drives social transformation and emotional wellbeing',
+    titulo: 'What we share when we make art together',
     resumen:
-      'We explore the power of art as a tool to foster social change, inclusion and community development in different contexts.',
+      'How does one person’s idea become a piece of art made by a whole group?',
     imagen: '/img/actualidad/arte-transformacion-social.png',
     publicada: true,
     cuerpo: [
-      p('Art, in its many forms, has proved to be a powerful tool for social transformation. From community murals that tell stories of resilience to theatre workshops that empower marginalised groups, artistic practices offer safe spaces for expression, dialogue and the building of collective identities. This article looks at how art can spark change, promote empathy and strengthen the social fabric, addressing issues such as social justice, equality and sustainability through creativity.'),
+      p('Imagine a mural in a school playground. Before painting, the class chooses a story, listens to ideas and finds a place for each drawing. Someone who would rather not speak in front of the class can show a sketch. Someone who enjoys organising can share out tasks. Once the mural is finished, everyone can point to their contribution and recognise what others did.'),
     ],
   },
   {
     slug: 'apoyo-emocional-jovenes-vulnerables',
     wixId: '2b711e19-f947-4e3b-9343-ea493e9c8e46',
     fecha: '2026-04-30',
-    titulo: 'The importance of emotional support for young people in vulnerable situations',
+    titulo: 'Listening to a young person who needs support',
     resumen:
-      'We look at the importance of emotional support and at effective ways to accompany young people facing vulnerable situations.',
+      'A simple question can start a conversation. Knowing when to give someone time matters too.',
     imagen: '/img/actualidad/apoyo-emocional-jovenes.png',
     publicada: true,
     cuerpo: [
-      p('Young people in vulnerable situations often face significant challenges that affect their emotional wellbeing and development. This article highlights the critical need for emotional support programmes that give them tools to manage stress, build resilience and develop social skills. It explores different approaches, from individual and group therapy to mentoring and recreational activities, and shows how these interventions can make a substantial difference in young people’s lives, helping them overcome adversity and build a more promising future.'),
+      p('“Would you like me to listen or shall we think about what to do together?” Asking before offering advice gives young people room to decide what they need. Talking can feel easier while working on a shared task. If today is not the right time, agree on another moment. When specialist care is needed, we can help them find professional support.'),
     ],
   },
   {
@@ -166,11 +166,11 @@ export const noticias: Noticia[] = [
     fecha: '2026-04-30',
     titulo: 'How to support a social foundation in Barcelona: a practical guide',
     resumen:
-      'A practical guide for individuals and companies interested in supporting social causes in Barcelona by working with local foundations.',
+      'What to ask before giving your time, providing materials or supporting a project.',
     imagen: '/img/actualidad/colaborar-fundacion-barcelona.jpg',
     publicada: true,
     cuerpo: [
-      p('Barcelona is a vibrant city with a strong network of social foundations working tirelessly to improve the lives of its citizens. If you are looking for a way to contribute, whether as a volunteer, a donor or through corporate partnerships, this article offers a complete guide. We set out the steps to find the right foundation for your interests, the different ways to get involved (from financial donations to skills-based volunteering) and the benefits of becoming part of the city’s social fabric. Find out how your support can have a positive, lasting impact on the Barcelona community.'),
+      p('Start by asking what the organisation needs. For volunteering, explain when you are free and which tasks interest you. Before offering supplies, check what kind and how much the team can use. If you represent a business or institution, ask about goals, the budget and how results will be shared. At Masara you can send us your idea through the Get Involved page.'),
     ],
   },
   {
@@ -179,11 +179,11 @@ export const noticias: Noticia[] = [
     fecha: '2026-04-30',
     titulo: 'Tax benefits of donating to a foundation in Spain',
     resumen:
-      'Key information on the tax advantages for individuals and companies that donate to foundations and NGOs in Spain.',
+      'What to check before claiming tax relief on a donation in Spain.',
     imagen: '/img/actualidad/beneficios-fiscales.jpg',
     publicada: true,
     cuerpo: [
-      p('Donating to a foundation is not only an act of generosity; in Spain it also brings significant tax benefits for both individuals and companies. This article breaks down the current rules, explaining how donations can translate into deductions in personal income tax (IRPF) and corporate income tax (Impuesto de Sociedades). It covers the requirements for applying these deductions, the established limits and the documents needed to justify contributions. Knowing about these incentives can encourage more individuals and companies to support social causes, maximising the impact of their contribution.'),
+      p('Before giving, ask whether the foundation can issue a donation certificate and what information it needs. Tax relief depends on legal requirements, your tax situation and whether you donate as an individual or a company. The calculator on our donations page gives an estimate. Ask a tax adviser to confirm what you can claim.'),
     ],
   },
 ]

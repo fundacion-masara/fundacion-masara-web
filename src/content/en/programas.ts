@@ -6,25 +6,25 @@ export type { Programa } from '../programas'
 
 export const introProgramas: typeof es.introProgramas = {
   titulo: 'Programmes',
-  subtitulo: 'We transform lives through creativity, human connection and social action.',
+  subtitulo: 'Interested in a workshop? Explore our programmes and contact us to find out where they run and how to join.',
   tituloDetalle: 'Masara Foundation Programmes',
-  subtituloDetalle: 'Where creativity, crafts and social action bring about real transformation',
+  subtituloDetalle: 'How we plan activities with each group and partner.',
   parrafos: [
-    'The Masara Foundation runs social, educational and creative programmes for people and groups in vulnerable situations, bringing together technical training, psychosocial support, creativity and community development.',
-    'We believe crafts are not just techniques, but paths to independence, dignity and personal transformation. Art is not a luxury, it is a necessity. Education is the path to freedom. Community is at the heart of all real change.',
-    'At the Masara Foundation we combine rigorous technical training with creative processes, emotional support and community development. Every workshop, every project and every gathering is a space where hands create, the heart heals and the community grows stronger.',
+    'A school may want to help classmates get along. A community group might need help teaching people to use a phone. We start by asking what the group wants to achieve.',
+    'It is easier to learn when we feel at ease. There is time for questions. We can make mistakes and try again. Everyone has something to teach.',
+    'We agree on goals with our partner. During the sessions we see what works and adjust the activities. Each group sets its own pace.',
   ],
   pilaresTitulo: 'Our programmes rest on four fundamental pillars:',
   pilares: [
-    { nombre: 'Applied Creativity', texto: 'Creativity as a tool for social and personal transformation' },
-    { nombre: 'Sustainability', texto: 'Projects that create lasting impact and real transformation' },
-    { nombre: 'Community', texto: 'The power of human connection and mutual support' },
-    { nombre: 'Holistic Wellbeing', texto: 'Technical, emotional and social learning combined' },
+    { nombre: 'Creativity', texto: 'Try different ways of tackling a task' },
+    { nombre: 'Sustainability', texto: 'Make good use of materials and find ways to reuse them' },
+    { nombre: 'Community', texto: 'Share skills and ask for help' },
+    { nombre: 'Wellbeing', texto: 'Have a say and feel heard' },
   ],
   crecimiento: {
-    titulo: 'We are constantly growing',
+    titulo: 'Have an idea?',
     texto:
-      'We will soon be expanding our range of programmes. If you have a proposal or would like to co-create with us, we would love to hear from you. We believe in the power of collaboration and co-creation to achieve real social impact.',
+      'Looking for a workshop for your group? Tell us where you are, who would take part and what you would like to learn. We can then explore how to organise it together.',
   },
 }
 
@@ -34,31 +34,31 @@ const todosLosProgramas: Programa[] = [
     noticia: 'cuando-un-hombre-cose',
     numero: '01',
     nombre: 'Escuela de Oficios Creativos',
-    etiquetas: 'Inclusion · Self-esteem · Job opportunities',
+    etiquetas: 'Sewing · Crafts · Job skills',
     resumen:
-      'Our School of Creative Crafts: sewing, textiles, handicrafts and creative woodwork as tools for inclusion, self-esteem and job opportunities. The main programme is Tejiendo Futuros (Weaving Futures), which has given rise to other projects: Tejiendo Lazos, Costura Terapéutica, Chaqueta Trofeo and Formación en Costura.',
+      'Learn to work with fabric, wood and other materials. Our group workshops cover sewing, crafts and creative woodworking.',
     imagen: '/img/programas/escuela-oficios-taller.jpg',
     imagenAlt: 'Participants seated around tables during a training session with a speaker and a screen.',
     detalle:
-      'The Escuela de Oficios Creativos is the heart of our training offer. We believe crafts are not just techniques, but paths to independence, dignity and personal transformation. We combine rigorous technical training with creative processes, emotional support and community development. Every workshop is a space where hands create, the heart heals and the community grows stronger.',
+      'Making a garment means choosing fabric, measuring, cutting and sewing. At each step there is time to practise and ask questions. These skills can also help people who want to train further or look for work in textiles.',
     imagenDetalle: '/img/programas/detalle-escuela-oficios.jpg',
     puntos: [
-      'Rigorous technical training',
-      'Transformative creative processes',
+      'Using tools',
+      'Design and sewing',
       'Emotional support',
-      'Community development',
-      'Sustainability and wellbeing',
-      'Real social inclusion',
+      'Teamwork',
+      'Reusing materials',
+      'Working independently',
     ],
     insignia: {
       nombre: 'Tejiendo Futuros',
       texto:
-        'Tejiendo Futuros (Weaving Futures) is the flagship programme of the Escuela de Oficios Creativos. Through sewing, textiles and crafts, we bring about deep personal and community transformation.',
+        'Tejiendo Futuros brings together the school’s sewing and craft projects. Each group works towards a different goal.',
       derivados: [
-        { nombre: 'Tejiendo Lazos', texto: 'A community programme where sewing is the thread that joins stories, people and hopes.' },
-        { nombre: 'Costura Terapéutica', texto: 'Therapeutic creative processes in which the needle becomes a tool for emotional healing.' },
-        { nombre: 'Chaqueta Trofeo', texto: 'A project that recognises and celebrates personal achievements through unique, meaningful garments.' },
-        { nombre: 'Formación en Costura', texto: 'Comprehensive technical training in sewing, design and textile production for independence at work.' },
+        { nombre: 'Tejiendo Lazos', texto: 'Participants get to know one another as they sew and share techniques and stories.' },
+        { nombre: 'Costura Terapéutica', texto: 'Sewing gives people time to focus, express feelings and share experiences at their own pace.' },
+        { nombre: 'Chaqueta Trofeo', texto: 'Each participant makes a garment to mark a personal achievement.' },
+        { nombre: 'Formación en Costura', texto: 'Practical training in sewing, design and garment making for people interested in working in textiles.' },
       ],
     },
   },
@@ -68,10 +68,10 @@ const todosLosProgramas: Programa[] = [
     nombre: 'Aula Masara',
     etiquetas: 'Education · Training · Personal development',
     resumen:
-      'We design and run training programmes for children, young people, adults and older people. We adapt each proposal to the organisation’s goals and to the group taking part.',
+      'We run courses for all ages. We choose topics with each partner, from staying safe online to looking for work.',
     imagen: '/img/programas/aula-masara.jpg',
     detalle:
-      'We design and run training programmes for children, young people, adults and older people. Each proposal is adapted to the group and to the organisation’s goals: we plan the learning path, coordinate the team, deliver the sessions and evaluate the results and impact. We usually work on one- or two-year programmes. We combine hands-on learning, participatory methods and attention to different paces to strengthen skills, independence and wellbeing. The organisations we work with include LaFACT (Zona60) and Unió Segona Oportunitat.',
+      'Courses usually last one or two years. We agree on goals with our partner, run the sessions and review the results. At LaFACT (Zona60), for example, older adults practise using technology safely. We also work with Unió Segones Oportunitats.',
     imagenDetalle: '/img/programas/detalle-aula-masara.jpg',
     puntos: [
       'Digital skills',
@@ -91,7 +91,7 @@ const todosLosProgramas: Programa[] = [
       'A mentoring network in which volunteers, professionals, companies and the community support people in vulnerable situations. The focus is on human connection, active listening, independence and creating real opportunities.',
     imagen: '/img/programas/red-karuna.jpg',
     detalle:
-      'Red Karuna is our support network. Karuna means compassion in Sanskrit, and that is what moves us: supporting others from the heart. We believe in the power of human connection, deep listening and mutual support. Through mentoring, guidance and emotional support, we strengthen people’s independence and wellbeing.',
+      'In Red Karuna, participants can discuss their interests with a mentor and explore training options.',
     imagenDetalle: '/img/programas/detalle-red-karuna.png',
     puntos: [
       'Personal mentoring',
@@ -103,35 +103,35 @@ const todosLosProgramas: Programa[] = [
     ],
   },
   {
-    slug: 'crear-para-sanar',
+    slug: 'crear-para-expresarse',
     numero: '04',
-    nombre: 'Crear para Sanar',
-    etiquetas: 'Art · Emotional expression · Personal rebuilding',
+    nombre: 'Crear para Expresarse',
+    etiquetas: 'Art · Feelings · Peer support',
     resumen:
-      'Creating to heal: a sensitive, in-depth programme for people who have experienced emotional, social or migration-related vulnerability. Through art and emotional expression, we support people as they rebuild their lives.',
+      'Art workshops for feelings that can be hard to put into words. Each person chooses what to make and what to share.',
     imagen: '/img/programas/crear-para-sanar.png',
     detalle:
-      'Crear para Sanar is our therapeutic art programme. We believe in the transformative power of creativity. Through artistic processes, spaces for grief, emotional support and creative expression, we help people and communities rebuild. Art is not a luxury, it is a necessity.',
+      'A drawing, an image or a piece of writing can open a conversation about loss or starting over in another country. Our team guides the group through each activity. You can also take part without telling your story.',
     imagenDetalle: '/img/programas/detalle-crear-para-sanar.png',
     puntos: [
-      'Therapeutic creative processes',
+      'Making art',
       'Spaces for grief and support',
-      'Art and community resilience',
+      'Group listening',
       'Emotional expression',
-      'Personal rebuilding',
-      'Collective healing',
+      'Personal choices',
+      'Peer support',
     ],
   },
   {
     slug: 'territorio-creativo',
     numero: '05',
     nombre: 'Territorio Creativo',
-    etiquetas: 'Social education · Community · Culture with impact',
+    etiquetas: 'Schools · Neighbourhoods · Culture',
     resumen:
-      'Education, social awareness and community. Awareness workshops, creative interventions and cultural projects with social impact, in partnership with schools, organisations, public bodies and citizens.',
+      'Schools, community groups and local councils bring us issues that matter in their neighbourhood. We explore them together through art.',
     imagen: '/img/programas/territorio-creativo.png',
     detalle:
-      'Territorio Creativo is our cultural and educational programme. We believe creativity is a right and a tool for social transformation. Through workshops, creative interventions, cultural projects and community awareness, we create spaces where education and culture meet social action.',
+      'A shared artwork gives everyone a chance to contribute something of their own. At Escola Peter Pan, for example, 192 pupils took part in a textile art day. We adapt the activity to the space, time available and ages of the group.',
     imagenDetalle: '/img/programas/detalle-territorio-creativo.png',
     puntos: [
       'Creative community workshops',
@@ -139,27 +139,27 @@ const todosLosProgramas: Programa[] = [
       'Creative interventions',
       'Cultural projects',
       'Participatory education',
-      'Collective impact',
+      'Teamwork',
     ],
   },
   {
     slug: 'masara-lab',
     numero: '06',
     nombre: 'Masara Lab',
-    etiquetas: 'Institutional partnerships · Methodology · Social innovation',
+    etiquetas: 'Partners · Projects · Training',
     resumen:
-      'The Foundation’s most institutional and professional space. Here we work with organisations, companies and public bodies to design social projects, train teams and share our impact methodology.',
+      'We help charities, businesses and public bodies plan community projects and train their teams.',
     imagen: '/img/programas/masara-lab.png',
     detalle:
-      'Masara Lab is our space for innovation and collaboration. Here we co-create social solutions with organisations, public bodies and companies. We believe in the strength of strategic partnerships, sharing methodology and designing sustainable projects. Masara Lab is where social innovation becomes a reality.',
+      'If your organisation wants to start a project, we first identify who it is for and what they need. Then we agree on activities, each team’s role and how we will assess whether the project helped.',
     imagenDetalle: '/img/programas/detalle-masara-lab.png',
     puntos: [
       'Co-production of programmes',
-      'Sharing our methodology',
+      'Tools for teams',
       'Professional training',
       'Sustainable project design',
       'Cultural programmes',
-      'Strategic partnerships',
+      'Reviewing results',
     ],
   },
 ]

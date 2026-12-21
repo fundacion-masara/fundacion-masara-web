@@ -63,7 +63,7 @@ export const noticias: Noticia[] = [
     fecha: '2026-12-17',
     titulo: 'Costura, creatividad y bienestar: 20 jóvenes de la mano de Superacció',
     resumen:
-      'Cada martes, veinte jóvenes del proyecto de Superacció que afrontan situaciones de vulnerabilidad se reúnen en ESPAI junto a tres acompañantes para aprender costura, crear proyectos textiles y compartir un proceso de aprendizaje en grupo.',
+      'Cada martes, veinte jóvenes de Superacció se reúnen en ESPAI con tres acompañantes para aprender a coser y crear sus propias piezas.',
     imagen: '/img/actualidad/costura-jovenes-superaccio.jpg',
     imagenAlt: 'Manos cortando tela con unas tijeras durante una sesión de costura',
     publicada: true,
@@ -71,7 +71,7 @@ export const noticias: Noticia[] = [
     cuerpo: [
       p('Telas, hilos, agujas y muchas ideas se encuentran cada martes en ESPAI. Veinte jóvenes y tres acompañantes participan en sesiones de costura en las que elaboran pequeños proyectos textiles y aprenden haciendo.'),
       p('Cada joven llega con su propio ritmo, sus preguntas y su manera de crear. El equipo acompaña el proceso con escucha y atención a cada persona. La costura ofrece una oportunidad para practicar un oficio, expresarse y ganar confianza junto al grupo.'),
-      p('Esta colaboración con Superacció refleja cómo entendemos el aprendizaje en la Fundación Masara Karunâ: un espacio compartido en el que las capacidades de cada persona tienen lugar y el trabajo colectivo también construye vínculos.'),
+      p('En estas sesiones con Superacció, quien acaba de aprender un paso puede explicárselo a la persona que tiene al lado. Así también se aprende a trabajar en equipo.'),
       p('La fotografía y los datos de las sesiones proceden de una publicación de Fundación Masara en Instagram del 23 de noviembre de 2026.'),
     ],
   },
@@ -99,7 +99,7 @@ export const noticias: Noticia[] = [
     ],
     cuerpo: [
       { tipo: 'cita', texto: '¿Qué sucede cuando alguien descubre que puede aprender algo que nunca imaginó?' },
-      p('A menudo, cuando hablamos de inclusión social, lo hacemos desde lo que falta, la carencia en formación, empleo, redes de apoyo, oportunidades. Y sí, todo eso es necesario, pero hay otra manera de abordarlo, quizá más incómoda, porque nos obliga a mirar de otra forma, la pregunta no es solo qué necesita esta persona, sino qué tiene ya y, sobre todo, qué puede llegar a construir si encuentra el contexto adecuado.'),
+      p('Cuando hablamos de inclusión solemos empezar por lo que falta, como el acceso a la formación, al empleo o a una red de apoyo. También merece la pena preguntar qué sabe hacer ya cada persona y qué le gustaría aprender.'),
       p('Esta fue la pregunta que movió un proyecto de la Fundación Masara Karuna con un grupo de jóvenes llegados de distintos países de África. Doce chicos, cuatro meses y una máquina de coser como punto de partida. La iniciativa, creada originalmente por el psicólogo Carlos Mogollón, no se aplicó aquí de forma genérica; su adaptación para este grupo concreto fue un trabajo conjunto entre él y el equipo de la fundación, ajustando cada pieza del proceso a las realidades, edades y trayectorias de los participantes.'),
       p('Porque, aunque suene paradójico, la costura no fue únicamente un oficio, fue el vehículo, el verdadero destino era otro: aprender a aprender, ganar autonomía, construir vínculos, recomponer la autoestima y, de paso, abrir una puerta hacia el futuro.'),
       h2('Empezar de cero (y lo que eso despierta)'),
@@ -121,7 +121,7 @@ export const noticias: Noticia[] = [
       h2('Más que un taller: un espacio de transformación'),
       p('En la Fundación Masara Karuna lo abordamos con una metodología concreta, sin dar espacio a la improvisación, el diseño, acompañamiento profesional y la evaluación constante hacen parte de este proceso.'),
       p('Con esos preceptos, el proyecto se ejecutó al 100%: 16 sesiones, 42 horas de acompañamiento, una asistencia media del 69,1%. Y, sobre todo, un impacto que trascendió lo técnico.'),
-      p('Porque no se trata de decir que la creatividad lo cura todo, sería ingenuo. La exclusión social, los procesos migratorios y la salud mental son problemas complejos, con múltiples capas, pero hay evidencia sólida, avalada por la Organización Mundial de la Salud (OMS) tras revisar más de 3.000 estudios, de que las actividades artísticas y creativas favorecen el bienestar, la expresión emocional y la interacción social, especialmente en contextos de vulnerabilidad.'),
+      p('Una revisión de más de 3.000 estudios de la Organización Mundial de la Salud recoge cómo las actividades artísticas pueden favorecer el bienestar, la expresión emocional y las relaciones con otras personas.'),
       p('Eso sí, con una condición: la actividad no es la metodología, lo que marca la diferencia es el rigor con que se diseña, se aplica y se evalúa. Sin eso, es un taller. Con eso, es una intervención social.'),
       h2('Una chaqueta que cuenta una historia'),
       p('En este proyecto, la costura fue el medio para trabajar varias dimensiones a la vez.'),
@@ -186,26 +186,26 @@ export const noticias: Noticia[] = [
     slug: 'arte-transformacion-social-bienestar-emocional',
     wixId: 'cedcabc1-49ee-436f-aa47-cbe39e613660',
     fecha: '2026-04-30',
-    titulo: 'Cómo el arte impulsa la transformación social y el bienestar emocional',
+    titulo: 'Lo que compartimos al crear en grupo',
     resumen:
-      'Exploramos el poder del arte como herramienta para fomentar el cambio social, la inclusión y el desarrollo comunitario en diversos contextos.',
+      '¿Cómo se convierte una idea individual en una obra de todo el grupo?',
     imagen: '/img/actualidad/arte-transformacion-social.png',
     publicada: true,
     cuerpo: [
-      p('El arte, en sus múltiples expresiones, ha demostrado ser una poderosa herramienta para la transformación social. Desde murales comunitarios que narran historias de resiliencia hasta talleres de teatro que empoderan a grupos marginados, las prácticas artísticas ofrecen espacios seguros para la expresión, el diálogo y la construcción de identidades colectivas. Este artículo profundiza en cómo el arte puede catalizar el cambio, promover la empatía y fortalecer el tejido social, abordando temas como la justicia social, la igualdad y la sostenibilidad a través de la creatividad.'),
+      p('Imagina un mural en el patio de una escuela. Antes de pintar hay que decidir qué historia contar, escuchar propuestas y buscar un lugar para cada dibujo. Quien prefiere no hablar delante de la clase puede enseñar un boceto. Quien disfruta organizando puede repartir tareas. Al final, cada participante puede señalar su parte del mural y reconocer lo que hicieron los demás.'),
     ],
   },
   {
     slug: 'apoyo-emocional-jovenes-vulnerables',
     wixId: '2b711e19-f947-4e3b-9343-ea493e9c8e46',
     fecha: '2026-04-30',
-    titulo: 'La importancia del apoyo emocional en jóvenes en situación vulnerable',
+    titulo: 'Cómo escuchar a un joven que necesita apoyo',
     resumen:
-      'Analizamos la importancia del apoyo emocional y las estrategias efectivas para acompañar a jóvenes que enfrentan situaciones de vulnerabilidad.',
+      'Una pregunta sencilla puede abrir una conversación. También importa saber cuándo dar tiempo.',
     imagen: '/img/actualidad/apoyo-emocional-jovenes.png',
     publicada: true,
     cuerpo: [
-      p('Los jóvenes en situación de vulnerabilidad a menudo enfrentan desafíos significativos que impactan su bienestar emocional y desarrollo. Este artículo subraya la necesidad crítica de programas de apoyo emocional que les proporcionen herramientas para gestionar el estrés, construir resiliencia y desarrollar habilidades sociales. Se exploran diferentes enfoques, desde la terapia individual y grupal hasta mentorías y actividades recreativas, destacando cómo estas intervenciones pueden marcar una diferencia sustancial en la vida de los jóvenes, ayudándoles a superar adversidades y a construir un futuro más prometedor.'),
+      p('«¿Quieres que te escuche o prefieres que pensemos juntos qué hacer?» Preguntar antes de dar consejos deja espacio para que cada joven decida qué necesita. A veces es más fácil hablar mientras se comparte una tarea. Si hoy no quiere hablar, podemos acordar otro momento. Cuando la situación requiere atención especializada, podemos ayudarle a buscar apoyo profesional.'),
     ],
   },
   {
@@ -214,11 +214,11 @@ export const noticias: Noticia[] = [
     fecha: '2026-04-30',
     titulo: 'Cómo colaborar con una fundación social en Barcelona: guía práctica',
     resumen:
-      'Guía práctica para individuos y empresas interesados en apoyar causas sociales en Barcelona a través de la colaboración con fundaciones locales.',
+      'Qué preguntar antes de ofrecer tu tiempo, aportar materiales o apoyar un proyecto.',
     imagen: '/img/actualidad/colaborar-fundacion-barcelona.jpg',
     publicada: true,
     cuerpo: [
-      p('Barcelona es una ciudad vibrante con una fuerte red de fundaciones sociales que trabajan incansablemente para mejorar la vida de sus ciudadanos. Si estás buscando cómo contribuir, ya sea como voluntario, donante o a través de alianzas corporativas, este artículo te ofrece una guía completa. Detallamos los pasos para identificar la fundación adecuada según tus intereses, las diferentes formas de colaboración (desde donaciones económicas hasta voluntariado de habilidades) y los beneficios de involucrarse en el tejido social de la ciudad. Descubre cómo tu apoyo puede generar un impacto positivo y duradero en la comunidad barcelonesa.'),
+      p('Empieza por preguntar qué necesita la entidad. Si quieres hacer voluntariado, explica qué días tienes libres y qué tareas te interesan. Si ofreces materiales, confirma antes qué tipo y cantidad pueden aprovechar. Si formas parte de una empresa o institución, pregunta por los objetivos del proyecto, el presupuesto y cómo se compartirán los resultados. En Masara puedes enviarnos tu propuesta desde la página de participación.'),
     ],
   },
   {
@@ -227,11 +227,11 @@ export const noticias: Noticia[] = [
     fecha: '2026-04-30',
     titulo: 'Beneficios fiscales de donar a una fundación en España',
     resumen:
-      'Información clave sobre las ventajas fiscales para particulares y empresas que realizan donaciones a fundaciones y ONGs en España.',
+      'Qué conviene comprobar antes de solicitar una deducción por tu donación.',
     imagen: '/img/actualidad/beneficios-fiscales.jpg',
     publicada: true,
     cuerpo: [
-      p('Donar a una fundación no solo es un acto de generosidad, sino que en España también conlleva importantes beneficios fiscales tanto para personas físicas como jurídicas. Este artículo desglosa la normativa vigente, explicando cómo las donaciones pueden traducirse en deducciones en el IRPF (Impuesto sobre la Renta de las Personas Físicas) y en el Impuesto de Sociedades. Se abordan los requisitos para aplicar estas deducciones, los límites establecidos y la documentación necesaria para justificar las aportaciones. Conocer estos incentivos puede motivar a más individuos y empresas a apoyar causas sociales, maximizando el impacto de su contribución.'),
+      p('Antes de hacer una aportación, pregunta a la fundación si puede emitir un certificado de donación y qué datos necesita. La deducción depende de los requisitos legales, de tu situación fiscal y de si colaboras a título personal o desde una empresa. En nuestra página de donaciones puedes hacer un cálculo orientativo. Para confirmar qué importe te corresponde, consulta con tu asesor fiscal.'),
     ],
   },
 

@@ -1,22 +1,22 @@
 export const quienesSomos = {
   titulo: 'Quiénes Somos',
   // Frase corta de la cabecera, sacada del texto de abajo (rediseño, diciembre 2026).
-  frase: 'Una fundación social de Barcelona que trabaja con la educación, la creatividad, el arte y el desarrollo de la conciencia.',
+  frase: 'Masara nació en Barcelona para acercar la educación, el arte y los oficios a personas de todas las edades.',
   texto:
-    'Somos una fundación social que impulsa procesos de transformación personal y comunitaria a través de la educación, la creatividad, el arte y el desarrollo de la conciencia. Trabajamos con mujeres, niños y jóvenes en situación de vulnerabilidad, creamos espacios seguros donde personas vulnerables pueden formarse, expresarse y recuperar la confianza, esto se convierte en una forma real de reconstruir oportunidades, fortalecer la autoestima y abrir nuevos caminos de vida. Creemos que la transformación social no ocurre únicamente desde las políticas o las estructuras, sino también desde los procesos humanos que fortalecen la dignidad, la creatividad y el sentido de comunidad.',
+    'Organizamos talleres de costura, expresión artística y habilidades digitales con escuelas, ONG y administraciones públicas. Participan niñas y niños, jóvenes, personas adultas y mayores, con especial atención a las mujeres que encuentran barreras para formarse. Creemos que cada persona debe poder elegir qué quiere aprender y cómo compartir lo que sabe.',
   // Rediseño (diciembre 2026): una foto real de un taller en lugar del carrusel de fotos de banco.
   foto: '/img/programas/detalle-crear-para-sanar.png',
-  nota: 'Taller de Crear para Sanar',
+  nota: 'Taller de Crear para Expresarse',
   alt: 'Varias personas trabajan con telas, patrones y papeles sobre una mesa de taller',
 }
 
 export const valores = [
-  { nombre: 'Activismo Positivo', texto: 'Creemos en la acción transformadora desde el amor, la esperanza y la construcción colectiva de soluciones.' },
-  { nombre: 'Creatividad', texto: 'El arte y la creatividad son herramientas poderosas de expresión, sanación y empoderamiento personal y colectivo.' },
-  { nombre: 'Cercanía', texto: 'Trabajamos desde la proximidad, la escucha activa y el respeto profundo por cada persona y su historia.' },
-  { nombre: 'Sensibilidad', texto: 'Cultivamos la empatía, la compasión y la capacidad de conectar con las emociones propias y ajenas.' },
-  { nombre: 'Transformación Social', texto: 'Trabajamos por cambios profundos y sostenibles que mejoren la calidad de vida de las personas y comunidades.' },
-  { nombre: 'Conciencia', texto: 'Promovemos el autoconocimiento, la reflexión y la toma de decisiones conscientes para una vida más plena.' },
+  { nombre: 'Compromiso', texto: 'Cuando detectamos una dificultad, buscamos soluciones con las personas a las que afecta.' },
+  { nombre: 'Creatividad', texto: 'Una tela, un dibujo o una palabra pueden ayudarnos a contar una historia.' },
+  { nombre: 'Cercanía', texto: 'Nos tomamos tiempo para escuchar antes de proponer una actividad.' },
+  { nombre: 'Sensibilidad', texto: 'Cada persona decide qué quiere compartir con el grupo.' },
+  { nombre: 'Transformación Social', texto: 'Trabajamos para que más personas puedan aprender un oficio y participar en su barrio.' },
+  { nombre: 'Autonomía', texto: 'Animamos a cada participante a tomar sus propias decisiones y probar lo aprendido por su cuenta.' },
 ]
 
 export const equipo = [
@@ -36,15 +36,15 @@ export const equipo = [
 
 export const equipoPresentacion = {
   antetitulo: 'Equipo y colaboradores',
-  titulo: 'Un equipo que acompaña desde la experiencia',
+  titulo: 'El equipo de los talleres',
   parrafos: [
-    'En Masara, profesionales y colaboradores diseñamos e implementamos los proyectos de la Fundación. Nos une una mirada que reconoce a cada persona más allá de su origen o trayectoria. Trabajamos desde la escucha, el respeto a cada proceso y la compasión en acción. Aportamos experiencia en educación, acompañamiento psicosocial, creatividad y oficios, junto con años de formación y crecimiento personal.',
-    'Todo el equipo incorpora a su trabajo «El hilo que nos une», la metodología de Masara. Combinamos aprendizaje práctico, creatividad y acompañamiento para fortalecer la autonomía y crear vínculos, adaptando cada propuesta a las personas y a la entidad con la que colaboramos.',
+    'En Masara trabajamos profesionales de la educación, el apoyo psicosocial, el arte y los oficios. Preparamos las sesiones junto con quienes conocen al grupo y estamos presentes durante el taller para resolver dudas y acompañar a cada participante.',
+    'Llamamos «El hilo que nos une» a nuestra forma de trabajar. Partimos de una tarea concreta, como hacer una prenda. Mostramos cómo empezar, dejamos tiempo para practicar y adaptamos el siguiente paso a lo que necesita cada persona.',
   ],
 }
 
 export const patronato = {
-  texto: 'Órgano de gobierno que vela por el cumplimiento de la misión de la fundación',
+  texto: 'El patronato dirige la Fundación y vela por que los recursos se destinen a cumplir su misión.',
   miembros: [
     { nombre: 'Magín Pont Clemente', cargo: 'Presidente y fundador', foto: '/img/patronato/magin-pont.jpg' },
     { nombre: 'Sara Compte Durán', cargo: 'Secretaria y fundadora', foto: '/img/patronato/sara-compte.jpg' },
@@ -56,9 +56,9 @@ export const patronato = {
 
 export const transparencia = {
   antetitulo: 'Nuestro compromiso',
-  titulo: 'Transparencia Total',
+  titulo: 'Cómo rendimos cuentas',
   texto:
-    'Creemos en la importancia de la transparencia. Compartimos información sobre nuestras operaciones, impacto y gestión para que puedas conocer exactamente cómo trabajamos y el impacto que generamos.',
+    'Aquí puedes consultar qué documentos están disponibles sobre nuestras actividades, nuestras cuentas y cómo tomamos decisiones. Si necesitas más información, escríbenos.',
   documentos: [
     { nombre: 'Reportes Anuales', texto: 'Documentos detallados sobre nuestras actividades, resultados y gestión financiera.' },
     {

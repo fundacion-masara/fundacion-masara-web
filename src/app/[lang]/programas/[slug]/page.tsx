@@ -58,7 +58,10 @@ export default async function Programa(props: PageProps<'/[lang]/programas/[slug
     <>
       <CabeceraPagina titulo={p.nombre} frase={p.resumen} foto={p.imagenDetalle} alt={`${t.sesion} ${p.nombre}`}>
         <div className="flex flex-wrap gap-sm">
-          <Link href="/colabora" className="boton">
+          <Link href="/contacto" className="boton">
+            {t.participar}
+          </Link>
+          <Link href="/colabora" className="boton boton--discreto">
             {t.colaboraPrograma}
           </Link>
           <Link href="/programas" className="boton boton--discreto">

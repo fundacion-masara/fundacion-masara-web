@@ -2,7 +2,7 @@
 import type * as es from '../colabora'
 
 export const colabora: typeof es.colabora = {
-  titulo: 'Col·labora amb nosaltres',
+  titulo: 'Participa a Masara',
   // Rediseño (diciembre 2026): fotos reales de la Fundación en lugar de las de banco de imágenes.
   imagen: '/img/programas/territorio-creativo.png',
   alt: "Una persona posa la mà sobre l'espatlla d'una altra, en senyal d'acompanyament",
@@ -10,25 +10,25 @@ export const colabora: typeof es.colabora = {
     { id: 'voluntariado', texto: 'Sigues voluntari' },
     { id: 'empresas', texto: 'Aliances amb Empreses' },
     { id: 'centro-educativo', texto: 'Centre Educatiu' },
-    { id: 'entidad', texto: 'Entitat' },
+    { id: 'entidad', texto: 'ONG o institució' },
   ],
   voluntariado: {
-    titulo: 'Ofereix el teu temps i les teves habilitats per transformar vides',
+    titulo: 'Comparteix el teu temps o els teus coneixements.',
     texto:
-      'Ofereix el teu temps i les teves habilitats per donar suport a les nostres iniciatives sobre el terreny, en esdeveniments o des de casa. La teva ajuda és inestimable.',
+      'T’agradaria ajudar en un taller, preparar una trobada o col·laborar des de casa? Digues-nos què t’agrada fer i quan tens temps. Buscarem plegats una tasca que et vagi bé.',
     modalidades: [
-      { titulo: 'Voluntariat presencial', texto: "Acompanya'ns sobre el terreny en les nostres activitats i esdeveniments solidaris." },
-      { titulo: 'Voluntariat puntual', texto: "Participa en accions concretes sense necessitat d'un compromís continuat." },
+      { titulo: 'Voluntariat presencial', texto: "Ajuda l’equip a preparar els materials o a acompanyar el grup durant una activitat." },
+      { titulo: 'Voluntariat puntual', texto: "Si només tens un dia lliure, pregunta per les properes activitats." },
     ],
   },
   empresas: {
-    titulo: 'Col·labora amb la teva empresa i genera un impacte real',
+    titulo: 'Dona suport a un projecte des de la teva empresa.',
     texto:
-      'Col·labora amb la teva empresa a través de patrocinis, donacions en espècie o programes de Responsabilitat Social Empresarial (RSE). Junts podem arribar més lluny.',
+      'Podem acordar quin projecte voleu impulsar, quins recursos calen i com revisar els resultats amb el vostre equip.',
     modalidades: [
-      { titulo: 'Patrocini', texto: "Associa el nom de la teva empresa a les nostres iniciatives i projectes solidaris." },
-      { titulo: 'Donació en espècie', texto: 'Aporta materials, equips o serveis que necessitem per a la nostra tasca.' },
-      { titulo: 'RSE', texto: 'Integra la col·laboració amb nosaltres en el teu programa de Responsabilitat Social Empresarial.' },
+      { titulo: 'Patrocini', texto: "Ajuda a finançar un taller o un programa." },
+      { titulo: 'Donació en espècie', texto: 'Abans d’enviar materials o equips, consulta què necessiten els tallers.' },
+      { titulo: 'Projecte compartit', texto: 'Dissenyem una activitat que encaixi en el pla de responsabilitat social de la teva empresa.' },
     ],
   },
   // Confirmado por la Fundación (17/12/2026): testimonios reales y con permiso.
@@ -50,9 +50,9 @@ export const colabora: typeof es.colabora = {
     ],
   },
   centroEducativo: {
-    titulo: 'Col·labora amb el teu centre educatiu',
+    titulo: 'Un taller per a la teva classe',
     texto:
-      "Implica la teva escola, institut o universitat en projectes educatius, campanyes de sensibilització i activitats solidàries. L'educació és la base del canvi.",
+      "Explica’ns quines edats té l’alumnat i què voleu treballar. Podem preparar una activitat per a una jornada o un projecte de diverses sessions.",
     puntos: [
       'Projectes educatius adaptats a cada etapa',
       "Campanyes de sensibilització a l'aula",
@@ -63,21 +63,21 @@ export const colabora: typeof es.colabora = {
     alt: "Un alumne d'esquena cus en un aula taller amb màquines de cosir",
   },
   entidad: {
-    titulo: 'Col·labora com a entitat',
-    subtitulo: 'Teixim xarxa amb qui ja està transformant realitats.',
+    titulo: 'ONG i institucions',
+    subtitulo: 'Preparem un projecte per a la teva comunitat.',
     parrafos: [
-      "A Masara Karuna creiem que el canvi social no es construeix des d'una sola organització. Altres fundacions, ONG i associacions porten anys treballant amb persones, barris i col·lectius que nosaltres també volem acompanyar. Per això, en lloc de competir pels mateixos espais, preferim sumar.",
-      "Si formes part d'una entitat social i comparteixes la nostra mirada (l'art, l'educació i l'acompanyament humà com a eines reals de transformació), aquí tens la porta oberta.",
+      "Si treballes en una associació, una fundació o una administració pública, coneixes de prop les necessitats de la teva comunitat. Explica’ns què heu provat i què us agradaria fer ara.",
+      "Podem adaptar un taller, formar el vostre equip o dissenyar un programa plegats. Per començar, indiqueu-nos el municipi, la mida del grup i les dates que teniu al cap.",
     ],
   },
   fiscal: {
-    titulo: 'Avantatges fiscals per donar',
+    titulo: 'Pots deduir la teva aportació?',
     texto:
-      'Consulta amb la Fundació si la teva aportació pot tenir dret a deducció i quina documentació necessites segons la teva situació tributària.',
+      'Escriu-nos abans de fer l’aportació si necessites saber quins requisits s’apliquen o com demanar un certificat.',
     puntos: [
       'Informació sobre els requisits de deducció fiscal',
       'Consulta com sol·licitar el certificat de donació',
-      "Transparència total en l'ús dels fons",
+      "Pregunta’ns com fem servir els fons",
     ],
     imagen: '/img/actualidad/beneficios-fiscales.jpg',
     nota: 'Bosses de tela de Masara',

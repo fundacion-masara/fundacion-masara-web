@@ -2,16 +2,16 @@
 import type * as es from '../donaciones'
 
 export const donaciones: typeof es.donaciones = {
-  titulo: ['Dona oportunitats,', 'dona dignitat,', 'dona vida.'],
-  subtitulo: 'La teva ajuda no només sosté projectes. Sosté Vides.',
+  titulo: ['Crea oportunitats,', 'defensa la dignitat,', 'canvia vides.'],
+  subtitulo: 'La teva aportació ajuda a mantenir els tallers de Masara. Pots col·laborar per Bizum des de l’aplicació del teu banc.',
   imagen: '/img/donar/hero.jpg',
   bizum: {
     titulo: 'Dona per Bizum',
-    texto: 'Dona des del teu mòbil al número de Bizum de la Fundació.',
+    texto: 'Obre Bizum a l’aplicació del banc i introdueix el número de la Fundació.',
     qr: '/img/donar/qr-bizum.png',
-    ventajas: "Fes l'operació des de la teva aplicació bancària i comprova el destinatari abans de confirmar.",
+    ventajas: "Comprova que l’import sigui correcte i que el destinatari sigui la Fundació.",
     consejo:
-      "Si vols justificant de la teva donació, escriu a la Fundació després d'enviar-la.",
+      "Si necessites un justificant, escriu-nos després d’enviar l’aportació.",
   },
   // Sin uso desde diciembre 2026: la Fundación solo recibe donaciones por Bizum.
   transferencia: {
@@ -22,7 +22,7 @@ export const donaciones: typeof es.donaciones = {
       'Contacta amb la Fundació per identificar la teva aportació i consultar com sol·licitar el justificant.',
   },
   fiscal: {
-    titulo: 'Donar té avantatges fiscals',
+    titulo: 'Què pots deduir',
     particulares: [
       'Desgravació del 80% dels primers 250 € que aportis',
       "Desgravació del 40% a partir d'aquest import",
@@ -37,17 +37,17 @@ export const donaciones: typeof es.donaciones = {
   },
   faq: [
     {
-      pregunta: "És segur donar en línia?",
+      pregunta: "On faig el pagament?",
       respuesta:
-        "Aquesta web no processa pagaments ni sol·licita dades de targeta. Contacta amb la Fundació per confirmar el destinatari i les dades abans de fer una aportació des del teu banc.",
+        "El pagament es fa a l’aplicació del teu banc. En aquest web mai no et demanarem les dades de la targeta.",
     },
     {
-      pregunta: 'Puc canviar la meva donació mensual?',
-      respuesta: "La web no disposa de compte d'usuari ni gestiona cobraments mensuals. Cada donació per Bizum es fa des de la teva aplicació del banc.",
+      pregunta: 'L’aportació es repeteix cada mes?',
+      respuesta: "No. Cada enviament per Bizum és puntual. Tu decideixes si vols tornar a col·laborar i quan.",
     },
     {
-      pregunta: 'Rebré un rebut?',
-      respuesta: "Escriu a la Fundació per consultar com obtenir el justificant i, si escau, el certificat fiscal. Aquesta web no els emet automàticament.",
+      pregunta: 'Com demano un justificant o un certificat fiscal?',
+      respuesta: "Escriu-nos i t’indicarem quines dades necessitem per al justificant i si podem emetre un certificat fiscal en el teu cas.",
     },
     {
       pregunta: 'Quins mètodes de pagament accepten?',

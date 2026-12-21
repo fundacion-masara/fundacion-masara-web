@@ -21,26 +21,26 @@ export type Programa = {
 
 export const introProgramas = {
   titulo: 'Programas',
-  subtitulo: 'Transformamos vidas a través de la creatividad, el vínculo humano y la acción social.',
+  subtitulo: '¿Te interesa un taller? Explora los programas y escríbenos para saber dónde se hacen y cómo participar.',
   tituloDetalle: 'Programas de la Fundación Masara',
-  subtituloDetalle: 'Donde la creatividad, los oficios y la acción social generan transformación real',
+  subtituloDetalle: 'Así preparamos las actividades con cada grupo y cada entidad.',
   parrafos: [
-    'La Fundación Masara impulsa programas sociales, educativos y creativos dirigidos a personas y colectivos en situación de vulnerabilidad, integrando formación técnica, acompañamiento psicosocial, creatividad y desarrollo comunitario.',
-    'Creemos que los oficios no son solo técnicas, sino caminos hacia la autonomía, la dignidad y la transformación personal. El arte no es lujo, es necesidad. La educación es el camino hacia la libertad. La comunidad es el corazón de todo cambio real.',
-    'En la Fundación Masara, integramos formación técnica rigurosa con procesos creativos, acompañamiento emocional y desarrollo comunitario. Cada taller, cada proyecto, cada encuentro es un espacio donde las manos crean, el corazón sana y la comunidad se fortalece.',
+    'Una escuela puede querer trabajar la convivencia en clase. Una asociación puede necesitar apoyo para enseñar a usar el móvil. El primer paso es escuchar qué quiere conseguir el grupo.',
+    'Aprender resulta más fácil cuando hay confianza. Hay tiempo para preguntar. Podemos equivocarnos y volver a probar. Todos tenemos algo que enseñar.',
+    'Acordamos con la entidad qué vamos a trabajar. Durante las sesiones observamos qué funciona y adaptamos las actividades. Cada grupo marca su ritmo.',
   ],
   // En la web antigua decía "cinco pilares" pero solo listaba cuatro.
   pilaresTitulo: 'Nuestros programas se basan en cuatro pilares fundamentales:',
   pilares: [
-    { nombre: 'Creatividad Aplicada', texto: 'La creatividad como herramienta de transformación social y personal' },
-    { nombre: 'Sostenibilidad', texto: 'Proyectos que generan impacto duradero y transformación real' },
-    { nombre: 'Comunidad', texto: 'El poder de los vínculos humanos y el apoyo mutuo' },
-    { nombre: 'Bienestar Integral', texto: 'Formación técnica, emocional y social integrada' },
+    { nombre: 'Creatividad', texto: 'Probar distintas maneras de resolver una tarea' },
+    { nombre: 'Sostenibilidad', texto: 'Aprovechar los materiales y darles nuevos usos' },
+    { nombre: 'Comunidad', texto: 'Compartir conocimientos y pedir ayuda' },
+    { nombre: 'Bienestar', texto: 'Poder expresarse y sentirse escuchado' },
   ],
   crecimiento: {
-    titulo: 'Estamos en constante crecimiento',
+    titulo: '¿Tienes una propuesta?',
     texto:
-      'Próximamente ampliaremos nuestra oferta de programas. Si tienes una propuesta o quieres co-crear con nosotros, estaremos encantados de escucharte. Creemos en el poder de la colaboración y la co-creación para generar impacto social real.',
+      'Si buscas un taller para tu grupo, dinos dónde estáis, quiénes participarían y qué os gustaría aprender. Así podremos valorar juntos cómo organizarlo.',
   },
 }
 
@@ -50,31 +50,31 @@ const todosLosProgramas: Programa[] = [
     noticia: 'cuando-un-hombre-cose',
     numero: '01',
     nombre: 'Escuela de Oficios Creativos',
-    etiquetas: 'Inclusión · Autoestima · Oportunidades sociolaborales',
+    etiquetas: 'Costura · Artesanía · Formación laboral',
     resumen:
-      'Los oficios —costura, textil, artesanía, carpintería creativa— como herramientas de inclusión, autoestima y oportunidades sociolaborales. El programa principal es Tejiendo Futuros, del que nacen proyectos derivados: Tejiendo Lazos, Costura Terapéutica, Chaqueta Trofeo y Formación en Costura.',
+      'Aprende a trabajar con telas, madera y otros materiales. En la Escuela combinamos costura, artesanía y carpintería creativa con la práctica de un oficio en grupo.',
     imagen: '/img/programas/escuela-oficios-taller.jpg',
     imagenAlt: 'Participantes sentados alrededor de mesas durante una sesión formativa con una ponente y una pantalla.',
     detalle:
-      'La Escuela de Oficios Creativos es el corazón de nuestra propuesta formativa. Creemos que los oficios no son solo técnicas, sino caminos hacia la autonomía, la dignidad y la transformación personal. Integramos formación técnica rigurosa con procesos creativos, acompañamiento emocional y desarrollo comunitario. Cada taller es un espacio donde las manos crean, el corazón sana y la comunidad se fortalece.',
+      'Hacer una prenda implica elegir el tejido, tomar medidas, cortar y coser. En cada paso hay tiempo para practicar y resolver dudas con el grupo. Estas habilidades también pueden servir a quienes quieren seguir formándose o buscar trabajo en el sector textil.',
     imagenDetalle: '/img/programas/detalle-escuela-oficios.jpg',
     puntos: [
-      'Formación técnica rigurosa',
-      'Procesos creativos transformadores',
+      'Uso de herramientas',
+      'Diseño y confección',
       'Acompañamiento emocional',
-      'Desarrollo comunitario',
-      'Sostenibilidad y bienestar',
-      'Inclusión social real',
+      'Trabajo en equipo',
+      'Reutilización de materiales',
+      'Autonomía en el taller',
     ],
     insignia: {
       nombre: 'Tejiendo Futuros',
       texto:
-        'Tejiendo Futuros es el programa estrella de la Escuela de Oficios Creativos. A través de la costura, el textil y la artesanía, generamos procesos de transformación personal y comunitaria profundos.',
+        'Tejiendo Futuros reúne los proyectos de costura y artesanía de la Escuela. Cada grupo trabaja con un propósito distinto.',
       derivados: [
-        { nombre: 'Tejiendo Lazos', texto: 'Programa de conexión comunitaria donde la costura es el hilo que une historias, personas y esperanzas.' },
-        { nombre: 'Costura Terapéutica', texto: 'Procesos creativos terapéuticos donde la aguja se convierte en herramienta de sanación emocional.' },
-        { nombre: 'Chaqueta Trofeo', texto: 'Proyecto de reconocimiento y celebración de logros personales a través de prendas únicas y significativas.' },
-        { nombre: 'Formación en Costura', texto: 'Formación técnica integral en costura, diseño y producción textil para autonomía laboral.' },
+        { nombre: 'Tejiendo Lazos', texto: 'Las participantes se conocen mientras cosen y comparten técnicas e historias.' },
+        { nombre: 'Costura Terapéutica', texto: 'La costura ofrece un momento para concentrarse, expresar emociones y compartir experiencias al ritmo de cada persona.' },
+        { nombre: 'Chaqueta Trofeo', texto: 'Cada participante crea una prenda que representa un logro personal.' },
+        { nombre: 'Formación en Costura', texto: 'Práctica de costura, diseño y confección para quienes quieren trabajar en el sector textil.' },
       ],
     },
   },
@@ -84,10 +84,10 @@ const todosLosProgramas: Programa[] = [
     nombre: 'Aula Masara',
     etiquetas: 'Educación · Formación · Desarrollo personal',
     resumen:
-      'Diseñamos e implementamos programas formativos para la infancia, la juventud, las personas adultas y las personas mayores. Adaptamos cada propuesta a los objetivos de la entidad y al grupo participante.',
+      'Organizamos cursos para todas las edades. Con cada entidad elegimos los temas, desde la seguridad en internet hasta la búsqueda de empleo.',
     imagen: '/img/programas/aula-masara.jpg',
     detalle:
-      'Diseñamos e implementamos programas formativos para la infancia, la juventud, las personas adultas y las personas mayores. Cada propuesta se adapta al grupo y a los objetivos de la entidad: definimos el itinerario, coordinamos al equipo, impartimos las sesiones y evaluamos los resultados y el impacto. Trabajamos habitualmente en programas anuales o bianuales. Combinamos aprendizaje práctico, metodologías participativas y atención a los distintos ritmos para fortalecer capacidades, autonomía y bienestar. Entre las entidades con las que trabajamos están LaFACT (Zona60) y Unió Segona Oportunitat.',
+      'La formación suele durar uno o dos años. Acordamos los objetivos con la entidad, organizamos las sesiones y revisamos los resultados. Por ejemplo, con las personas mayores de LaFACT (Zona60) trabajamos el uso seguro de la tecnología. También colaboramos con Unió Segones Oportunitats.',
     imagenDetalle: '/img/programas/detalle-aula-masara.jpg',
     puntos: [
       'Competencias digitales',
@@ -107,7 +107,7 @@ const todosLosProgramas: Programa[] = [
       'Una red de mentoría donde personas voluntarias, profesionales, empresas y comunidad acompañan a personas en situación de vulnerabilidad. El foco está en el vínculo humano, la escucha activa, la autonomía y la creación de oportunidades reales.',
     imagen: '/img/programas/red-karuna.jpg',
     detalle:
-      'Red Karuna es nuestra red de apoyo y acompañamiento. Karuna significa compasión en sánscrito, y eso es lo que nos mueve: acompañar con el corazón. Creemos en el poder de los vínculos humanos, la escucha profunda y el apoyo mutuo. A través de mentoría, orientación y acompañamiento emocional, fortalecemos la autonomía y el bienestar de las personas.',
+      'En Red Karuna, cada participante puede hablar con una persona mentora sobre sus intereses y explorar opciones de formación.',
     imagenDetalle: '/img/programas/detalle-red-karuna.png',
     puntos: [
       'Mentoría personalizada',
@@ -119,35 +119,35 @@ const todosLosProgramas: Programa[] = [
     ],
   },
   {
-    slug: 'crear-para-sanar',
+    slug: 'crear-para-expresarse',
     numero: '04',
-    nombre: 'Crear para Sanar',
-    etiquetas: 'Arte · Expresión emocional · Reconstrucción personal',
+    nombre: 'Crear para Expresarse',
+    etiquetas: 'Arte · Emociones · Apoyo mutuo',
     resumen:
-      'Un programa sensible y profundo, dirigido a personas que han vivido vulnerabilidad emocional, social o migratoria. A través del arte y la expresión emocional, acompañamos procesos de reconstrucción personal.',
+      'Talleres de arte para expresar lo que a veces cuesta decir con palabras. Cada persona elige qué crear y qué compartir.',
     imagen: '/img/programas/crear-para-sanar.png',
     detalle:
-      'Crear para Sanar es nuestro programa de arte terapéutico. Creemos en el poder transformador de la creatividad. A través de procesos artísticos, espacios de duelo, acompañamiento emocional y expresión creativa, facilitamos la reconstrucción personal y comunitaria. El arte no es lujo, es necesidad.',
+      'Un dibujo, una imagen o un texto pueden ser el punto de partida para hablar de una pérdida o de lo que supone empezar de nuevo en otro país. El equipo propone actividades y acompaña al grupo. También puedes participar sin contar tu historia.',
     imagenDetalle: '/img/programas/detalle-crear-para-sanar.png',
     puntos: [
-      'Procesos creativos terapéuticos',
+      'Creación artística',
       'Espacios de duelo y acompañamiento',
-      'Arte y resiliencia comunitaria',
+      'Escucha en grupo',
       'Expresión emocional',
-      'Reconstrucción personal',
-      'Sanación colectiva',
+      'Decisiones personales',
+      'Apoyo entre participantes',
     ],
   },
   {
     slug: 'territorio-creativo',
     numero: '05',
     nombre: 'Territorio Creativo',
-    etiquetas: 'Educación social · Comunidad · Cultura con impacto',
+    etiquetas: 'Escuelas · Barrios · Cultura',
     resumen:
-      'Educación, conciencia social y comunidad. Talleres de sensibilización, intervenciones creativas y proyectos culturales con impacto social, en colaboración con escuelas, entidades, administraciones y ciudadanía.',
+      'Escuelas, asociaciones y ayuntamientos nos proponen un tema que importa en su barrio. Lo trabajamos juntos a través del arte.',
     imagen: '/img/programas/territorio-creativo.png',
     detalle:
-      'Territorio Creativo es nuestro programa de intervención cultural y educativa. Creemos que la creatividad es un derecho y una herramienta de transformación social. A través de talleres, intervenciones creativas, proyectos culturales y sensibilización comunitaria, generamos espacios donde la educación y la cultura se encuentran con la acción social.',
+      'Una obra colectiva permite que muchas personas aporten algo propio. En la Escola Peter Pan, por ejemplo, 192 alumnos participaron en una jornada de arte textil. Adaptamos la actividad al espacio, al tiempo disponible y a las edades del grupo.',
     imagenDetalle: '/img/programas/detalle-territorio-creativo.png',
     puntos: [
       'Talleres creativos comunitarios',
@@ -155,27 +155,27 @@ const todosLosProgramas: Programa[] = [
       'Intervenciones creativas',
       'Proyectos culturales',
       'Educación participativa',
-      'Impacto colectivo',
+      'Trabajo en equipo',
     ],
   },
   {
     slug: 'masara-lab',
     numero: '06',
     nombre: 'Masara Lab',
-    etiquetas: 'Colaboración institucional · Metodología · Innovación social',
+    etiquetas: 'Entidades · Proyectos · Formación',
     resumen:
-      'El espacio más institucional y profesional de la Fundación. Aquí colaboramos con entidades, empresas y administraciones para diseñar proyectos sociales, formar equipos y transferir nuestra metodología de impacto.',
+      'Ayudamos a ONG, empresas y administraciones públicas a diseñar proyectos sociales y a formar a sus equipos.',
     imagen: '/img/programas/masara-lab.png',
     detalle:
-      'Masara Lab es nuestro espacio de innovación y colaboración. Aquí co-creamos soluciones sociales con entidades, administraciones y empresas. Creemos en la fuerza de la colaboración estratégica, la transferencia metodológica y el diseño de proyectos sostenibles. Masara Lab es donde la innovación social se hace realidad.',
+      'Si tu organización quiere poner en marcha un proyecto, empezamos por concretar a quién va dirigido y qué necesidad aborda. Después acordamos las actividades, el papel de cada equipo y cómo sabremos si el proyecto ha sido útil.',
     imagenDetalle: '/img/programas/detalle-masara-lab.png',
     puntos: [
       'Coproducción de programas',
-      'Transferencia metodológica',
+      'Herramientas para los equipos',
       'Formación profesional',
       'Diseño de proyectos sostenibles',
       'Programas culturales',
-      'Colaboración estratégica',
+      'Evaluación de resultados',
     ],
   },
 ]

@@ -2,9 +2,9 @@ export const inicio = {
   hero: {
     // El titular largo se partió en dos: titular y frase (rediseño Hallmark, diciembre 2026).
     titulo: 'Educamos, creamos y acompañamos.',
-    frase: 'Para reducir desigualdades, fomentar autonomía y tejer comunidad.',
+    frase: 'En nuestros talleres puedes aprender a coser, crear con otras personas o ganar confianza al usar el móvil.',
     texto:
-      'Junto a mujeres, niñas, niños, jóvenes y personas mayores que afrontan desigualdades, impulsamos oportunidades de aprendizaje, autonomía y participación comunitaria.',
+      'Queremos que aprender algo nuevo esté al alcance de todos, a cualquier edad.',
     imagen: '/img/programas/escuela-oficios-taller.jpg',
     nota: 'Una sesión de la Escuela de Oficios Creativos',
     alt: 'Una educadora da una sesión a un grupo de personas mayores sentadas alrededor de una mesa en forma de U',
@@ -15,66 +15,66 @@ export const inicio = {
     // El rótulo escrito a mano de la Fundación (el texto de arriba es su versión para lectores de pantalla).
     rotulo: '/img/inicio/foto-quienes.png',
     parrafos: [
-      'Somos una fundación social nacida en Barcelona dedicada a impulsar procesos de transformación social consciente. Trabajamos con mujeres, infancia y jóvenes en situación de vulnerabilidad a través de programas que integran educación, creatividad y acompañamiento terapéutico como herramientas reales de cambio personal y comunitario.',
-      'Creemos que la dignidad humana se fortalece cuando las personas encuentran espacios seguros para expresarse, crear, aprender y reconstruir su propio camino. Por eso combinamos el trabajo directo con comunidades y la colaboración con entidades para generar un impacto profundo, sostenible y humano.',
+      'Somos una fundación social nacida en Barcelona. Trabajamos con escuelas y entidades del barrio para acercar la formación a quienes encuentran más dificultades para acceder a ella.',
+      'En un mismo taller, una persona puede estar dando su primera puntada y otra enseñando un truco que aprendió en casa. Las dos tienen algo que aportar.',
     ],
-    cita: 'Cuidar es nuestra manera de transformar',
+    cita: 'Aquí también aprendemos de ti.',
   },
   modeloDual: {
-    titulo: 'Modelo Dual de Impacto',
-    subtitulo: 'Dos líneas complementarias que maximizan nuestro impacto transformador',
+    titulo: 'Cómo trabajamos',
+    subtitulo: 'Escuchamos a quienes van a participar y preparamos cada taller con las organizaciones que conocen al grupo.',
     lineas: [
       {
-        titulo: 'Colaboración con Entidades',
+        titulo: 'Con ONG e instituciones',
         parrafos: [
-          'Fortalecemos el ecosistema social mediante alianzas estratégicas con organizaciones, entidades y administraciones.',
-          'Co-creamos proyectos propios o diseñados a medida, desarrollados desde nuestra metodología propia y adaptados a cada contexto y comunidad.',
+          'Partimos de lo que ya ha hecho la entidad y de lo que conoce del grupo.',
+          'Juntos acordamos qué aprender, cómo organizar las sesiones y qué resultados revisar.',
         ],
-        cita: 'Al colaborar conjuntamente en proyectos y metodologías, no solo potenciamos las capacidades internas de las organizaciones, sino que amplificamos el impacto positivo en las personas y comunidades a las que sirven.',
+        cita: 'Cada proyecto comienza con una conversación.',
         puntos: [
-          'Alianzas estratégicas con entidades sociales',
-          'Proyectos propios y diseñados a medida',
-          'Metodología propia y trabajo colaborativo',
-          'Amplificación del impacto comunitario',
+          'Conocemos al grupo',
+          'Acordamos objetivos',
+          'Preparamos las sesiones',
+          'Revisamos los resultados',
         ],
       },
       {
-        titulo: 'Trabajo con la Comunidad',
+        titulo: 'En los talleres',
         parrafos: [
-          'Desarrollamos proyectos de intervención directa en todas las etapas vitales: infancia, juventud, adultez y madurez. Con especial foco en mujeres en situación de vulnerabilidad.',
+          'En los talleres hay personas de distintas edades y experiencias. Adaptamos las actividades para que cada participante pueda seguirlas a su ritmo.',
         ],
-        cita: 'Nuestros programas integran educación, creatividad, arte y acompañamiento emocional para fomentar la conciencia individual y colectiva, el desarrollo personal y la transformación social.',
+        cita: 'Compartir lo que sabes es otra forma de aprender.',
         puntos: [
-          'Intervención en todas las etapas vitales',
-          'Foco especial en mujeres vulnerables',
-          'Procesos artísticos y educación emocional',
-          'Desarrollo personal y comunitario',
+          'Partimos de lo que ya sabes',
+          'Practicamos paso a paso',
+          'Resolvemos dudas en grupo',
+          'Respetamos tu ritmo',
         ],
       },
     ],
   },
   innovacion: {
-    titulo: 'Innovación social a través del arte y la conciencia',
+    titulo: 'Qué hacemos en los talleres',
     texto:
-      'Somos una entidad referente en innovación social y educativa que impulsa procesos de inclusión, bienestar y empoderamiento a través de procesos artísticos, creatividad y educación emocional.',
+      'A veces empezamos con un retal de tela. Otras, con una pregunta sobre cómo proteger los datos del móvil. Lo que aprendemos en grupo sirve también fuera del aula.',
     ejes: [
-      { nombre: 'Arte', texto: 'Herramienta de transformación social', foto: '/img/programas/crear-para-sanar.png', encuadre: '45% 60%', alt: 'Una persona escribe en un cuaderno durante un taller' },
-      { nombre: 'Conciencia', texto: 'Conciencia individual y colectiva', foto: '/img/programas/territorio-creativo.png', encuadre: '45% 50%', alt: 'Una mano apoyada en el hombro de otra persona, en gesto de apoyo' },
-      { nombre: 'Regeneración', texto: 'Economía regenerativa y activismo consciente', foto: '/img/programas/masara-lab.png', encuadre: '20% 100%', alt: 'Un grupo de personas mayores sentadas alrededor de una mesa mira una pantalla' },
+      { nombre: 'Arte', texto: 'Expresar una idea con imágenes y materiales', foto: '/img/programas/crear-para-sanar.png', encuadre: '45% 60%', alt: 'Una persona escribe en un cuaderno durante un taller' },
+      { nombre: 'Apoyo mutuo', texto: 'Pedir ayuda y compartir lo que sabes', foto: '/img/programas/territorio-creativo.png', encuadre: '45% 50%', alt: 'Una mano apoyada en el hombro de otra persona, en gesto de apoyo' },
+      { nombre: 'Tecnología', texto: 'Usar el móvil con seguridad', foto: '/img/programas/masara-lab.png', encuadre: '20% 100%', alt: 'Un grupo de personas mayores sentadas alrededor de una mesa mira una pantalla' },
     ],
   },
   seParte: {
-    titulo: 'Sé parte del cambio',
-    subtitulo: 'Descubre cómo puedes sumarte a nuestra causa, forma parte de nuestra comunidad.',
+    titulo: '¿Cómo quieres participar?',
+    subtitulo: 'Puedes venir como voluntario o proponer una actividad desde tu organización.',
     opciones: [
-      { titulo: 'Entidad', texto: 'Colabora con nosotros desde tu organización social o cultural.', href: '/colabora#entidad' },
-      { titulo: 'Empresa', texto: 'Responsabilidad social corporativa con impacto real y medible.', href: '/colabora#empresas' },
-      { titulo: 'Centro educativo', texto: 'Programas educativos transformadores para tu escuela o instituto.', href: '/colabora#centro-educativo' },
-      { titulo: 'Voluntariado', texto: 'Aporta tu tiempo, talento y corazón a nuestra comunidad.', href: '/colabora#voluntariado' },
+      { titulo: 'Entidad', texto: 'Cuéntanos qué necesita el grupo con el que trabajas.', href: '/colabora#entidad' },
+      { titulo: 'Empresa', texto: 'Patrocina un proyecto o aporta materiales para los talleres.', href: '/colabora#empresas' },
+      { titulo: 'Centro educativo', texto: 'Prepara con nosotros una actividad para tu clase.', href: '/colabora#centro-educativo' },
+      { titulo: 'Voluntariado', texto: 'Comparte lo que sabes o ayuda a preparar una actividad.', href: '/colabora#voluntariado' },
     ],
   },
   apoya: {
-    titulo: 'Únete a nuestra misión',
-    subtitulo: 'Tu donación es un acto de amor que transforma vidas.',
+    titulo: 'Apoya los talleres',
+    subtitulo: 'Tu aportación nos ayuda a dar continuidad a los proyectos.',
   },
 }

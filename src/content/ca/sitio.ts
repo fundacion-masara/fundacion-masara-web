@@ -6,9 +6,9 @@ import type * as es from '../sitio'
 export type { EnlaceNav } from '../sitio'
 
 export const textosSitio: { lema: string; descripcion: string; ubicacion: string } = {
-  lema: 'Transformació social conscient',
+  lema: 'Aprenem plegats, a qualsevol edat.',
   descripcion:
-    'Fundació social de Barcelona que transforma vides a través de l\'art, l\'educació i l\'acompanyament emocional de dones, infància i joves en situació vulnerable.',
+    'A Barcelona i Girona, Masara organitza tallers de costura, art i competències digitals amb escoles, entitats socials i institucions.',
   ubicacion: 'Barcelona, Catalunya',
 }
 
