@@ -714,7 +714,7 @@ li:nth-child(3n) > .nota-testimonio { --nota-giro: -0.4deg; }
 }
 .nota-cruz { color: var(--nota-color); }
 
-/* Innovación: tres círculos a pincel enlazados. El aro es el del símbolo de Masara sin las dos figuras,
+/* Innovación: tres círculos a pincel enlazados, con una foto dentro. El aro es el del símbolo de Masara sin las dos figuras,
    cada uno girado para que no sean iguales; al señalarlo, gira un poco. */
 .ejes { display: grid; gap: var(--spacing-2xl) 0; margin-top: var(--spacing-2xl); }
 .ejes > li { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -735,14 +735,9 @@ li:nth-child(3n) > .nota-testimonio { --nota-giro: -0.4deg; }
   transition: rotate 1000ms var(--ease-out);
 }
 .ejes > li:hover .eje-aro::before { rotate: calc(var(--eje-giro) + 90deg); }
-.eje-aro svg {
-  width: 42%;
-  fill: none;
-  stroke: var(--eje-color);
-  stroke-width: 2.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+/* La foto cabe entera dentro del trazo, sin tocar el círculo de al lado */
+.eje-foto { position: relative; width: 74%; aspect-ratio: 1; overflow: hidden; border-radius: 50%; }
+.eje-foto img { object-fit: cover; }
 @media (min-width: 40rem) {
   .ejes { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 62rem; margin-inline: auto; }
   .eje-aro { width: 112%; max-width: none; }

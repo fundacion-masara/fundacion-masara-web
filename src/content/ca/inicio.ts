@@ -61,9 +61,9 @@ export const inicio: typeof es.inicio = {
     texto:
       'Som una entitat referent en innovació social i educativa que impulsa processos d\'inclusió, benestar i empoderament a través de processos artístics, creativitat i educació emocional.',
     ejes: [
-      { nombre: 'Art', texto: 'Eina de transformació social', icono: '/img/inicio/icono-arte.png' },
-      { nombre: 'Consciència', texto: 'Consciència individual i col·lectiva', icono: '/img/inicio/icono-conciencia.png' },
-      { nombre: 'Regeneració', texto: 'Economia regenerativa i activisme conscient', icono: '/img/inicio/icono-regeneracion.png' },
+      { nombre: 'Art', texto: 'Eina de transformació social', foto: '/img/programas/crear-para-sanar.png', encuadre: '45% 60%', alt: 'Una persona escriu en un quadern durant un taller' },
+      { nombre: 'Consciència', texto: 'Consciència individual i col·lectiva', foto: '/img/programas/territorio-creativo.png', encuadre: '45% 50%', alt: 'Una mà recolzada a l’espatlla d’una altra persona, en gest de suport' },
+      { nombre: 'Regeneració', texto: 'Economia regenerativa i activisme conscient', foto: '/img/programas/masara-lab.png', encuadre: '20% 100%', alt: 'Un grup de persones grans assegudes al voltant d’una taula mira una pantalla' },
     ],
   },
   seParte: {

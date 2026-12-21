@@ -58,9 +58,9 @@ export const inicio: typeof es.inicio = {
     texto:
       'We are a leading organisation in social and educational innovation, driving inclusion, wellbeing and empowerment through artistic processes, creativity and emotional education.',
     ejes: [
-      { nombre: 'Art', texto: 'A tool for social transformation', icono: '/img/inicio/icono-arte.png' },
-      { nombre: 'Awareness', texto: 'Individual and collective awareness', icono: '/img/inicio/icono-conciencia.png' },
-      { nombre: 'Regeneration', texto: 'Regenerative economy and conscious activism', icono: '/img/inicio/icono-regeneracion.png' },
+      { nombre: 'Art', texto: 'A tool for social transformation', foto: '/img/programas/crear-para-sanar.png', encuadre: '45% 60%', alt: 'A person writing in a notebook during a workshop' },
+      { nombre: 'Awareness', texto: 'Individual and collective awareness', foto: '/img/programas/territorio-creativo.png', encuadre: '45% 50%', alt: 'A hand resting on another person’s shoulder in a gesture of support' },
+      { nombre: 'Regeneration', texto: 'Regenerative economy and conscious activism', foto: '/img/programas/masara-lab.png', encuadre: '20% 100%', alt: 'A group of older people sitting around a table, looking at a screen' },
     ],
   },
   seParte: {

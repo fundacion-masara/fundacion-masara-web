@@ -58,9 +58,9 @@ export const inicio = {
     texto:
       'Somos una entidad referente en innovación social y educativa que impulsa procesos de inclusión, bienestar y empoderamiento a través de procesos artísticos, creatividad y educación emocional.',
     ejes: [
-      { nombre: 'Arte', texto: 'Herramienta de transformación social', icono: '/img/inicio/icono-arte.png' },
-      { nombre: 'Conciencia', texto: 'Conciencia individual y colectiva', icono: '/img/inicio/icono-conciencia.png' },
-      { nombre: 'Regeneración', texto: 'Economía regenerativa y activismo consciente', icono: '/img/inicio/icono-regeneracion.png' },
+      { nombre: 'Arte', texto: 'Herramienta de transformación social', foto: '/img/programas/crear-para-sanar.png', encuadre: '45% 60%', alt: 'Una persona escribe en un cuaderno durante un taller' },
+      { nombre: 'Conciencia', texto: 'Conciencia individual y colectiva', foto: '/img/programas/territorio-creativo.png', encuadre: '45% 50%', alt: 'Una mano apoyada en el hombro de otra persona, en gesto de apoyo' },
+      { nombre: 'Regeneración', texto: 'Economía regenerativa y activismo consciente', foto: '/img/programas/masara-lab.png', encuadre: '20% 100%', alt: 'Un grupo de personas mayores sentadas alrededor de una mesa mira una pantalla' },
     ],
   },
   seParte: {
