@@ -1,0 +1,60 @@
+.indice { position: sticky; top: 5.5rem; z-index: 20; display: flex; justify-content: center; gap: 8px; padding: 8px; pointer-events: none; }
+.indice a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--color-ink); color: var(--color-paper); font-weight: 700; pointer-events: auto; }
+.indice a:hover { background: var(--color-accent); }
+.opcion { padding-block: var(--section-gap-s); background: var(--color-paper-2); }
+.opcion:nth-of-type(even) { background: var(--color-paper); }
+.etiqueta { width: fit-content; margin-bottom: 40px; padding: 10px 18px; border-radius: 6px; background: var(--color-ink); color: var(--color-paper); }
+
+.lista { display: grid; gap: 64px 40px; margin-top: 64px; }
+.lista li { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.lista h3 { margin-top: 24px; font-size: var(--text-3xl); line-height: 1.1; }
+.lista h3:global(.mano) { font-size: clamp(2.75rem, 3.6vw, 3.75rem); line-height: 1; color: var(--c); }
+.lista p { margin-top: 8px; max-width: 24ch; font-size: var(--text-lg); line-height: 1.4; color: var(--color-ink-2); }
+
+/* El aro del símbolo de Masara, sin las dos figuras; cada uno girado para que no sean iguales.
+   La imagen deja margen dentro de la caja y se recorta el borde: si no, al girar se intuye un cuadrado. */
+.aro { position: relative; display: grid; place-items: center; width: 15rem; max-width: 100%; aspect-ratio: 480 / 457; color: var(--c); }
+.aro::before {
+  content: ''; position: absolute; inset: -4%; rotate: var(--giro); background: var(--c); pointer-events: none;
+  mask: url(/img/marca/isotipo-rojo.png) center / 92.6% 92.6% no-repeat, radial-gradient(closest-side, transparent 74%, black 75%);
+  mask-composite: intersect; clip-path: inset(2%);
+  transition: rotate 1000ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lista li:hover .aro::before, .aro:focus-visible::before { rotate: calc(var(--giro) + 90deg); }
+.linea { width: 42%; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.silueta { width: 50%; fill: currentColor; }
+
+/* 2A y 2E: círculos grandes con el contenido dentro */
+.grande { gap: 32px; }
+.grande .aro { width: min(100%, 25rem); }
+.dentro { display: flex; flex-direction: column; align-items: center; width: 68%; }
+.dentro h3 { margin-top: 0; }
+
+/* 2C */
+.enlazados { gap: 40px 0; }
+.enlazados .aro { width: 18rem; }
+
+/* 2D y 2F */
+.disco { position: absolute; width: 78%; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; border-radius: 50%; background: var(--c); color: var(--color-paper); }
+.lleno .aro { width: 17rem; }
+.conFoto .aro { width: min(100%, 22rem); }
+
+/* 2E */
+.oculto .aro { cursor: default; border-radius: 50%; outline-offset: 4px; }
+.oculto .linea { width: 6rem; margin-bottom: 16px; }
+.oculto .dentro { grid-area: 1 / 1; transition: opacity 300ms ease, translate 300ms ease; }
+.oculto .detras { opacity: 0; translate: 0 10px; }
+.oculto .detras p { margin: 0; font-size: var(--text-2xl); line-height: 1.25; color: var(--c); }
+.oculto .aro:is(:hover, :focus) .frente { opacity: 0; translate: 0 -10px; }
+.oculto .aro:is(:hover, :focus) .detras { opacity: 1; translate: 0 0; }
+
+@media (min-width: 640px) { .lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 640px) and (max-width: 1100px) {
+  .lista { column-gap: 16px; }
+  .grande { grid-template-columns: 1fr; }
+}
+@media (min-width: 900px) {
+  .enlazados { column-gap: 0; max-width: 62rem; margin-inline: auto; }
+  .enlazados .aro { width: 112%; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { .opcion *, .aro::before { transition: none !important; } }
