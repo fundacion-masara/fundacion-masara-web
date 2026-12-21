@@ -10,10 +10,6 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Web de la Fundación Masara Karuna
 
-> **Esta es la versión nueva de la web (rama `rediseno-hallmark`) y todavía NO está publicada.**
-> Aquí se puede probar todo lo que se quiera. Cada cambio va en una petición de cambios (PR) contra `rediseno-hallmark`, **nunca contra `main`**: `main` es la web que está publicada en fundacionmasara.org.
-> En esta rama, «súbelo» quiere decir fusionar el cambio en `rediseno-hallmark`, no en `main`. Para pasar esta versión a la web publicada hace falta el OK expreso de Guillermo.
-
 Web pública de la Fundación (fundacionmasara.org). Quien pide los cambios es el equipo de la Fundación, no programadores: responde en español, sin jerga, y explica en el resumen de cada cambio qué se verá distinto en la web.
 
 ## Dónde está cada cosa
@@ -30,8 +26,8 @@ Los textos y datos están separados del diseño. Un cambio de contenido se hace 
 | Noticias de Actualidad | `src/content/noticias.ts` |
 | Colabora | `src/content/colabora.ts` |
 | Donaciones y preguntas frecuentes | `src/content/donaciones.ts` |
-| Textos fijos del diseño (botones, títulos de apartado), en los dos idiomas | `src/content/textos.ts` |
-| Versión en catalán de cada fichero de contenido | `src/content/ca/` (mismo nombre que el castellano) |
+| Textos fijos del diseño (botones, títulos de apartado), en los tres idiomas | `src/content/textos.ts` |
+| Versión en catalán y en inglés de cada fichero de contenido | `src/content/ca/` y `src/content/en/` (mismo nombre que el castellano) |
 | Páginas (diseño) | `src/app/[lang]/` |
 | Aviso legal y privacidad | `src/app/[lang]/legal/page.tsx`, `src/app/[lang]/privacy/page.tsx` |
 | Imágenes | `public/img/<sección>/` |
@@ -50,7 +46,7 @@ La web está en castellano (fundacionmasara.org/impacto), en catalán (fundacion
 ## Reglas
 
 - Cambia solo lo que se pide. No reescribas textos, no reordenes secciones ni "mejores" el diseño si no lo piden.
-- Mantén el estilo existente: colores del tema (`primary`, `secondary`, `groc`, `blau`, `destructive`, `foreground`, `background`), tipografía Helvetica, componentes de `src/components/`. Nada de colores sueltos en hexadecimal.
+- Mantén el estilo existente: colores del tema (los de `src/app/tokens.css`), tipografías de la marca (Barrio en títulos, Avera Sans en textos, Avera Sans Brush en notas), componentes de `src/components/`. Nada de colores sueltos en hexadecimal.
 - Noticia nueva: añádela en `src/content/noticias.ts` con `publicada: true`, un `slug` en minúsculas con guiones, fecha ISO y su imagen en `public/img/actualidad/`. Para ocultar una noticia, `publicada: false`; no la borres. Para ocultar un programa, `publicado: false` en `src/content/programas.ts`.
 - Persona nueva en el equipo o el patronato: foto en `public/img/equipo/` o `public/img/patronato/`, en JPG o WebP de menos de 500 KB (redúcela si es más grande).
 - Toda imagen lleva un `alt` que describa lo que se ve.
