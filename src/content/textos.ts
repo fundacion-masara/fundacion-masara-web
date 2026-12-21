@@ -183,7 +183,7 @@ const ca: Textos = {
   comun: {
     saltar: 'Salta al contingut',
     inicioLogo: 'Fundació Masara Karuna, inici',
-    dona: 'Fes un donatiu',
+    dona: 'Dona',
     abrirMenu: 'Obre el menú',
     cerrarMenu: 'Tanca el menú',
     principal: 'Principal',
@@ -202,7 +202,7 @@ const ca: Textos = {
     contactar: 'Contacta',
     colaborarConMasara: 'Col·labora amb Masara',
     verComo: 'Mira com',
-    donarAhora: 'Fes un donatiu',
+    donarAhora: 'Dona',
   },
   inicio: {
     colabora: "Col·labora amb nosaltres",
@@ -285,8 +285,8 @@ const ca: Textos = {
     verMas: "Més informació",
   },
   dona: {
-    metaTitulo: "Fes un donatiu",
-    metaExtra: "Fes un donatiu per Bizum a la Fundació Masara Karuna.",
+    metaTitulo: "Dona",
+    metaExtra: "Dona per Bizum a la Fundació Masara Karuna.",
     porBizum: "Dona per Bizum",
     numero: "Número de Bizum",
     aNombre: "A nom de la",
