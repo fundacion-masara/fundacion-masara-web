@@ -58,7 +58,7 @@ export default async function Inicio(props: PageProps<'/[lang]'>) {
 
       <Hilo className="-mb-lg" />
 
-      {/* Quiénes somos: el título a la izquierda, el texto a la derecha */}
+      {/* Quiénes somos: el rótulo, la frase sobre la acuarela y dos tarjetas */}
       <section className="w-full py-section-gap">
         <div className="container">
           {/* El rótulo a mano de la Fundación, a todo el ancho como en la web anterior; el texto queda para lectores de pantalla y buscadores. */}
@@ -74,19 +74,21 @@ export default async function Inicio(props: PageProps<'/[lang]'>) {
             </h2>
           )}
         </div>
+        {/* La frase principal sobre un panel de acuarela, y los dos textos en tarjetas montadas encima */}
         <div className="container mt-2xl">
-          {/* La frase principal centrada bajo el rótulo, y debajo dos columnas con su propio título */}
-          <p className="lead mx-auto max-w-[44ch] text-center text-2xl text-ink"><TextoVivo texto={hero.texto} /></p>
-          <div className="mx-auto mt-2xl grid max-w-[64rem] gap-xl md:grid-cols-2 md:gap-2xl">
+          <div className="presenta-panel">
+            <p className="presenta-frase"><TextoVivo texto={hero.texto} /></p>
+          </div>
+          <div className="presenta-tarjetas">
             {quienes.parrafos.map((p, i) => (
-              <div key={p.slice(0, 24)} className="relative border-t-2 border-dashed border-rule pt-lg">
-                <h3 className={`text-xl ${i ? 'text-blau' : 'text-granate'}`}><TituloVivo texto={i ? t.enQueCreemos : t.quienesSomos} /></h3>
-                <p className="mt-sm text-ink-2"><TextoVivo texto={p} /></p>
+              <div key={p.slice(0, 24)} className="presenta-tarjeta">
+                <h3 className={`mano ${i ? 'text-blau' : 'text-granate'}`}>{i ? t.enQueCreemos : t.quienesSomos}</h3>
+                <p className="mt-lg text-lg text-ink-2"><TextoVivo texto={p} /></p>
               </div>
             ))}
           </div>
-          <div className="mt-xl flex justify-center">
-            <Link href="/quienes-somos" className="boton boton--discreto">
+          <div className="mt-2xl flex justify-center">
+            <Link href="/quienes-somos" className="boton">
               {t.conoce}
             </Link>
           </div>
