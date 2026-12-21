@@ -1,9 +1,11 @@
 export const impacto = {
   titulo: 'Impacto e Historias',
   subtitulo: 'Testimonios reales de transformación social a través de la educación, el arte y la conciencia',
-  imagen: '/img/impacto/hero.jpg',
+  // Rediseño (diciembre 2026): una sesión real en un aula en lugar de la foto de banco del apretón de manos.
+  imagen: '/img/actualidad/apoyo-emocional-jovenes.png',
+  alt: 'Un grupo de niñas y niños en un aula mira una pantalla durante un taller',
   antetituloTestimonios: 'Impacto real',
-  tituloTestimonios: 'Lo que dicen quienes lo viven',
+  tituloTestimonios: 'Voces que nos unen',
   subtituloTestimonios:
     'Voces de voluntarios, educadores y directores que trabajan codo a codo con nosotros cada día.',
   testimonios: [
@@ -48,12 +50,13 @@ export const impacto = {
   subtituloDonde: 'Nuestra presencia en Cataluña nos permite llegar a comunidades diversas.',
   mapa: '/img/impacto/mapa.png',
   anioCifras: '2026',
+  // lon/lat: posición de cada ciudad en el mapa de Cataluña de la página de Impacto.
   lugares: [
-    { nombre: 'Badalona', texto: 'Programas comunitarios en barrios vulnerables' },
-    { nombre: 'Santa Coloma de Gramenet', texto: 'Formación digital comunitaria para impulsar la autonomía y la inclusión social de mujeres' },
-    { nombre: 'Barcelona', texto: 'Programas comunitarios de inclusión social a través de la costura, la creación textil y el acompañamiento' },
-    { nombre: 'Terrassa', texto: 'Formación digital y bienestar para personas mayores' },
-    { nombre: 'Girona', texto: 'Proyectos de transformación social y empoderamiento comunitario' },
+    { nombre: 'Badalona', lon: 2.247, lat: 41.45, texto: 'Programas comunitarios en barrios vulnerables' },
+    { nombre: 'Santa Coloma de Gramenet', lon: 2.209, lat: 41.452, texto: 'Formación digital comunitaria para impulsar la autonomía y la inclusión social de mujeres' },
+    { nombre: 'Barcelona', lon: 2.17, lat: 41.387, texto: 'Programas comunitarios de inclusión social a través de la costura, la creación textil y el acompañamiento' },
+    { nombre: 'Terrassa', lon: 2.008, lat: 41.563, texto: 'Formación digital y bienestar para personas mayores' },
+    { nombre: 'Girona', lon: 2.821, lat: 41.979, texto: 'Proyectos de transformación social y empoderamiento comunitario' },
   ],
   cifras: [
     { valor: '492', texto: 'Personas participantes únicas', icono: 'personas' },
@@ -65,6 +68,7 @@ export const impacto = {
     { valor: '8', texto: 'Personas voluntarias', icono: 'voluntariado' },
     { valor: '78', texto: 'Horas de voluntariado', icono: 'horas' },
   ],
+  // fotoX: dónde empieza cada foto dentro de experiencia-2026.webp (las seis van en una sola imagen).
   iniciativas: [
     {
       nombre: 'Tejiendo Lazos',

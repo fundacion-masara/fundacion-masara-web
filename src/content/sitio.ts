@@ -84,4 +84,6 @@ export const colaboradores = [
   { nombre: 'Escola Peter Pan', logo: '/img/colaboradores/escola-peter-pan.png', url: 'https://peterpan.cat/' },
   { nombre: 'El Son de la Puntada', logo: '/img/colaboradores/el-son-de-la-puntada.png' },
   { nombre: 'Coser para Ti', logo: '/img/colaboradores/coser-para-ti.png', url: 'https://coserparati.com/' },
+  // Añadido a petición de la Fundación (17/12/2026): Consta, el programa de gestión que usa la Fundación.
+  { nombre: 'Consta', logo: '/img/colaboradores/consta.png', url: 'https://constagestion.app/' },
 ]

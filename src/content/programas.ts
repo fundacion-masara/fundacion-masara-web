@@ -10,6 +10,8 @@ export type Programa = {
   detalle: string
   imagenDetalle: string
   puntos: string[]
+  /** slug de una noticia de Actualidad sobre el programa: su página enseña las fotos y enlaza a la historia. */
+  noticia?: string
   insignia?: {
     nombre: string
     texto: string
@@ -45,6 +47,7 @@ export const introProgramas = {
 const todosLosProgramas: Programa[] = [
   {
     slug: 'escuela-de-oficios-creativos',
+    noticia: 'cuando-un-hombre-cose',
     numero: '01',
     nombre: 'Escuela de Oficios Creativos',
     etiquetas: 'Inclusión · Autoestima · Oportunidades sociolaborales',

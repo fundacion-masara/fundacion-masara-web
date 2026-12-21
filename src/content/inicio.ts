@@ -1,13 +1,19 @@
 export const inicio = {
   hero: {
-    antetitulo: 'Fundación Masara',
-    titulo: 'Educamos, creamos y acompañamos para reducir desigualdades, fomentar autonomía y tejer comunidad.',
+    // El titular largo se partió en dos: titular y frase (rediseño Hallmark, diciembre 2026).
+    titulo: 'Educamos, creamos y acompañamos.',
+    frase: 'Para reducir desigualdades, fomentar autonomía y tejer comunidad.',
     texto:
       'Junto a mujeres, niñas, niños, jóvenes y personas mayores que afrontan desigualdades, impulsamos oportunidades de aprendizaje, autonomía y participación comunitaria.',
-    imagen: '/img/inicio/hero.jpg',
+    imagen: '/img/programas/escuela-oficios-taller.jpg',
+    nota: 'Una sesión de la Escuela de Oficios Creativos',
+    alt: 'Una educadora da una sesión a un grupo de personas mayores sentadas alrededor de una mesa en forma de U',
   },
   quienes: {
-    imagen: '/img/inicio/foto-quienes.png',
+    // Antes era una imagen con el texto escrito a mano; ahora es un título de verdad.
+    titulo: 'El arte de transformar vidas',
+    // El rótulo escrito a mano de la Fundación (el texto de arriba es su versión para lectores de pantalla).
+    rotulo: '/img/inicio/foto-quienes.png',
     parrafos: [
       'Somos una fundación social nacida en Barcelona dedicada a impulsar procesos de transformación social consciente. Trabajamos con mujeres, infancia y jóvenes en situación de vulnerabilidad a través de programas que integran educación, creatividad y acompañamiento terapéutico como herramientas reales de cambio personal y comunitario.',
       'Creemos que la dignidad humana se fortalece cuando las personas encuentran espacios seguros para expresarse, crear, aprender y reconstruir su propio camino. Por eso combinamos el trabajo directo con comunidades y la colaboración con entidades para generar un impacto profundo, sostenible y humano.',
@@ -15,7 +21,6 @@ export const inicio = {
     cita: 'Cuidar es nuestra manera de transformar',
   },
   modeloDual: {
-    antetitulo: 'Nuestro Enfoque',
     titulo: 'Modelo Dual de Impacto',
     subtitulo: 'Dos líneas complementarias que maximizan nuestro impacto transformador',
     lineas: [
@@ -53,9 +58,9 @@ export const inicio = {
     texto:
       'Somos una entidad referente en innovación social y educativa que impulsa procesos de inclusión, bienestar y empoderamiento a través de procesos artísticos, creatividad y educación emocional.',
     ejes: [
-      { nombre: 'Arte', texto: 'Herramienta de transformación social', icono: '/img/inicio/icono-arte.png' },
-      { nombre: 'Conciencia', texto: 'Conciencia individual y colectiva', icono: '/img/inicio/icono-conciencia.png' },
-      { nombre: 'Regeneración', texto: 'Economía regenerativa y activismo consciente', icono: '/img/inicio/icono-regeneracion.png' },
+      { nombre: 'Arte', texto: 'Herramienta de transformación social', foto: '/img/programas/crear-para-sanar.png', encuadre: '45% 60%', alt: 'Una persona escribe en un cuaderno durante un taller' },
+      { nombre: 'Conciencia', texto: 'Conciencia individual y colectiva', foto: '/img/programas/territorio-creativo.png', encuadre: '45% 50%', alt: 'Una mano apoyada en el hombro de otra persona, en gesto de apoyo' },
+      { nombre: 'Regeneración', texto: 'Economía regenerativa y activismo consciente', foto: '/img/programas/masara-lab.png', encuadre: '20% 100%', alt: 'Un grupo de personas mayores sentadas alrededor de una mesa mira una pantalla' },
     ],
   },
   seParte: {
@@ -69,7 +74,7 @@ export const inicio = {
     ],
   },
   apoya: {
-    titulo: 'Apoya nuestra misión',
-    subtitulo: 'Tu donación es un acto de amor que transforma vidas. Elige la forma que mejor se adapte a ti.',
+    titulo: 'Únete a nuestra misión',
+    subtitulo: 'Tu donación es un acto de amor que transforma vidas.',
   },
 }

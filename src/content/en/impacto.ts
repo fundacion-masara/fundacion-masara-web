@@ -1,0 +1,146 @@
+// Versión en inglés de ../impacto.ts: mantener la misma forma.
+import type * as es from '../impacto'
+
+export const impacto: typeof es.impacto = {
+  titulo: 'Impact and Stories',
+  subtitulo: 'Real stories of social transformation through education, art and awareness',
+  imagen: '/img/actualidad/apoyo-emocional-jovenes.png',
+  alt: 'A group of children in a classroom watching a screen during a workshop',
+  antetituloTestimonios: 'Real impact',
+  tituloTestimonios: 'Voices that unite us',
+  subtituloTestimonios: 'Voices of volunteers, educators and directors who work side by side with us every day.',
+  testimonios: [
+    {
+      nombre: 'Aitana Roig',
+      rol: 'Participant in Weaving Futures',
+      texto:
+        'I started the workshops at a time when I was pretty lost in life. I thought I was going to learn to sew and not much else. What I didn’t expect was to leave every session feeling that I had made something worthwhile with my own hands. It sounds small, but when you have been feeling useless for a while, that changes everything.',
+    },
+    {
+      nombre: 'Laura Font',
+      rol: 'Badalona Area Director, Associació Casal dels Infants',
+      texto:
+        'It has been a true privilege to see up close how the Masara Karunâ team has created a deeply safe, warm and trusting space for the women of Casal dels Infants. They have taken care of every detail with immense sensitivity, planning each step with respect and keeping in mind the needs, stories and circumstances of every woman. With a conscious, therapeutic and humble approach, the "Tejiendo Lazos" project has contributed in a very meaningful way to stitching wounds, mending fragments and reconnecting each participant with parts of herself that had perhaps long been silenced. Thank you for such a human, transformative experience, so full of love.',
+    },
+    {
+      nombre: 'Óscar Belmonte',
+      rol: 'Father of a pupil in the Schools programme',
+      texto:
+        'My son is 11 and he came home after the workshop talking about empathy and how his classmates were feeling. I asked him where he had got that from and he told me the name of the foundation. When a child that age comes to you with those thoughts on his own, it says a lot about the work they do in the classroom.',
+    },
+    {
+      nombre: 'Hamid El Khattabi',
+      rol: 'Participant in Conciencia Digital',
+      texto:
+        'I was on my phone all day, but I understood nothing of what was behind it. In the workshops they explained everything from how to protect my data to what artificial intelligence really is. It sounds basic, but now I don’t feel lost when I go online. And with everything that’s going on these days, that is a relief.',
+    },
+    {
+      nombre: 'Mariona Cases',
+      rol: 'Head of a partner school',
+      texto:
+        'We have been working with the foundation for two school years on emotional education and digital awareness workshops. What sets them apart from other proposals we receive is that they don’t turn up with a ready-made workshop and leave. They listen to the teaching staff, adapt to the group and build it with us. It is a real partnership, not a service.',
+    },
+    {
+      nombre: 'Jordi Aymerich',
+      rol: 'Designer, professional collaborator',
+      texto:
+        'I came across Masara Karuna by chance, through a friend who told me about the project. I work as a freelance graphic designer and offered to lend a hand with some visual communication, thinking it would be a matter of a few weeks. That was more than a year ago and I am still here, involved in several projects at once.',
+    },
+  ],
+  tituloDonde: 'Where We Work',
+  subtituloDonde: 'Our presence in Catalonia allows us to reach diverse communities.',
+  mapa: '/img/impacto/mapa.png',
+  anioCifras: '2026',
+  lugares: [
+    { nombre: 'Badalona', lon: 2.247, lat: 41.45, texto: 'Community programmes in vulnerable neighbourhoods' },
+    { nombre: 'Santa Coloma de Gramenet', lon: 2.209, lat: 41.452, texto: 'Community digital training to boost women’s independence and social inclusion' },
+    { nombre: 'Barcelona', lon: 2.17, lat: 41.387, texto: 'Community programmes for social inclusion through sewing, textile creation and support' },
+    { nombre: 'Terrassa', lon: 2.008, lat: 41.563, texto: 'Digital training and wellbeing for older people' },
+    { nombre: 'Girona', lon: 2.821, lat: 41.979, texto: 'Social transformation and community empowerment projects' },
+  ],
+  cifras: [
+    { valor: '492', texto: 'Individual participants', icono: 'personas' },
+    { valor: '6', texto: 'Projects', icono: 'proyectos' },
+    { valor: '89', texto: 'Sessions held', icono: 'sesiones' },
+    { valor: '178', texto: 'Hours of training', icono: 'formacion' },
+    { valor: '3', texto: 'Partner organisations', icono: 'entidades' },
+    { valor: '5', texto: 'Professionals involved', icono: 'profesionales' },
+    { valor: '8', texto: 'Volunteers', icono: 'voluntariado' },
+    { valor: '78', texto: 'Hours of volunteering', icono: 'horas' },
+  ],
+  // Los nombres de los programas y proyectos no se traducen.
+  iniciativas: [
+    {
+      nombre: 'Tejiendo Lazos',
+      programa: 'Tejiendo Futuros',
+      descripcion: 'Sewing, wellbeing and shared skills in two editions with women.',
+      entidad: 'Casal dels Infants',
+      lugar: 'Badalona',
+      duracion: '4 months',
+      cifra: '22',
+      unidad: 'women',
+      fotoX: 18,
+      fotoAlt: 'Women gathered around a work table',
+    },
+    {
+      nombre: 'Chaqueta Trofeo + Costura Deportiva',
+      programa: 'Tejiendo Futuros',
+      descripcion: 'Textile learning, expression and cooperation with young people.',
+      entidad: 'Superacció',
+      lugar: 'Barcelona',
+      duracion: '4 months',
+      cifra: '31',
+      unidad: 'young people',
+      fotoX: 187,
+      fotoAlt: 'Two participants posing together',
+    },
+    {
+      nombre: 'Eco-Dona Tech',
+      programa: 'Aula Masara',
+      descripcion: 'Digital skills to support the inclusion of women.',
+      entidad: 'Unió Segones Oportunitats',
+      lugar: 'Badalona and Santa Coloma',
+      duracion: '9 months',
+      cifra: '27',
+      unidad: 'women',
+      fotoX: 356,
+      fotoAlt: 'Participants in a digital skills session',
+    },
+    {
+      nombre: 'Zona60',
+      programa: 'Aula Masara',
+      descripcion: 'Digital independence, artificial intelligence and online safety for older people.',
+      entidad: 'LaFACT',
+      lugar: 'Terrassa',
+      duracion: '6 months',
+      cifra: '120',
+      unidad: 'people',
+      fotoX: 526,
+      fotoAlt: 'A group in a training session',
+    },
+    {
+      nombre: 'Arpilleras · Tejiendo por la Paz',
+      programa: 'Territorio Creativo',
+      descripcion: 'Textile art with pupils in a day of shared creation.',
+      entidad: 'Escola Peter Pan',
+      lugar: 'Barcelona',
+      duracion: '1 day',
+      cifra: '192',
+      unidad: 'pupils',
+      fotoX: 695,
+      fotoAlt: 'Pupils making textile pieces around a table',
+    },
+    {
+      nombre: 'El Son de la Puntada',
+      programa: 'Charity initiative',
+      descripcion: 'A charity sewing gathering in aid of AECC and AFANOC.',
+      entidad: 'El Son de la Puntada',
+      lugar: 'Sitges',
+      duracion: '1 day',
+      cifra: '100',
+      unidad: 'participants',
+      fotoX: 865,
+      fotoAlt: 'People gathered at a charity sewing event',
+    },
+  ],
+}

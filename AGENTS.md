@@ -26,14 +26,27 @@ Los textos y datos están separados del diseño. Un cambio de contenido se hace 
 | Noticias de Actualidad | `src/content/noticias.ts` |
 | Colabora | `src/content/colabora.ts` |
 | Donaciones y preguntas frecuentes | `src/content/donaciones.ts` |
-| Aviso legal y privacidad | `src/app/legal/page.tsx`, `src/app/privacy/page.tsx` |
+| Textos fijos del diseño (botones, títulos de apartado), en los tres idiomas | `src/content/textos.ts` |
+| Versión en catalán y en inglés de cada fichero de contenido | `src/content/ca/` y `src/content/en/` (mismo nombre que el castellano) |
+| Páginas (diseño) | `src/app/[lang]/` |
+| Aviso legal y privacidad | `src/app/[lang]/legal/page.tsx`, `src/app/[lang]/privacy/page.tsx` |
 | Imágenes | `public/img/<sección>/` |
 | Colores y tipografía | `src/app/globals.css` |
+
+## Tres idiomas: castellano, catalán e inglés
+
+La web está en castellano (fundacionmasara.org/impacto), en catalán (fundacionmasara.org/ca/impacto) y en inglés (fundacionmasara.org/en/impacto). El desplegable de banderas del menú lleva a la misma página en el idioma elegido.
+
+- **Si cambias un texto, cámbialo en los tres idiomas**: en `src/content/<fichero>.ts`, en `src/content/ca/<fichero>.ts` y en `src/content/en/<fichero>.ts`, o en las tres partes de `src/content/textos.ts`. Si no sabes la traducción, avisa en vez de dejar los otros idiomas desfasados.
+- Una noticia o un programa nuevo se añade en los tres ficheros, con el mismo `slug`.
+- Los nombres de programas («Escuela de Oficios Creativos», «Tejiendo Futuros», «Aula Masara»…) no se traducen.
+- El aviso legal y la privacidad solo están en castellano; en catalán y en inglés se muestran con un aviso.
+- Los enlaces internos se escriben sin `/ca` ni `/en` (`href="/colabora"`): el componente de enlace lo añade solo.
 
 ## Reglas
 
 - Cambia solo lo que se pide. No reescribas textos, no reordenes secciones ni "mejores" el diseño si no lo piden.
-- Mantén el estilo existente: colores del tema (`primary`, `secondary`, `groc`, `blau`, `destructive`, `foreground`, `background`), tipografía Helvetica, componentes de `src/components/`. Nada de colores sueltos en hexadecimal.
+- Mantén el estilo existente: colores del tema (los de `src/app/tokens.css`), tipografías de la marca (Barrio en títulos, Avera Sans en textos, Avera Sans Brush en notas), componentes de `src/components/`. Nada de colores sueltos en hexadecimal.
 - Noticia nueva: añádela en `src/content/noticias.ts` con `publicada: true`, un `slug` en minúsculas con guiones, fecha ISO y su imagen en `public/img/actualidad/`. Para ocultar una noticia, `publicada: false`; no la borres. Para ocultar un programa, `publicado: false` en `src/content/programas.ts`.
 - Persona nueva en el equipo o el patronato: foto en `public/img/equipo/` o `public/img/patronato/`, en JPG o WebP de menos de 500 KB (redúcela si es más grande).
 - Toda imagen lleva un `alt` que describa lo que se ve.

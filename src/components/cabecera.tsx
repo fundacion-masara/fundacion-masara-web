@@ -1,50 +1,72 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/enlace'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ChevronDown, Menu, X } from 'lucide-react'
-import { navegacion } from '@/content/sitio'
+import { navegacion as navegacionEs } from '@/content/sitio'
+import { navegacion as navegacionCa } from '@/content/ca/sitio'
+import { navegacion as navegacionEn } from '@/content/en/sitio'
+import { textos } from '@/content/textos'
+import { useIdioma } from './idioma'
+import { SelectorIdioma } from './selector-idioma'
+import { elegir, sinIdioma } from '@/lib/idioma'
 
 export function Cabecera() {
-  const ruta = usePathname()
+  const ruta = sinIdioma(usePathname())
   return <CabeceraRuta key={ruta} ruta={ruta} />
 }
 
 function CabeceraRuta({ ruta }: { ruta: string }) {
   const [abierto, setAbierto] = useState(false)
+  const lang = useIdioma()
+  const t = textos(lang).comun
+  const navegacion = elegir(lang, { es: navegacionEs, ca: navegacionCa, en: navegacionEn })
+
+  // Con el menú móvil abierto, la página de detrás no se desplaza; Escape lo cierra.
+  useEffect(() => {
+    if (!abierto) return
+    const anterior = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const alPulsar = (e: KeyboardEvent) => e.key === 'Escape' && setAbierto(false)
+    window.addEventListener('keydown', alPulsar)
+    return () => {
+      document.body.style.overflow = anterior
+      window.removeEventListener('keydown', alPulsar)
+    }
+  }, [abierto])
 
   const activa = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(href))
-  const enlace = (href: string) =>
-    `font-paragraph text-base font-medium transition-colors px-4 py-2 rounded-lg ${
-      activa(href) ? 'text-primary' : 'text-foreground hover:text-primary'
-    }`
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-foreground/8 bg-background/98 backdrop-blur-md">
-      <div className="mx-auto max-w-[100rem] bg-background px-6 md:px-8 lg:px-12">
-        <div className="flex h-24 items-center justify-between">
-          <Link href="/" className="flex shrink-0 items-center justify-center" aria-label="Fundación Masara Karuna, inicio">
-            <Image src="/img/marca/logo.png" alt="Masara Karuna Logo" width={120} height={60} className="h-auto w-[120px]" priority />
+    <header className="sticky top-0 z-50 w-full border-b border-rule bg-paper">
+      <div className="container">
+        <div className="flex h-20 items-center justify-between gap-lg">
+          <Link
+            href="/"
+            className="flex shrink-0 items-center rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+            aria-label={t.inicioLogo}
+          >
+            <Image src="/img/marca/logo.png" alt="" width={120} height={60} className="h-auto w-[104px]" priority />
           </Link>
 
-          <nav aria-label="Principal" className="hidden flex-1 items-center justify-center gap-1 lg:flex">
+          <nav aria-label={t.principal} className="hidden flex-1 items-center justify-end gap-3xs lg:flex">
             {navegacion.map((item) =>
               item.hijos ? (
                 <div key={item.href} className="group relative">
-                  <Link href={item.href} className={`${enlace(item.href)} flex items-center gap-1.5`}>
+                  <Link href={item.href} className="enlace-nav" aria-current={activa(item.href) ? 'page' : undefined}>
                     {item.texto}
-                    <ChevronDown className="size-4 transition-transform group-hover:rotate-180" aria-hidden="true" />
+                    <ChevronDown
+                      className="size-4 transition-transform duration-200 group-hover:rotate-180 motion-reduce:transition-none"
+                      aria-hidden="true"
+                    />
                   </Link>
-                  <div className="invisible absolute left-0 top-full pt-2 opacity-0 transition-all duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                    <ul className="min-w-60 rounded-xl border border-foreground/10 bg-background p-2 shadow-lg">
+                  <div className="invisible absolute left-0 top-full pt-xs opacity-0 transition-opacity duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 motion-reduce:transition-none">
+                    <ul className="min-w-60 rounded-card border border-rule bg-paper p-xs">
                       {item.hijos.map((hijo) => (
                         <li key={hijo.href}>
-                          <Link
-                            href={hijo.href}
-                            className="block rounded-lg px-4 py-2 font-paragraph text-sm text-foreground hover:bg-foreground/5 hover:text-primary"
-                          >
+                          <Link href={hijo.href} className="enlace-nav w-full">
                             {hijo.texto}
                           </Link>
                         </li>
@@ -53,52 +75,60 @@ function CabeceraRuta({ ruta }: { ruta: string }) {
                   </div>
                 </div>
               ) : (
-                <Link key={item.href} href={item.href} className={enlace(item.href)}>
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="enlace-nav"
+                  aria-current={activa(item.href) ? 'page' : undefined}
+                >
                   {item.texto}
                 </Link>
               ),
             )}
+            <SelectorIdioma ruta={ruta} className="ml-xs" />
+            <Link href="/donaciones" className="boton ml-md">
+              {t.dona}
+            </Link>
           </nav>
 
-          <div className="hidden shrink-0 items-center gap-4 lg:flex">
-            <Link
-              href="/donaciones"
-              className="rounded-full bg-primary px-7 py-2.5 font-paragraph font-semibold text-primary-foreground transition-all duration-300 hover:bg-primary/90 hover:shadow-lg"
+          <div className="flex items-center lg:hidden">
+            <SelectorIdioma ruta={ruta} />
+            <button
+              type="button"
+              onClick={() => setAbierto((v) => !v)}
+              className="enlace-nav"
+              aria-expanded={abierto}
+              aria-controls="menu-movil"
+              aria-label={abierto ? t.cerrarMenu : t.abrirMenu}
             >
-              Dona
-            </Link>
+              {abierto ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
+            </button>
           </div>
-
-          <button
-            type="button"
-            onClick={() => setAbierto((v) => !v)}
-            className="p-2 text-foreground transition-colors hover:text-primary lg:hidden"
-            aria-expanded={abierto}
-            aria-controls="menu-movil"
-            aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'}
-          >
-            {abierto ? <X className="size-6" /> : <Menu className="size-6" />}
-          </button>
         </div>
       </div>
 
       {abierto && (
         <nav
           id="menu-movil"
-          aria-label="Principal"
-          className="max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-foreground/8 bg-background lg:hidden"
+          aria-label={t.principal}
+          className="max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-rule bg-paper lg:hidden"
         >
-          <ul className="space-y-1 px-6 py-4">
+          <ul className="container flex flex-col gap-3xs py-md">
             {navegacion.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} onClick={() => setAbierto(false)} className={`block ${enlace(item.href)}`}>
+                <Link
+                  href={item.href}
+                  onClick={() => setAbierto(false)}
+                  className="enlace-nav w-full text-lg"
+                  aria-current={activa(item.href) ? 'page' : undefined}
+                >
                   {item.texto}
                 </Link>
                 {item.hijos && (
-                  <ul className="mb-2 ml-4 border-l border-foreground/10 pl-3">
+                  <ul className="mb-xs ml-md border-l border-rule pl-xs">
                     {item.hijos.map((hijo) => (
                       <li key={hijo.href}>
-                        <Link href={hijo.href} onClick={() => setAbierto(false)} className="block px-4 py-2 font-paragraph text-sm text-foreground/70 hover:text-primary">
+                        <Link href={hijo.href} onClick={() => setAbierto(false)} className="enlace-nav w-full text-muted">
                           {hijo.texto}
                         </Link>
                       </li>
@@ -107,12 +137,9 @@ function CabeceraRuta({ ruta }: { ruta: string }) {
                 )}
               </li>
             ))}
-            <li className="pt-3">
-              <Link
-                href="/donaciones"
-                className="block rounded-full bg-primary px-7 py-3 text-center font-paragraph font-semibold text-primary-foreground"
-              >
-                Dona
+            <li className="pt-sm">
+              <Link href="/donaciones" onClick={() => setAbierto(false)} className="boton w-full justify-center">
+                {t.dona}
               </Link>
             </li>
           </ul>

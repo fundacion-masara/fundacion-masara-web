@@ -16,6 +16,8 @@ export type Noticia = {
   titulo: string
   resumen: string
   imagen: string
+  /** Fotos pequeñas para mostrar sueltas en lugar de la imagen grande (cuando la imagen es una tira de poca resolución). */
+  galeria?: { src: string; alt: string; ancho: number; alto: number }[]
   imagenAlt?: string
   cuerpo: Bloque[]
   publicada: boolean
@@ -27,6 +29,34 @@ const h2 = (texto: string): Bloque => ({ tipo: 'h2', texto })
 const lista = (...items: string[]): Bloque => ({ tipo: 'lista', items })
 
 export const noticias: Noticia[] = [
+  // BORRADOR, oculto (publicada: false) hasta que Lina y Sara escriban sus frases y lo aprueben.
+  // Sus citas NO se inventan: los huecos [PENDIENTE…] los rellenan ellas con sus palabras.
+  // Antes de publicarlo: cambiar la imagen por una foto real de ellas trabajando, poner la fecha
+  // del día, pasar publicada a true y añadir la versión en catalán en src/content/ca/noticias.ts.
+  {
+    slug: 'inversion-humana',
+    wixId: '',
+    fecha: '2026-12-18',
+    titulo: 'Inversión humana: el tiempo que recuperamos para las personas',
+    resumen:
+      'Cada hora que dedicamos a papeles es una hora que no pasamos con las personas. Lina y Sara cuentan cómo ordenar la gestión diaria de la Fundación con Consta les ha devuelto parte de ese tiempo.',
+    imagen: '/img/colaboradores/consta.png',
+    publicada: false,
+    etiquetas: ['FundacionMasara', 'InversionHumana', 'TercerSector', 'Gestion'],
+    cuerpo: [
+      { tipo: 'cita', texto: '¿Cuánto tiempo de una fundación se queda en los papeles?' },
+      p('En una fundación pequeña, las mismas personas que dan un taller por la mañana son las que por la tarde revisan facturas, cuadran pagos y preparan la documentación de una subvención. Es un trabajo invisible, necesario y que no se puede dejar de hacer. Pero cada hora que se va en eso es una hora que no está en el aula, en el taller o al lado de alguien que lo necesita.'),
+      p('Por eso, cuando hablamos de inversión en la Fundación Masara Karuna, no hablamos solo de dinero. Hablamos de tiempo y de atención: de dónde ponemos a las personas que formamos el equipo.'),
+      h2('El día a día antes'),
+      p('[PENDIENTE: Lina cuenta, con sus palabras, cómo era la gestión diaria antes: facturas, pagos, papeles, cuánto tiempo se llevaba y cómo se vivía.]'),
+      h2('Lo que cambió con Consta'),
+      p('Consta es el programa de gestión que usa la Fundación y una de las entidades que colaboran con nosotros. Con él llevamos el día a día administrativo: las facturas y el resto de la gestión que antes estaba repartida entre hojas, correos y carpetas.'),
+      p('[PENDIENTE: Sara cuenta, con sus palabras, qué ha cambiado en su día a día, sobre todo con las facturas: qué se ha simplificado y qué tiempo le ha devuelto.]'),
+      h2('Lo que hacemos con ese tiempo'),
+      p('[PENDIENTE: Lina o Sara cuentan a qué dedican ahora el tiempo que antes se iba en gestión: talleres, acompañamiento, nuevos proyectos.]'),
+      p('Las herramientas no transforman vidas; las personas sí. Pero elegir bien las herramientas es también una forma de cuidar a quienes hacen ese trabajo, y de que su tiempo vaya a donde más falta hace.'),
+    ],
+  },
   {
     slug: 'costura-y-acompanamiento-con-jovenes-de-superaccio',
     wixId: '',
@@ -53,6 +83,14 @@ export const noticias: Noticia[] = [
     resumen:
       'Un innovador taller de costura en Madrid está empoderando a jóvenes migrantes africanos, no solo enseñándoles un oficio, sino también fomentando la integración social y el desarrollo personal a través de la creatividad y el trabajo en comunidad.',
     imagen: '/img/actualidad/cuando-un-hombre-cose.png',
+    // La imagen original es una tira de cinco fotos muy pequeñas; se muestran sueltas para que no se vean pixeladas.
+    galeria: [
+      { src: '/img/actualidad/cuando-un-hombre-cose-1.png', alt: 'Unas manos cosen una prenda de punto verde', ancho: 95, alto: 173 },
+      { src: '/img/actualidad/cuando-un-hombre-cose-2.png', alt: 'Manga de una chaqueta gris con el puño forrado de tela de cuadros', ancho: 129, alto: 173 },
+      { src: '/img/actualidad/cuando-un-hombre-cose-3.png', alt: 'Unas manos cosen a mano una tela de cuadros con aguja e hilo', ancho: 97, alto: 173 },
+      { src: '/img/actualidad/cuando-un-hombre-cose-4.png', alt: 'Interior de una chaqueta con forro estampado y una etiqueta de cuero', ancho: 96, alto: 173 },
+      { src: '/img/actualidad/cuando-un-hombre-cose-5.png', alt: 'Un joven trabaja en el taller junto a una formadora', ancho: 98, alto: 173 },
+    ],
     publicada: true,
     etiquetas: [
       'FundacionMasara', 'BienestarEmocional', 'InnovacionSocial', 'ImpactoSocial', 'InclusionSocial',
@@ -367,4 +405,9 @@ export function formatearFecha(iso: string) {
     month: 'long',
     year: 'numeric',
   })
+}
+
+/** Encuadre de la portada: un logo se ve entero y con aire; una foto llena el hueco. */
+export function encuadrePortada(src: string) {
+  return src.includes('/colaboradores/') ? 'object-contain p-[14%]' : 'object-cover'
 }
