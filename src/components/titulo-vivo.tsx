@@ -5,7 +5,7 @@ import { Fragment, type CSSProperties } from 'react'
  * con los colores del logotipo de Masara (como el título de la portada).
  * En reposo se ve en el color normal; las letras son texto normal, así que se lee tal cual.
  */
-const tonos = ['--color-terracota', '--color-ink', '--color-verde-oscuro', '--color-granate', '--color-blau', '--color-groc']
+const tonos = ['--color-terracota', '--color-verde-oscuro', '--color-granate', '--color-blau', '--color-groc']
 
 export function TituloVivo({ texto }: { texto: string }) {
   let n = 0
