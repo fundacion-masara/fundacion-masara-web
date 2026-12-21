@@ -5,79 +5,79 @@ export const inicio: typeof es.inicio = {
   hero: {
     // El titular largo se partió en dos: titular y frase (rediseño Hallmark, diciembre 2026).
     titulo: 'Eduquem, creem i acompanyem.',
-    frase: 'Per reduir desigualtats, fomentar l\'autonomia i teixir comunitat.',
+    frase: 'Treballem per reduir les desigualtats i perquè cadascú pugui decidir per si mateix i participar en la vida del seu entorn.',
     texto:
-      'Al costat de dones, nenes, nens, joves i persones grans que afronten desigualtats, impulsem oportunitats d\'aprenentatge, autonomia i participació comunitària.',
+      'Als nostres tallers hi ha qui aprèn a cosir i qui vol fer servir el mòbil amb més seguretat. Treballem amb dones, infants, joves i persones grans que afronten desigualtats.',
     imagen: '/img/programas/escuela-oficios-taller.jpg',
     nota: 'Una sessió de la Escuela de Oficios Creativos',
     alt: 'Una educadora fa una sessió amb un grup de persones grans assegudes al voltant d\'una taula en forma de U',
   },
   quienes: {
     // Antes era una imagen con el texto escrito a mano; ahora es un título de verdad.
-    titulo: 'L\'art de transformar vides',
+    titulo: 'Aprendre i crear en comunitat',
     // El rótulo escrito a mano de la Fundación (el texto de arriba es su versión para lectores de pantalla).
     rotulo: '/img/inicio/foto-quienes.png',
     parrafos: [
-      'Som una fundació social nascuda a Barcelona dedicada a impulsar processos de transformació social conscient. Treballem amb dones, infància i joves en situació de vulnerabilitat a través de programes que integren educació, creativitat i acompanyament terapèutic com a eines reals de canvi personal i comunitari.',
-      'Creiem que la dignitat humana es reforça quan les persones troben espais segurs per expressar-se, crear, aprendre i reconstruir el seu propi camí. Per això combinem el treball directe amb comunitats i la col·laboració amb entitats per generar un impacte profund, sostenible i humà.',
+      'Vam néixer a Barcelona. Acompanyem dones, infants i joves en situacions de vulnerabilitat. Als nostres programes combinem educació, creativitat i acompanyament terapèutic.',
+      'Per aprendre cal poder preguntar, equivocar-se i tornar-ho a provar. Treballem amb grups i entitats del barri perquè cadascú trobi un espai segur on expressar-se i decidir com continuar.',
     ],
-    cita: 'Cuidar és la nostra manera de transformar',
+    cita: 'Tenir cura comença per escoltar',
   },
   modeloDual: {
-    titulo: 'Model Dual d\'Impacte',
-    subtitulo: 'Dues línies complementàries que maximitzen el nostre impacte transformador',
+    titulo: 'Com treballem',
+    subtitulo: 'Dissenyem projectes amb altres entitats i treballem directament amb els grups.',
     lineas: [
       {
-        titulo: 'Col·laboració amb Entitats',
+        titulo: 'Amb les entitats',
         parrafos: [
-          'Enfortim l\'ecosistema social mitjançant aliances estratègiques amb organitzacions, entitats i administracions.',
-          'Co-creem projectes propis o dissenyats a mida, desenvolupats des de la nostra metodologia pròpia i adaptats a cada context i comunitat.',
+          'Una escola, una associació o un ajuntament coneix de prop el seu entorn.',
+          'De vegades partim d’un programa de Masara. D’altres, dissenyem el projecte des de l’inici amb l’entitat. En tots dos casos adaptem el mètode al grup.',
         ],
-        cita: 'En col·laborar conjuntament en projectes i metodologies, no només potenciem les capacitats internes de les organitzacions, sinó que amplifiquem l\'impacte positiu en les persones i comunitats a les quals serveixen.',
+        cita: 'Compartim amb els equips maneres de treballar que poden incorporar al dia a dia.',
         puntos: [
-          'Aliances estratègiques amb entitats socials',
-          'Projectes propis i dissenyats a mida',
-          'Metodologia pròpia i treball col·laboratiu',
-          'Amplificació de l\'impacte comunitari',
+          'Aliances amb entitats socials',
+          'Programes propis i projectes a mida',
+          'Una metodologia que compartim amb els equips',
+          'Més oportunitats de participació al barri',
         ],
       },
       {
-        titulo: 'Treball amb la Comunitat',
+        titulo: 'Amb la comunitat',
         parrafos: [
-          'Desenvolupem projectes d\'intervenció directa en totes les etapes vitals: infància, joventut, adultesa i maduresa. Amb un focus especial en dones en situació de vulnerabilitat.',
+          'Treballem amb persones de totes les edats, des de la infància fins a la vellesa. Parem especial atenció a les dones que afronten desigualtats.',
         ],
-        cita: 'Els nostres programes integren educació, creativitat, art i acompanyament emocional per fomentar la consciència individual i col·lectiva, el desenvolupament personal i la transformació social.',
+        cita: 'Als tallers hi ha temps per crear, parlar del que sentim i escoltar com ho viuen els altres.',
         puntos: [
-          'Intervenció en totes les etapes vitals',
-          'Focus especial en dones vulnerables',
-          'Processos artístics i educació emocional',
-          'Desenvolupament personal i comunitari',
+          'Activitats per a totes les edats',
+          'Programes per a dones que afronten desigualtats',
+          'Art i educació emocional',
+          'Desenvolupament personal i participació en la comunitat',
         ],
       },
     ],
   },
   innovacion: {
-    titulo: 'Innovació social a través de l\'art i la consciència',
+    titulo: 'Art i educació emocional',
     texto:
-      'Som una entitat referent en innovació social i educativa que impulsa processos d\'inclusió, benestar i empoderament a través de processos artístics, creativitat i educació emocional.',
+      'Un tros de roba pot servir per explicar una història. A partir del que crea cadascú, el grup troba altres maneres d’expressar el que sent i de conèixer-se.',
     ejes: [
-      { nombre: 'Art', texto: 'Eina de transformació social', foto: '/img/programas/crear-para-sanar.png', encuadre: '45% 60%', alt: 'Una persona escriu en un quadern durant un taller' },
-      { nombre: 'Consciència', texto: 'Consciència individual i col·lectiva', foto: '/img/programas/territorio-creativo.png', encuadre: '45% 50%', alt: 'Una mà recolzada a l’espatlla d’una altra persona, en gest de suport' },
-      { nombre: 'Regeneració', texto: 'Economia regenerativa i activisme conscient', foto: '/img/programas/masara-lab.png', encuadre: '20% 100%', alt: 'Un grup de persones grans assegudes al voltant d’una taula mira una pantalla' },
+      { nombre: 'Art', texto: 'Donar forma a una idea i compartir-la.', foto: '/img/programas/crear-para-sanar.png', encuadre: '45% 60%', alt: 'Una persona escriu en un quadern durant un taller' },
+      { nombre: 'Consciència', texto: 'Reconèixer el que sentim i escoltar els altres.', foto: '/img/programas/territorio-creativo.png', encuadre: '45% 50%', alt: 'Una mà recolzada a l’espatlla d’una altra persona, en gest de suport' },
+      { nombre: 'Regeneració', texto: 'Economia regenerativa i participació social conscient.', foto: '/img/programas/masara-lab.png', encuadre: '20% 100%', alt: 'Un grup de persones grans assegudes al voltant d’una taula mira una pantalla' },
     ],
   },
   seParte: {
-    titulo: 'Sigues part del canvi',
-    subtitulo: 'Descobreix com pots sumar-te a la nostra causa i forma part de la nostra comunitat.',
+    titulo: 'Com participar-hi',
+    subtitulo: 'Pots col·laborar pel teu compte o des d’una organització.',
     opciones: [
-      { titulo: 'Entitat', texto: 'Col·labora amb nosaltres des de la teva organització social o cultural.', href: '/colabora#entidad' },
-      { titulo: 'Empresa', texto: 'Responsabilitat social corporativa amb impacte real i mesurable.', href: '/colabora#empresas' },
-      { titulo: 'Centre educatiu', texto: 'Programes educatius transformadors per a la teva escola o institut.', href: '/colabora#centro-educativo' },
-      { titulo: 'Voluntariat', texto: 'Aporta el teu temps, talent i cor a la nostra comunitat.', href: '/colabora#voluntariado' },
+      { titulo: 'Entitat', texto: 'Tens al cap un projecte per a la teva entitat social o cultural? El podem dissenyar plegats.', href: '/colabora#entidad' },
+      { titulo: 'Empresa', texto: 'La teva empresa pot patrocinar un projecte o aportar materials i serveis.', href: '/colabora#empresas' },
+      { titulo: 'Centre educatiu', texto: 'Adaptem els tallers a l’edat de l’alumnat de la teva escola o institut.', href: '/colabora#centro-educativo' },
+      { titulo: 'Voluntariat', texto: 'Pots participar en activitats i esdeveniments o col·laborar des de casa.', href: '/colabora#voluntariado' },
     ],
   },
   apoya: {
-    titulo: 'Uneix-te a la nostra missió',
-    subtitulo: 'La teva donació és un acte d\'amor que transforma vides.',
+    titulo: 'Dona suport als programes de Masara',
+    subtitulo: 'La teva aportació ajuda a donar continuïtat als tallers i a l’acompanyament.',
   },
 }

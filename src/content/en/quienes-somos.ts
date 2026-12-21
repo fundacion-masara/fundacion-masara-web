@@ -2,22 +2,22 @@
 import type * as es from '../quienes-somos'
 
 export const quienesSomos: typeof es.quienesSomos = {
-  titulo: 'About Us',
-  frase: 'A social foundation in Barcelona working with education, creativity, art and the development of awareness.',
+  titulo: 'About us',
+  frase: 'We’re a social foundation based in Barcelona. We use education and art to explore our experiences as individuals and as a group.',
   texto:
-    'We are a social foundation that drives personal and community transformation through education, creativity, art and the development of awareness. We work with women, children and young people in vulnerable situations, creating safe spaces where they can learn, express themselves and regain confidence. This becomes a real way to rebuild opportunities, strengthen self-esteem and open up new paths in life. We believe that social transformation does not come from policies or structures alone, but also from the human processes that strengthen dignity, creativity and a sense of community.',
+    'We bring education, creativity and art together to support the changes people want for themselves and their communities. We work with women, children and young people facing inequality. Our workshops give them space to learn, express themselves and regain confidence in their abilities. We believe that alongside social policy, everyday relationships matter because they can respect each person’s dignity and foster a sense of belonging.',
   foto: '/img/programas/detalle-crear-para-sanar.png',
   nota: 'A Crear para Sanar workshop',
   alt: 'Several people working with fabrics, patterns and papers on a workshop table',
 }
 
 export const valores: typeof es.valores = [
-  { nombre: 'Positive Activism', texto: 'We believe in transformative action rooted in love, hope and building solutions together.' },
-  { nombre: 'Creativity', texto: 'Art and creativity are powerful tools for expression, healing and personal and collective empowerment.' },
-  { nombre: 'Closeness', texto: 'We work through closeness, active listening and deep respect for each person and their story.' },
-  { nombre: 'Sensitivity', texto: 'We nurture empathy, compassion and the ability to connect with our own emotions and those of others.' },
-  { nombre: 'Social Transformation', texto: 'We work for deep, lasting change that improves the quality of life of people and communities.' },
-  { nombre: 'Awareness', texto: 'We encourage self-knowledge, reflection and conscious decision-making for a fuller life.' },
+  { nombre: 'Positive Activism', texto: 'We work with the people directly affected to find solutions, guided by care and hope.' },
+  { nombre: 'Creativity', texto: 'Creating together can help us express how we feel and trust our judgement.' },
+  { nombre: 'Closeness', texto: 'We listen to each person, respect their story and follow their pace.' },
+  { nombre: 'Sensitivity', texto: 'We pay attention to our feelings and try to understand how others feel.' },
+  { nombre: 'Social Transformation', texto: 'We work with communities to make improvements in everyday life last.' },
+  { nombre: 'Awareness', texto: 'We take time to reflect on who we are and how we want to live.' },
 ]
 
 export const equipo: typeof es.equipo = [
@@ -37,15 +37,15 @@ export const equipo: typeof es.equipo = [
 
 export const equipoPresentacion: typeof es.equipoPresentacion = {
   antetitulo: 'Team and Collaborators',
-  titulo: 'A team whose support is rooted in experience',
+  titulo: 'The Masara team',
   parrafos: [
-    'At Masara, professionals and collaborators design and carry out the Foundation’s projects together. We share an outlook that recognises each person beyond their background or path in life. We work through listening, respect for each process and compassion in action. We bring experience in education, psychosocial support, creativity and crafts, along with years of training and personal growth.',
-    'The whole team brings “The thread that unites us”, Masara’s methodology, into their work. We combine hands-on learning, creativity and support to strengthen independence and build bonds, adapting each proposal to the people and the organisation we work with.',
+    'Our team and the people who work with us design and run the Foundation’s projects. Our backgrounds include education, psychosocial support, the arts and practical trades. We share years of training and an approach that starts with listening to each person.',
+    'We call our approach “El hilo que nos une” (The thread that connects us). It combines practical learning, creativity and support. We adapt each project with our partners so participants can become more independent and support one another.',
   ],
 }
 
 export const patronato: typeof es.patronato = {
-  texto: 'The governing body that ensures the foundation fulfils its mission',
+  texto: 'The board of trustees governs the Foundation and makes sure it fulfils its mission.',
   miembros: [
     { nombre: 'Magín Pont Clemente', cargo: 'Chair and founder', foto: '/img/patronato/magin-pont.jpg' },
     { nombre: 'Sara Compte Durán', cargo: 'Secretary and founder', foto: '/img/patronato/sara-compte.jpg' },
@@ -57,22 +57,22 @@ export const patronato: typeof es.patronato = {
 
 export const transparencia: typeof es.transparencia = {
   antetitulo: 'Our commitment',
-  titulo: 'Full Transparency',
+  titulo: 'Transparency',
   texto:
-    'We believe transparency matters. We share information about our operations, impact and management so you can see exactly how we work and the impact we create.',
+    'Find out how we work, what we achieve and how we manage the Foundation’s resources.',
   documentos: [
-    { nombre: 'Annual Reports', texto: 'Detailed documents on our activities, results and financial management.' },
+    { nombre: 'Annual reports', texto: 'Our activities, results and finances for each year.' },
     {
-      nombre: 'Code of Conduct and Good Practice',
-      texto: 'The ethical principles and standards of behaviour that guide our work.',
+      nombre: 'Code of conduct and good practice',
+      texto: 'The ethical principles and guidelines we follow in our daily work.',
       url: 'https://drive.google.com/file/d/1_DuzzHO9Bv8eZ3TtAA27llZNpADNTR3B/preview',
     },
     {
       nombre: 'Governance',
-      texto: 'Information about our organisational structure and decision-making.',
+      texto: 'How we organise our work and make decisions.',
       url: 'https://drive.google.com/file/d/17nv0_P8w84zBIIsqhk9s_YJ6W0x1iy_L/preview',
     },
-    { nombre: 'Audits', texto: 'Independent checks of our operations and regulatory compliance.' },
+    { nombre: 'Audits', texto: 'Independent reviews of our work and compliance with regulations.' },
   ],
   documentosUrl: 'https://drive.google.com/file/d/1l2yY9Y75pxpde2ZL3TspCM-A4xmEem6J/preview',
 }

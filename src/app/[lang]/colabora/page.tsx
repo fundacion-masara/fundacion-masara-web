@@ -49,7 +49,7 @@ export default async function Colabora(props: PageProps<'/[lang]/colabora'>) {
   ]
   return (
     <>
-      <CabeceraPagina titulo={c.titulo} frase={c.voluntariado.titulo} foto={c.imagen} alt={c.alt}>
+      <CabeceraPagina titulo={c.titulo} frase={t.presentacion} foto={c.imagen} alt={c.alt}>
         <Link href="#inscripcion" className="boton">
           {t.inscribete}
         </Link>
