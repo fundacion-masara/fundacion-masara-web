@@ -2,9 +2,9 @@ export const sitio = {
   nombre: 'Fundación Masara Karuna',
   nombreCorto: 'Fundación Masara',
   url: 'https://www.fundacionmasara.org',
-  lema: 'Arte, educación y acompañamiento',
+  lema: 'Transformación social consciente',
   descripcion:
-    'En Barcelona, la Fundación Masara Karuna acompaña a mujeres, niñas, niños y jóvenes que afrontan desigualdades. Nuestros programas combinan arte, educación y apoyo emocional.',
+    'Fundación social de Barcelona que transforma vidas a través del arte, la educación y el acompañamiento emocional de mujeres, infancia y jóvenes en situación vulnerable.',
   email: 'info@fundacionmasara.org',
   telefono: '+34 681 890 404',
   telefonoHref: 'tel:+34681890404',
@@ -33,11 +33,11 @@ export type EnlaceNav = {
 export const navegacion: EnlaceNav[] = [
   { texto: 'Inicio', href: '/' },
   {
-    texto: 'Quiénes somos',
+    texto: 'Quiénes Somos',
     href: '/quienes-somos',
     hijos: [
-      { texto: 'Misión, visión y valores', href: '/quienes-somos#valores' },
-      { texto: 'Nuestro equipo', href: '/quienes-somos#equipo' },
+      { texto: 'Misión, Visión y Valores', href: '/quienes-somos#valores' },
+      { texto: 'Nuestro Equipo', href: '/quienes-somos#equipo' },
       { texto: 'Patronato', href: '/quienes-somos#patronato' },
       { texto: 'Transparencia', href: '/quienes-somos#transparencia' },
     ],
@@ -49,10 +49,10 @@ export const navegacion: EnlaceNav[] = [
     texto: 'Participa',
     href: '/colabora',
     hijos: [
-      { texto: 'Voluntariado', href: '/colabora#voluntariado' },
-      { texto: 'Empresas', href: '/colabora#empresas' },
-      { texto: 'Centros educativos', href: '/colabora#centro-educativo' },
-      { texto: 'Entidades sociales', href: '/colabora#entidad' },
+      { texto: 'Sé Voluntario', href: '/colabora#voluntariado' },
+      { texto: 'Alianzas con Empresas', href: '/colabora#empresas' },
+      { texto: 'Centro Educativo', href: '/colabora#centro-educativo' },
+      { texto: 'Entidad', href: '/colabora#entidad' },
     ],
   },
   { texto: 'Contacto', href: '/contacto' },
@@ -60,7 +60,7 @@ export const navegacion: EnlaceNav[] = [
 
 export const navegacionPie = [
   { texto: 'Inicio', href: '/' },
-  { texto: 'Quiénes somos', href: '/quienes-somos' },
+  { texto: 'Quiénes Somos', href: '/quienes-somos' },
   { texto: 'Impacto', href: '/impacto' },
   { texto: 'Programas', href: '/programas' },
   { texto: 'Participa', href: '/colabora' },

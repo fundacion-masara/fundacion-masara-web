@@ -2,13 +2,13 @@
 import type * as es from '../impacto'
 
 export const impacto: typeof es.impacto = {
-  titulo: 'Our work and its impact',
-  subtitulo: 'What we do, where we work and how the people involved describe their experience.',
+  titulo: 'Impact and Stories',
+  subtitulo: 'Real stories of social transformation through education, art and awareness',
   imagen: '/img/actualidad/apoyo-emocional-jovenes.png',
   alt: 'A group of children in a classroom watching a screen during a workshop',
-  antetituloTestimonios: 'Personal accounts',
-  tituloTestimonios: 'In their own words',
-  subtituloTestimonios: 'Participants, families and professionals share their experiences of the workshops and of working with the Foundation.',
+  antetituloTestimonios: 'Real impact',
+  tituloTestimonios: 'Voices that unite us',
+  subtituloTestimonios: 'Voices of volunteers, educators and directors who work side by side with us every day.',
   testimonios: [
     {
       nombre: 'Aitana Roig',
@@ -47,16 +47,16 @@ export const impacto: typeof es.impacto = {
         'I came across Masara Karuna by chance, through a friend who told me about the project. I work as a freelance graphic designer and offered to lend a hand with some visual communication, thinking it would be a matter of a few weeks. That was more than a year ago and I am still here, involved in several projects at once.',
     },
   ],
-  tituloDonde: 'Where we work',
-  subtituloDonde: 'Explore our programmes in five cities across Catalonia.',
+  tituloDonde: 'Where We Work',
+  subtituloDonde: 'Our presence in Catalonia allows us to reach diverse communities.',
   mapa: '/img/impacto/mapa.png',
   anioCifras: '2026',
   lugares: [
-    { nombre: 'Badalona', lon: 2.247, lat: 41.45, texto: 'Community programmes in neighbourhoods facing inequality' },
-    { nombre: 'Santa Coloma de Gramenet', lon: 2.209, lat: 41.452, texto: 'Digital skills for women to use technology independently and take part in local life' },
-    { nombre: 'Barcelona', lon: 2.17, lat: 41.387, texto: 'Sewing and textile workshops with support for people to take part in community life' },
+    { nombre: 'Badalona', lon: 2.247, lat: 41.45, texto: 'Community programmes in vulnerable neighbourhoods' },
+    { nombre: 'Santa Coloma de Gramenet', lon: 2.209, lat: 41.452, texto: 'Community digital training to boost women’s independence and social inclusion' },
+    { nombre: 'Barcelona', lon: 2.17, lat: 41.387, texto: 'Community programmes for social inclusion through sewing, textile creation and support' },
     { nombre: 'Terrassa', lon: 2.008, lat: 41.563, texto: 'Digital training and wellbeing for older people' },
-    { nombre: 'Girona', lon: 2.821, lat: 41.979, texto: 'Projects that involve residents in decisions affecting their neighbourhood' },
+    { nombre: 'Girona', lon: 2.821, lat: 41.979, texto: 'Social transformation and community empowerment projects' },
   ],
   cifras: [
     { valor: '492', texto: 'Individual participants', icono: 'personas' },
@@ -73,7 +73,7 @@ export const impacto: typeof es.impacto = {
     {
       nombre: 'Tejiendo Lazos',
       programa: 'Tejiendo Futuros',
-      descripcion: 'Over two editions, women shared sewing techniques and explored wellbeing together.',
+      descripcion: 'Sewing, wellbeing and shared skills in two editions with women.',
       entidad: 'Casal dels Infants',
       lugar: 'Badalona',
       duracion: '4 months',
@@ -85,7 +85,7 @@ export const impacto: typeof es.impacto = {
     {
       nombre: 'Chaqueta Trofeo + Costura Deportiva',
       programa: 'Tejiendo Futuros',
-      descripcion: 'Young people learnt to sew and worked together to express their ideas through clothing.',
+      descripcion: 'Textile learning, expression and cooperation with young people.',
       entidad: 'Superacció',
       lugar: 'Barcelona',
       duracion: '4 months',
@@ -97,7 +97,7 @@ export const impacto: typeof es.impacto = {
     {
       nombre: 'Eco-Dona Tech',
       programa: 'Aula Masara',
-      descripcion: 'Women practised digital skills to handle everyday tasks more independently.',
+      descripcion: 'Digital skills to support the inclusion of women.',
       entidad: 'Unió Segones Oportunitats',
       lugar: 'Badalona and Santa Coloma',
       duracion: '9 months',
@@ -109,7 +109,7 @@ export const impacto: typeof es.impacto = {
     {
       nombre: 'Zona60',
       programa: 'Aula Masara',
-      descripcion: 'Older adults learnt how to use technology safely and explored artificial intelligence.',
+      descripcion: 'Digital independence, artificial intelligence and online safety for older people.',
       entidad: 'LaFACT',
       lugar: 'Terrassa',
       duracion: '6 months',
@@ -121,7 +121,7 @@ export const impacto: typeof es.impacto = {
     {
       nombre: 'Arpilleras · Tejiendo por la Paz',
       programa: 'Territorio Creativo',
-      descripcion: 'Pupils spent a day making textile art together.',
+      descripcion: 'Textile art with pupils in a day of shared creation.',
       entidad: 'Escola Peter Pan',
       lugar: 'Barcelona',
       duracion: '1 day',

@@ -6,20 +6,20 @@ import type * as es from '../sitio'
 export type { EnlaceNav } from '../sitio'
 
 export const textosSitio: { lema: string; descripcion: string; ubicacion: string } = {
-  lema: 'Art, educació i acompanyament',
+  lema: 'Transformació social conscient',
   descripcion:
-    'A Barcelona, la Fundació Masara Karuna acompanya dones, infants i joves que afronten desigualtats. Els nostres programes combinen art, educació i suport emocional.',
+    'Fundació social de Barcelona que transforma vides a través de l\'art, l\'educació i l\'acompanyament emocional de dones, infància i joves en situació vulnerable.',
   ubicacion: 'Barcelona, Catalunya',
 }
 
 export const navegacion: EnlaceNav[] = [
   { texto: 'Inici', href: '/' },
   {
-    texto: 'Qui som',
+    texto: 'Qui Som',
     href: '/quienes-somos',
     hijos: [
-      { texto: 'Missió, visió i valors', href: '/quienes-somos#valores' },
-      { texto: 'El nostre equip', href: '/quienes-somos#equipo' },
+      { texto: 'Missió, Visió i Valors', href: '/quienes-somos#valores' },
+      { texto: 'El Nostre Equip', href: '/quienes-somos#equipo' },
       { texto: 'Patronat', href: '/quienes-somos#patronato' },
       { texto: 'Transparència', href: '/quienes-somos#transparencia' },
     ],
@@ -31,10 +31,10 @@ export const navegacion: EnlaceNav[] = [
     texto: 'Col·labora',
     href: '/colabora',
     hijos: [
-      { texto: 'Voluntariat', href: '/colabora#voluntariado' },
-      { texto: 'Empreses', href: '/colabora#empresas' },
-      { texto: 'Centres educatius', href: '/colabora#centro-educativo' },
-      { texto: 'Entitats socials', href: '/colabora#entidad' },
+      { texto: 'Sigues Voluntari', href: '/colabora#voluntariado' },
+      { texto: 'Aliances amb Empreses', href: '/colabora#empresas' },
+      { texto: 'Centre Educatiu', href: '/colabora#centro-educativo' },
+      { texto: 'Entitat', href: '/colabora#entidad' },
     ],
   },
   { texto: 'Contacte', href: '/contacto' },
@@ -42,7 +42,7 @@ export const navegacion: EnlaceNav[] = [
 
 export const navegacionPie: typeof es.navegacionPie = [
   { texto: 'Inici', href: '/' },
-  { texto: 'Qui som', href: '/quienes-somos' },
+  { texto: 'Qui Som', href: '/quienes-somos' },
   { texto: 'Impacte', href: '/impacto' },
   { texto: 'Programes', href: '/programas' },
   { texto: 'Col·labora', href: '/colabora' },

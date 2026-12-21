@@ -1,9 +1,9 @@
 export const quienesSomos = {
-  titulo: 'Quiénes somos',
+  titulo: 'Quiénes Somos',
   // Frase corta de la cabecera, sacada del texto de abajo (rediseño, diciembre 2026).
-  frase: 'Somos una fundación social de Barcelona. Trabajamos desde la educación y el arte para entender mejor lo que vivimos, individualmente y en grupo.',
+  frase: 'Una fundación social de Barcelona que trabaja con la educación, la creatividad, el arte y el desarrollo de la conciencia.',
   texto:
-    'Combinamos educación, creatividad y arte para acompañar los cambios que cada persona y su comunidad quieren impulsar. Trabajamos con mujeres, niñas, niños y jóvenes que afrontan desigualdades. En los talleres pueden formarse, expresarse y recuperar la confianza en lo que saben hacer. Creemos que, junto a las políticas sociales, importan las relaciones cotidianas que respetan la dignidad de cada persona y hacen que se sienta parte del grupo.',
+    'Somos una fundación social que impulsa procesos de transformación personal y comunitaria a través de la educación, la creatividad, el arte y el desarrollo de la conciencia. Trabajamos con mujeres, niños y jóvenes en situación de vulnerabilidad, creamos espacios seguros donde personas vulnerables pueden formarse, expresarse y recuperar la confianza, esto se convierte en una forma real de reconstruir oportunidades, fortalecer la autoestima y abrir nuevos caminos de vida. Creemos que la transformación social no ocurre únicamente desde las políticas o las estructuras, sino también desde los procesos humanos que fortalecen la dignidad, la creatividad y el sentido de comunidad.',
   // Rediseño (diciembre 2026): una foto real de un taller en lugar del carrusel de fotos de banco.
   foto: '/img/programas/detalle-crear-para-sanar.png',
   nota: 'Taller de Crear para Sanar',
@@ -11,12 +11,12 @@ export const quienesSomos = {
 }
 
 export const valores = [
-  { nombre: 'Activismo Positivo', texto: 'Desde el afecto y la esperanza, buscamos soluciones con quienes viven cada situación.' },
-  { nombre: 'Creatividad', texto: 'Crear en grupo puede ayudarnos a expresar lo que sentimos y a confiar en nuestro criterio.' },
-  { nombre: 'Cercanía', texto: 'Escuchamos a cada persona y respetamos su historia y su ritmo.' },
-  { nombre: 'Sensibilidad', texto: 'Prestamos atención a lo que sentimos y tratamos de entender cómo se sienten los demás.' },
-  { nombre: 'Transformación Social', texto: 'Trabajamos con las comunidades para que las mejoras en la vida cotidiana se mantengan en el tiempo.' },
-  { nombre: 'Conciencia', texto: 'Dedicamos tiempo a conocernos, reflexionar y decidir cómo queremos vivir.' },
+  { nombre: 'Activismo Positivo', texto: 'Creemos en la acción transformadora desde el amor, la esperanza y la construcción colectiva de soluciones.' },
+  { nombre: 'Creatividad', texto: 'El arte y la creatividad son herramientas poderosas de expresión, sanación y empoderamiento personal y colectivo.' },
+  { nombre: 'Cercanía', texto: 'Trabajamos desde la proximidad, la escucha activa y el respeto profundo por cada persona y su historia.' },
+  { nombre: 'Sensibilidad', texto: 'Cultivamos la empatía, la compasión y la capacidad de conectar con las emociones propias y ajenas.' },
+  { nombre: 'Transformación Social', texto: 'Trabajamos por cambios profundos y sostenibles que mejoren la calidad de vida de las personas y comunidades.' },
+  { nombre: 'Conciencia', texto: 'Promovemos el autoconocimiento, la reflexión y la toma de decisiones conscientes para una vida más plena.' },
 ]
 
 export const equipo = [
@@ -36,15 +36,15 @@ export const equipo = [
 
 export const equipoPresentacion = {
   antetitulo: 'Equipo y colaboradores',
-  titulo: 'El equipo de Masara',
+  titulo: 'Un equipo que acompaña desde la experiencia',
   parrafos: [
-    'Quienes formamos el equipo de Masara diseñamos y llevamos a cabo los proyectos junto con las personas que colaboran con la Fundación. Venimos de la educación, el acompañamiento psicosocial, la creación artística y los oficios. Compartimos años de formación y una manera de trabajar que empieza por escuchar a cada persona.',
-    '«El hilo que nos une» es el nombre de nuestra metodología. Combinamos práctica, creatividad y acompañamiento. Con cada entidad adaptamos las propuestas al grupo, para que quienes participan ganen autonomía y puedan apoyarse entre sí.',
+    'En Masara, profesionales y colaboradores diseñamos e implementamos los proyectos de la Fundación. Nos une una mirada que reconoce a cada persona más allá de su origen o trayectoria. Trabajamos desde la escucha, el respeto a cada proceso y la compasión en acción. Aportamos experiencia en educación, acompañamiento psicosocial, creatividad y oficios, junto con años de formación y crecimiento personal.',
+    'Todo el equipo incorpora a su trabajo «El hilo que nos une», la metodología de Masara. Combinamos aprendizaje práctico, creatividad y acompañamiento para fortalecer la autonomía y crear vínculos, adaptando cada propuesta a las personas y a la entidad con la que colaboramos.',
   ],
 }
 
 export const patronato = {
-  texto: 'El patronato gobierna la Fundación y vela por que cumpla su misión.',
+  texto: 'Órgano de gobierno que vela por el cumplimiento de la misión de la fundación',
   miembros: [
     { nombre: 'Magín Pont Clemente', cargo: 'Presidente y fundador', foto: '/img/patronato/magin-pont.jpg' },
     { nombre: 'Sara Compte Durán', cargo: 'Secretaria y fundadora', foto: '/img/patronato/sara-compte.jpg' },
@@ -56,22 +56,22 @@ export const patronato = {
 
 export const transparencia = {
   antetitulo: 'Nuestro compromiso',
-  titulo: 'Transparencia',
+  titulo: 'Transparencia Total',
   texto:
-    'Aquí puedes conocer cómo trabajamos, qué resultados obtenemos y cómo gestionamos los recursos de la Fundación.',
+    'Creemos en la importancia de la transparencia. Compartimos información sobre nuestras operaciones, impacto y gestión para que puedas conocer exactamente cómo trabajamos y el impacto que generamos.',
   documentos: [
-    { nombre: 'Informes anuales', texto: 'Actividades, resultados y gestión económica de cada año.' },
+    { nombre: 'Reportes Anuales', texto: 'Documentos detallados sobre nuestras actividades, resultados y gestión financiera.' },
     {
-      nombre: 'Código de conducta y buenas prácticas',
-      texto: 'Principios éticos y pautas que orientan nuestro trabajo diario.',
+      nombre: 'Código de Conducta y Buenas Prácticas',
+      texto: 'Nuestros principios éticos y estándares de comportamiento que guían nuestras operaciones.',
       url: 'https://drive.google.com/file/d/1_DuzzHO9Bv8eZ3TtAA27llZNpADNTR3B/preview',
     },
     {
       nombre: 'Gobernanza',
-      texto: 'Cómo nos organizamos y cómo tomamos decisiones.',
+      texto: 'Información sobre nuestra estructura organizativa y toma de decisiones.',
       url: 'https://drive.google.com/file/d/17nv0_P8w84zBIIsqhk9s_YJ6W0x1iy_L/preview',
     },
-    { nombre: 'Auditorías', texto: 'Revisiones independientes de nuestra actividad y del cumplimiento de la normativa.' },
+    { nombre: 'Auditorías', texto: 'Verificaciones independientes de nuestras operaciones y cumplimiento normativo.' },
   ] as { nombre: string; texto: string; url?: string }[],
   documentosUrl: 'https://drive.google.com/file/d/1l2yY9Y75pxpde2ZL3TspCM-A4xmEem6J/preview',
 }

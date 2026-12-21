@@ -61,9 +61,18 @@ export default async function Inicio(props: PageProps<'/[lang]'>) {
       {/* Quiénes somos: el rótulo, la frase sobre la acuarela y dos tarjetas */}
       <section className="w-full py-section-gap">
         <div className="container">
-          <h2 className="max-w-none text-center text-[clamp(2.5rem,6vw+0.5rem,6.5rem)] leading-none">
-            <Rotulo texto={quienes.titulo} />
-          </h2>
+          {/* El rótulo a mano de la Fundación, a todo el ancho como en la web anterior; el texto queda para lectores de pantalla y buscadores. */}
+          {lang !== 'es' ? (
+            // El rótulo dibujado está en castellano; en los otros idiomas, el mismo título con las letras de la marca.
+            <h2 className="max-w-none text-center text-[clamp(2.5rem,6vw+0.5rem,6.5rem)] leading-none">
+              <Rotulo texto={quienes.titulo} />
+            </h2>
+          ) : (
+            <h2 className="max-w-none">
+              <span className="sr-only">{quienes.titulo}</span>
+              <span aria-hidden="true" className="rotulo-dibujado" style={{ '--dibujo': `url(${quienes.rotulo})` } as CSSProperties} />
+            </h2>
+          )}
         </div>
         {/* La frase principal sobre un panel de acuarela, y los dos textos en tarjetas montadas encima */}
         <div className="container mt-2xl">

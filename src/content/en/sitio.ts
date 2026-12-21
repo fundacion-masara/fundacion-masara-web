@@ -6,9 +6,9 @@ import type * as es from '../sitio'
 export type { EnlaceNav } from '../sitio'
 
 export const textosSitio: { lema: string; descripcion: string; ubicacion: string } = {
-  lema: 'Art, education and support',
+  lema: 'Conscious social transformation',
   descripcion:
-    'At Fundación Masara Karuna in Barcelona, we work with women, children and young people facing inequality. Our programmes bring together art, education and emotional support.',
+    'A Barcelona-based social foundation transforming lives through art, education and emotional support for women, children and young people in vulnerable situations.',
   ubicacion: 'Barcelona, Catalonia',
 }
 
@@ -31,9 +31,9 @@ export const navegacion: EnlaceNav[] = [
     texto: 'Get Involved',
     href: '/colabora',
     hijos: [
-      { texto: 'Volunteering', href: '/colabora#voluntariado' },
-      { texto: 'Companies', href: '/colabora#empresas' },
-      { texto: 'Schools and universities', href: '/colabora#centro-educativo' },
+      { texto: 'Become a Volunteer', href: '/colabora#voluntariado' },
+      { texto: 'Corporate Partnerships', href: '/colabora#empresas' },
+      { texto: 'Schools', href: '/colabora#centro-educativo' },
       { texto: 'Organisations', href: '/colabora#entidad' },
     ],
   },
