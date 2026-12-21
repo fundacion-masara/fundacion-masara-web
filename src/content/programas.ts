@@ -68,7 +68,7 @@ const todosLosProgramas: Programa[] = [
       texto:
         'Tejiendo Futuros es el programa estrella de la Escuela de Oficios Creativos. A través de la costura, el textil y la artesanía, generamos procesos de transformación personal y comunitaria profundos.',
       derivados: [
-        { nombre: 'Tejiendo Lazos', texto: 'Programa de conexión comunitaria donde la costura es el hilo que une historias, personas y esperanzas.' },
+        { nombre: 'Tejiendo Lazos', texto: 'En alianza anual con el Casal dels Infants de Badalona, este programa socioeducativo reúne a un grupo autogestionado de mujeres. Integra costura y upcycling con materiales recuperados, microemprendimiento y bienestar para fortalecer autonomía y apoyo mutuo. Su metodología es adaptable a otras entidades y territorios.' },
         { nombre: 'Costura Terapéutica', texto: 'Procesos creativos terapéuticos donde la aguja se convierte en herramienta de sanación emocional.' },
         { nombre: 'Chaqueta Trofeo', texto: 'Proyecto de reconocimiento y celebración de logros personales a través de prendas únicas y significativas.' },
         { nombre: 'Formación en Costura', texto: 'Formación técnica integral en costura, diseño y producción textil para autonomía laboral.' },
