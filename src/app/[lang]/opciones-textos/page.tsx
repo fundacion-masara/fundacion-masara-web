@@ -9,56 +9,93 @@ import css from './opciones.module.css'
 export const metadata: Metadata = { title: 'Opciones para Inicio', robots: { index: false, follow: false } }
 
 const { hero, quienes } = inicio
-// Los colectivos de la frase, cada uno en un color de la marca
-const tonos: Record<string, string> = { mujeres: css.granate, niñas: css.azul, niños: css.verde, jóvenes: css.teja, 'personas mayores': css.granate }
-const enColor = hero.texto.split(/(mujeres|niñas|niños|jóvenes|personas mayores)/).map((p, i) => (tonos[p] ? <span key={i} className={tonos[p]}>{p}</span> : p))
+const [somos, creemos] = quienes.parrafos
 
 const Rotulo = () => <Image src={quienes.rotulo} alt={quienes.titulo} width={2240} height={226} sizes="100vw" className="h-auto w-full" />
 const Conoce = ({ claro = false }: { claro?: boolean }) => (
   <Link href="/quienes-somos" className={`boton ${claro ? 'boton--claro' : ''}`}>Conoce la Fundación</Link>
 )
+const Foto = ({ src, alt, className, pos = '50% 50%' }: { src: string; alt: string; className: string; pos?: string }) => (
+  <div className={className}><Image src={src} alt={alt} fill sizes="(min-width: 900px) 60vw, 100vw" style={{ objectFit: 'cover', objectPosition: pos }} /></div>
+)
+const grupo = { src: '/img/programas/masara-lab.png', alt: 'Un grupo de personas mayores sentadas alrededor de una mesa mira una pantalla' }
+const mano = { src: '/img/programas/territorio-creativo.png', alt: 'Una mano apoyada en el hombro de otra persona, en gesto de apoyo' }
+
 const Opcion = ({ n, nombre, idea, children }: { n: string; nombre: string; idea: string; children: ReactNode }) => (
-  <section id={n.toLowerCase()} className={css.opcion}>
-    <div className="container"><p className={css.etiqueta}><strong>{n}. {nombre}.</strong> {idea}</p></div>
-    {children}
+  <section id={n} className={css.opcion}>
+    <div className="container">
+      <p className={css.etiqueta}><strong>{n}. {nombre}.</strong> {idea}</p>
+      <Rotulo />
+      {children}
+    </div>
   </section>
 )
 
 export default function OpcionesTextos() {
   return (
     <>
-      <div className={`container ${css.grupo}`}><p>Para Inicio</p></div>
+      <nav className={css.indice} aria-label="Opciones">
+        {['A4', 'A5', 'A6', 'A7', 'A8', 'A9'].map((n) => <a key={n} href={`#${n}`}>{n}</a>)}
+      </nav>
 
-      <Opcion n="A1" nombre="Solo la frase, muy grande" idea="Inicio se queda con una idea y un botón. Los otros dos textos se quitan: Quiénes Somos ya cuenta esas ideas.">
-        <div className="container">
-          <Rotulo />
-          <p className={css.frase}>{enColor}</p>
-          <div className="mt-xl"><Conoce /></div>
+      <Opcion n="A4" nombre="Dos tarjetas suaves" idea="Colores claros, y el trazo del logo asomando por la esquina.">
+        <p className={css.frase}>{hero.texto}</p>
+        <div className={css.dos}>
+          <div className={`${css.tarjeta} ${css.suave} ${css.granate}`}><h3 className="mano">Quiénes somos</h3><p>{somos}</p></div>
+          <div className={`${css.tarjeta} ${css.suave} ${css.azul}`}><h3 className="mano">En qué creemos</h3><p>{creemos}</p></div>
+        </div>
+        <div className={css.centro}><Conoce /></div>
+      </Opcion>
+
+      <Opcion n="A5" nombre="Mosaico" idea="Piezas redondeadas de distinto tamaño: la frase, una foto y los dos textos.">
+        <div className={css.mosaico}>
+          <div className={`${css.pieza} ${css.piezaFrase}`}><p>{hero.texto}</p><Conoce claro /></div>
+          <Foto {...grupo} className={`${css.pieza} ${css.piezaFoto}`} pos="30% 100%" />
+          <div className={`${css.pieza} ${css.piezaTexto} ${css.azul}`}><h3 className="mano">Quiénes somos</h3><p>{somos}</p></div>
+          <div className={`${css.pieza} ${css.piezaTexto} ${css.verde}`}><h3 className="mano">En qué creemos</h3><p>{creemos}</p></div>
         </div>
       </Opcion>
 
-      <Opcion n="A2" nombre="Franja de color" idea="La frase y quiénes somos, sobre azul. «En qué creemos» se queda solo en Quiénes Somos.">
-        <div className="container"><Rotulo /></div>
-        <div className={css.franja}>
-          <div className="container grid gap-xl lg:grid-cols-12 lg:gap-2xl">
-            <p className={`${css.franjaFrase} lg:col-span-7`}>{hero.texto}</p>
-            <div className="flex flex-col items-start justify-between gap-lg lg:col-span-5">
-              <p className={css.texto}>{quienes.parrafos[0]}</p>
-              <Conoce claro />
-            </div>
-          </div>
+      <Opcion n="A6" nombre="Sobre la acuarela" idea="La frase en un gran panel de acuarela, y las dos tarjetas montadas encima.">
+        <div className={css.acuarela}><p className={css.frase}>{hero.texto}</p></div>
+        <div className={`${css.dos} ${css.montadas}`}>
+          <div className={`${css.tarjeta} ${css.papel} ${css.granate}`}><h3 className="mano">Quiénes somos</h3><p>{somos}</p></div>
+          <div className={`${css.tarjeta} ${css.papel} ${css.azul}`}><h3 className="mano">En qué creemos</h3><p>{creemos}</p></div>
         </div>
+        <div className={css.centro}><Conoce /></div>
       </Opcion>
 
-      <Opcion n="A3" nombre="Dos bloques de color" idea="Mantiene todos los textos de ahora, con otra forma.">
-        <div className="container">
-          <Rotulo />
-          <p className="lead mx-auto mt-2xl max-w-[44ch] text-center text-2xl text-ink">{hero.texto}</p>
-          <div className={css.bloques}>
-            <div className={css.fondoGranate}><h3>Quiénes somos</h3><p>{quienes.parrafos[0]}</p></div>
-            <div className={css.fondoVerde}><h3>En qué creemos</h3><p>{quienes.parrafos[1]}</p></div>
+      <Opcion n="A7" nombre="Foto con la frase encima" idea="Una foto grande y redondeada con la frase, y los dos textos debajo.">
+        <div className={css.fotoFrase}>
+          <Foto {...mano} className={css.fondo} />
+          <p>{hero.texto}</p>
+        </div>
+        <div className={`${css.dos} ${css.sinCaja}`}>
+          <div className={css.granate}><h3 className="mano">Quiénes somos</h3><p>{somos}</p></div>
+          <div className={css.azul}><h3 className="mano">En qué creemos</h3><p>{creemos}</p></div>
+        </div>
+        <div className={css.centro}><Conoce /></div>
+      </Opcion>
+
+      <Opcion n="A8" nombre="Alrededor del logo" idea="Sin cuadros: el símbolo de Masara en el centro y un texto a cada lado.">
+        <p className={css.frase}>{hero.texto}</p>
+        <div className={css.alrededor}>
+          <div className={css.granate}><h3 className="mano">Quiénes somos</h3><p>{somos}</p></div>
+          <Image src="/img/marca/isotipo-rojo.png" alt="" width={480} height={457} className={css.simbolo} />
+          <div className={css.azul}><h3 className="mano">En qué creemos</h3><p>{creemos}</p></div>
+        </div>
+        <div className={css.centro}><Conoce /></div>
+      </Opcion>
+
+      <Opcion n="A9" nombre="Foto y dos tarjetas de color" idea="Foto alta a un lado; al otro, la frase y las dos tarjetas con espacio entre ellas.">
+        <div className={css.lado}>
+          <Foto {...mano} className={css.fotoAlta} pos="45% 50%" />
+          <div className={css.columna}>
+            <p className={css.fraseIzq}>{hero.texto}</p>
+            <div className={`${css.tarjeta} ${css.llena} ${css.azul}`}><h3 className="mano">Quiénes somos</h3><p>{somos}</p></div>
+            <div className={`${css.tarjeta} ${css.llena} ${css.verde}`}><h3 className="mano">En qué creemos</h3><p>{creemos}</p></div>
+            <div><Conoce /></div>
           </div>
-          <div className="mt-xl flex justify-center"><Conoce /></div>
         </div>
       </Opcion>
     </>
