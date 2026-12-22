@@ -575,7 +575,7 @@ h2:not(.text-accent, .text-granate, .text-blau, .text-paper) .letra-viva {
   .letra-viva, .letra-viva:hover { transition: none; translate: none; }
 }
 
-/* Mapa de Cataluña en Impacto: al señalar una ciudad, su zona se marca en rojo. */
+/* Mapa de Cataluña en Impacto: cada ciudad es el isotipo de Masara dentro de su zona; al señalarla, la zona se marca. */
 .mapa-tierra {
   fill: var(--color-paper);
   stroke: var(--color-blau);
@@ -592,7 +592,7 @@ h2:not(.text-accent, .text-granate, .text-blau, .text-paper) .letra-viva {
   scale: 1;
   transition: opacity 250ms ease, scale 350ms cubic-bezier(0.3, 1.4, 0.5, 1);
 }
-.mapa-punto { fill: var(--color-granate); }
+.mapa-punto { fill: var(--color-paper); }
 .mapa-guia { stroke: var(--color-muted); stroke-width: 1; }
 .mapa-nombre {
   font-family: var(--font-body);
