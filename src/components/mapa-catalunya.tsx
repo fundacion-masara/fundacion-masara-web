@@ -22,31 +22,30 @@ const trazo = contorno.map(([lo, la], i) => `${i ? 'L' : 'M'}${x(lo).toFixed(1)}
 /* Dónde va el nombre de cada ciudad en el mapa (desplazamiento desde el punto), para que no se pisen. */
 const etiquetas: Record<string, { dx: number; dy: number; ancla: 'start' | 'end' }> = {
   Badalona: { dx: 74, dy: -6, ancla: 'start' },
-  'Santa Coloma de Gramenet': { dx: -50, dy: 14, ancla: 'end' },
+  'Santa Coloma de Gramenet': { dx: -48, dy: 22, ancla: 'end' },
   Barcelona: { dx: 62, dy: 48, ancla: 'start' },
   Terrassa: { dx: -16, dy: -64, ancla: 'end' },
-  Girona: { dx: -34, dy: -58, ancla: 'end' },
+  Girona: { dx: -30, dy: -74, ancla: 'end' },
 }
-/* Zonas donde llegan los programas, marcadas con el isotipo de Masara. Barcelona, Santa Coloma y Badalona
-   están pegadas y comparten uno; una ciudad que no esté en ninguna zona recibe el suyo. dx/dy lo separan
-   un poco del centro para que no tape a los vecinos. */
-type Zona = { ciudades: string[]; radio: number; dx?: number; dy?: number }
-const zonas: Zona[] = [
-  { ciudades: ['Barcelona', 'Santa Coloma de Gramenet', 'Badalona'], radio: 40, dx: 12, dy: 9 },
-  { ciudades: ['Terrassa'], radio: 30, dx: -8, dy: -7 },
-  { ciudades: ['Girona'], radio: 46 },
-]
-const media = (n: number[]) => n.reduce((a, b) => a + b, 0) / n.length
+/* Radio de la zona de cada ciudad: el área donde llegan los programas, no solo el punto. */
+const radios: Record<string, number> = { Badalona: 46, 'Santa Coloma de Gramenet': 46, Barcelona: 50, Terrassa: 50, Girona: 56 }
+/* El punto de cada ciudad es el isotipo de Masara. Las cuatro de la zona de Barcelona están casi pegadas:
+   se separan un poco de su sitio exacto para que todos se vean enteros. */
+const LOGO = 13
+const separa: Record<string, [number, number]> = {
+  Badalona: [12, -9],
+  'Santa Coloma de Gramenet': [-12, -9],
+  Barcelona: [6, 6],
+  Terrassa: [-10, -8],
+}
+const centro = (l: Lugar): [number, number] => {
+  const [dx, dy] = separa[l.nombre] ?? [0, 0]
+  return [x(l.lon) + dx, y(l.lat) + dy]
+}
 
 export function MapaCatalunya({ lugares }: { lugares: Lugar[] }) {
   const tx = textos(useIdioma()).impacto
   const [activo, setActivo] = useState<string | null>(null)
-  const sueltas = lugares.filter((l) => !zonas.some((z) => z.ciudades.includes(l.nombre)))
-  const marcas = [...zonas, ...sueltas.map((l): Zona => ({ ciudades: [l.nombre], radio: 30 }))].flatMap((z) => {
-    const suyas = lugares.filter((l) => z.ciudades.includes(l.nombre))
-    if (!suyas.length) return []
-    return [{ ...z, cx: media(suyas.map((l) => x(l.lon))) + (z.dx ?? 0), cy: media(suyas.map((l) => y(l.lat))) + (z.dy ?? 0) }]
-  })
 
   return (
     <div className="grid items-center gap-2xl lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
@@ -54,29 +53,24 @@ export function MapaCatalunya({ lugares }: { lugares: Lugar[] }) {
           en la esquina, Cataluña entera con el recuadro de la zona ampliada. */}
       <svg viewBox="170 60 340 330" role="img" aria-label={tx.mapa} className="mapa h-auto w-full overflow-hidden">
         <path d={trazo} className="mapa-tierra" />
-        {marcas.map((z) => (
-          <g
-            key={z.ciudades[0]}
-            className={`mapa-zona ${activo && z.ciudades.includes(activo) ? 'is-on' : ''}`}
-            onMouseEnter={() => setActivo(z.ciudades[0])}
-            onMouseLeave={() => setActivo(null)}
-          >
-            <circle cx={z.cx} cy={z.cy} r={z.radio * 0.97} className="mapa-zona-fondo" />
-            <image href="/img/marca/isotipo-rojo.png" x={z.cx - z.radio} y={z.cy - z.radio} width={z.radio * 2} height={z.radio * 2} />
-          </g>
-        ))}
+        {/* Primero todas las zonas y encima los logos, para que ninguna zona tape el logo de al lado. */}
         {lugares.map((l) => {
-          const cx = x(l.lon)
-          const cy = y(l.lat)
+          const [cx, cy] = centro(l)
+          return (
+            <g
+              key={l.nombre}
+              className={`mapa-lugar ${activo === l.nombre ? 'is-on' : ''}`}
+              onMouseEnter={() => setActivo(l.nombre)}
+              onMouseLeave={() => setActivo(null)}
+            >
+              <circle cx={cx} cy={cy} r={radios[l.nombre] ?? 44} className="mapa-zona" />
+            </g>
+          )
+        })}
+        {lugares.map((l) => {
+          const [cx, cy] = centro(l)
           const e = etiquetas[l.nombre] ?? { dx: 14, dy: -10, ancla: 'start' as const }
           const on = activo === l.nombre
-          // La línea va del nombre al borde del isotipo, sin tapar las figuras.
-          const z = marcas.find((m) => m.ciudades.includes(l.nombre))!
-          const px = cx + e.dx * 0.9
-          const py = cy + e.dy * 0.9
-          const largo = Math.hypot(px - z.cx, py - z.cy)
-          const bx = z.cx + ((px - z.cx) / largo) * z.radio
-          const by = z.cy + ((py - z.cy) / largo) * z.radio
           return (
             <g
               key={l.nombre}
@@ -84,7 +78,9 @@ export function MapaCatalunya({ lugares }: { lugares: Lugar[] }) {
               onMouseEnter={() => setActivo(l.nombre)}
               onMouseLeave={() => setActivo(null)}
             >
-              <line x1={bx} y1={by} x2={px} y2={py} className="mapa-guia" />
+              <line x1={cx} y1={cy} x2={cx + e.dx * 0.9} y2={cy + e.dy * 0.9} className="mapa-guia" />
+              <circle cx={cx} cy={cy} r={LOGO} className="mapa-punto" />
+              <image href="/img/marca/isotipo-rojo.png" x={cx - LOGO} y={cy - LOGO} width={LOGO * 2} height={LOGO * 2} />
               <text x={cx + e.dx} y={cy + e.dy} textAnchor={e.ancla} className="mapa-nombre">
                 {/* Los nombres largos, en dos líneas (Santa Coloma / de Gramenet) */}
                 {l.nombre.includes(' de ')
