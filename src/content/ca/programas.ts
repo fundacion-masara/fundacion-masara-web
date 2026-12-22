@@ -38,8 +38,8 @@ const todosLosProgramas: Programa[] = [
     etiquetas: 'Inclusió · Autoestima · Oportunitats sociolaborals',
     resumen:
       "Els oficis —costura, tèxtil, artesania, fusteria creativa— com a eines d'inclusió, autoestima i oportunitats sociolaborals. El programa principal és Tejiendo Futuros, del qual neixen projectes derivats: Tejiendo Lazos, Costura Terapéutica, Chaqueta Trofeo i Formació en Costura.",
-    imagen: '/img/programas/escuela-oficios-taller.jpg',
-    imagenAlt: 'Participants asseguts al voltant de taules durant una sessió formativa amb una ponent i una pantalla.',
+    imagen: '/img/programas/costura-retales.webp',
+    imagenAlt: 'Una mà guia dos retalls, un de vermell i un de flors, sota l’agulla de la màquina de cosir.',
     detalle:
       "La Escuela de Oficios Creativos és el cor de la nostra proposta formativa. Creiem que els oficis no són només tècniques, sinó camins cap a l'autonomia, la dignitat i la transformació personal. Integrem formació tècnica rigorosa amb processos creatius, acompanyament emocional i desenvolupament comunitari. Cada taller és un espai on les mans creen, el cor sana i la comunitat s'enforteix.",
     imagenDetalle: '/img/programas/detalle-escuela-oficios.jpg',

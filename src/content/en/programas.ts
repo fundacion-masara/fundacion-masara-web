@@ -37,8 +37,8 @@ const todosLosProgramas: Programa[] = [
     etiquetas: 'Inclusion · Self-esteem · Job opportunities',
     resumen:
       'Our School of Creative Crafts: sewing, textiles, handicrafts and creative woodwork as tools for inclusion, self-esteem and job opportunities. The main programme is Tejiendo Futuros (Weaving Futures), which has given rise to other projects: Tejiendo Lazos, Costura Terapéutica, Chaqueta Trofeo and Formación en Costura.',
-    imagen: '/img/programas/escuela-oficios-taller.jpg',
-    imagenAlt: 'Participants seated around tables during a training session with a speaker and a screen.',
+    imagen: '/img/programas/costura-retales.webp',
+    imagenAlt: 'A hand guides red and floral fabric under the needle of a sewing machine.',
     detalle:
       'The Escuela de Oficios Creativos is the heart of our training offer. We believe crafts are not just techniques, but paths to independence, dignity and personal transformation. We combine rigorous technical training with creative processes, emotional support and community development. Every workshop is a space where hands create, the heart heals and the community grows stronger.',
     imagenDetalle: '/img/programas/detalle-escuela-oficios.jpg',
