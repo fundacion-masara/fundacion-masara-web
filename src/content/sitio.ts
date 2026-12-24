@@ -17,8 +17,8 @@ export const sitio = {
     facebook: 'https://www.facebook.com/fundacionmasara',
   },
   bizum: '+34 681 890 404',
-  // Confirmado por la Fundación (17/12/2026): el Bizum está a nombre de la Fundación.
-  bizumConfirmado: true,
+  // Con false, el número no sale en ninguna página. Volver a true cuando la Fundación confirme que ya recibe donaciones.
+  bizumConfirmado: false,
   // La Fundación no quiere publicar el IBAN en la web: se pide por correo.
   iban: '',
   beneficiario: 'Fundación Masara Karuna',
