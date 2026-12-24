@@ -44,6 +44,7 @@ export const donaciones: typeof es.donaciones = {
     {
       pregunta: 'Puc canviar la meva donació mensual?',
       respuesta: "La web no disposa de compte d'usuari ni gestiona cobraments mensuals. Cada donació per Bizum es fa des de la teva aplicació del banc.",
+      sinBizum: "La web no disposa de compte d'usuari ni gestiona cobraments mensuals.",
     },
     {
       pregunta: 'Rebré un rebut?',
@@ -53,6 +54,7 @@ export const donaciones: typeof es.donaciones = {
       pregunta: 'Quins mètodes de pagament accepten?',
       respuesta:
         'Pots donar per Bizum. Aquesta web no permet pagar amb targeta.',
+      sinBizum: 'Escriu-nos i t’expliquem com fer la teva aportació. Aquesta web no permet pagar amb targeta.',
     },
   ],
 }

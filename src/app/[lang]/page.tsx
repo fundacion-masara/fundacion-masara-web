@@ -174,13 +174,21 @@ export default async function Inicio(props: PageProps<'/[lang]'>) {
           </div>
           <div className="etiqueta lg:col-span-5 lg:col-start-8">
             <div className="flex items-center justify-between gap-md">
-              <p className="text-ink-2">{t.bizumNombre}</p>
+              <p className="text-ink-2">{sitio.bizumConfirmado ? t.bizumNombre : t.sinBizum}</p>
               <Image src="/img/marca/isotipo-rojo.png" alt="" width={480} height={457} className="isotipo h-auto w-14" />
             </div>
-            <div className="mt-sm flex items-center gap-sm">
-              <p className="whitespace-nowrap font-display text-[clamp(2rem,2.6vw+0.75rem,3.25rem)] leading-none text-ink">{sitio.bizum.replace('+34 ', '')}</p>
-              <Copiar valor={sitio.bizum} etiqueta={t.numeroBizum} />
-            </div>
+            {sitio.bizumConfirmado ? (
+              <div className="mt-sm flex items-center gap-sm">
+                <p className="whitespace-nowrap font-display text-[clamp(2rem,2.6vw+0.75rem,3.25rem)] leading-none text-ink">{sitio.bizum.replace('+34 ', '')}</p>
+                <Copiar valor={sitio.bizum} etiqueta={t.numeroBizum} />
+              </div>
+            ) : (
+              <p className="mt-sm">
+                <a href={`mailto:${sitio.email}`} className="rounded-card text-lg text-accent underline underline-offset-4 hover:text-granate focus-visible:outline-2 focus-visible:outline-focus">
+                  {sitio.email}
+                </a>
+              </p>
+            )}
             <Link href="/donaciones" className="boton mt-lg">
               {tc.donarAhora}
             </Link>

@@ -17,7 +17,7 @@ import { CalculadoraFiscal } from '@/components/calculadora-fiscal'
 export async function generateMetadata(props: PageProps<'/[lang]/donaciones'>): Promise<Metadata> {
   const lang = await idiomaDe(props.params)
   const t = textos(lang).dona
-  return { title: t.metaTitulo, description: `${elegir(lang, { es: donacionesEs, ca: donacionesCa, en: donacionesEn }).subtitulo} ${t.metaExtra}` }
+  return { title: t.metaTitulo, description: `${elegir(lang, { es: donacionesEs, ca: donacionesCa, en: donacionesEn }).subtitulo} ${sitio.bizumConfirmado ? t.metaExtra : t.metaExtraSinBizum}` }
 }
 
 // Resalta el porcentaje o el tramo que encabeza cada ventaja fiscal.
@@ -65,7 +65,7 @@ export default async function Donaciones(props: PageProps<'/[lang]/donaciones'>)
           <p className="lead mt-lg text-ink-2">{d.subtitulo}</p>
           <div className="mt-xl flex flex-wrap gap-sm">
             <a href="#bizum" className="boton">
-              {t.porBizum}
+              {sitio.bizumConfirmado ? t.porBizum : t.comoDonar}
             </a>
           </div>
         </div>
@@ -78,8 +78,8 @@ export default async function Donaciones(props: PageProps<'/[lang]/donaciones'>)
             <div className="etiqueta">
               <div className="flex items-start justify-between gap-md">
                 <div>
-                  <h2 className="text-3xl"><TituloVivo texto={d.bizum.titulo} /></h2>
-                  <p className="mt-sm text-ink-2">{d.bizum.texto}</p>
+                  <h2 className="text-3xl"><TituloVivo texto={sitio.bizumConfirmado ? d.bizum.titulo : t.sinBizumTitulo} /></h2>
+                  <p className="mt-sm text-ink-2">{sitio.bizumConfirmado ? d.bizum.texto : t.sinBizumTexto}</p>
                 </div>
                 <Image src="/img/marca/isotipo-rojo.png" alt="" width={480} height={457} className="isotipo h-auto w-16 shrink-0" />
               </div>
@@ -162,7 +162,7 @@ export default async function Donaciones(props: PageProps<'/[lang]/donaciones'>)
                   <span className="pregunta-texto font-subtitulo text-title font-bold text-ink">{f.pregunta}</span>
                   <Cruz className="pregunta-cruz" />
                 </summary>
-                <p className="max-w-[60ch] pb-lg text-ink-2">{f.respuesta}</p>
+                <p className="max-w-[60ch] pb-lg text-ink-2">{(!sitio.bizumConfirmado && f.sinBizum) || f.respuesta}</p>
               </details>
             ))}
           </div>

@@ -1,3 +1,5 @@
+type Pregunta = { pregunta: string; respuesta: string; sinBizum?: string }
+
 export const donaciones = {
   titulo: ['Crea oportunidades,', 'defiende la dignidad,', 'cambia vidas.'],
   subtitulo: 'Tu ayuda no solo sostiene proyectos. Sostiene Vidas.',
@@ -32,6 +34,7 @@ export const donaciones = {
     ],
     nota: 'Información general de la Ley 49/2002, sujeta a sus requisitos, límites y al régimen fiscal aplicable. Antes de donar, consulta con la Fundación si tu aportación tiene derecho a deducción y cómo obtener el certificado. Confirma tu caso con tu asesor fiscal.',
   },
+  // `sinBizum`: la respuesta que sale mientras `bizumConfirmado` sea false en sitio.ts.
   faq: [
     {
       pregunta: '¿Es seguro donar en línea?',
@@ -41,6 +44,7 @@ export const donaciones = {
     {
       pregunta: '¿Puedo cambiar mi donación mensual?',
       respuesta: 'La web no dispone de cuenta de usuario ni gestiona cobros mensuales. Cada donación por Bizum se hace desde tu aplicación del banco.',
+      sinBizum: 'La web no dispone de cuenta de usuario ni gestiona cobros mensuales.',
     },
     {
       pregunta: '¿Recibiré un recibo?',
@@ -50,6 +54,7 @@ export const donaciones = {
       pregunta: '¿Qué métodos de pago aceptan?',
       respuesta:
         'Puedes donar por Bizum. Esta web no permite pagar con tarjeta.',
+      sinBizum: 'Escríbenos y te explicamos cómo hacer tu aportación. Esta web no permite pagar con tarjeta.',
     },
-  ],
+  ] as Pregunta[],
 }
