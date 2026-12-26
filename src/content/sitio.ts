@@ -17,7 +17,8 @@ export const sitio = {
     facebook: 'https://www.facebook.com/fundacionmasara',
   },
   bizum: '+34 681 890 404',
-  // Con false, el número no sale en ninguna página. Volver a true cuando la Fundación confirme que ya recibe donaciones.
+  // Interruptor del Bizum: con false, la web no invita a donar por Bizum y dice que las donaciones llegarán pronto.
+  // Pasar a true cuando la Fundación confirme que ya recibe donaciones. Si el banco da otro número o código, se cambia arriba, en `bizum`.
   bizumConfirmado: false,
   // La Fundación no quiere publicar el IBAN en la web: se pide por correo.
   iban: '',

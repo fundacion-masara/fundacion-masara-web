@@ -54,7 +54,7 @@ export const donaciones: typeof es.donaciones = {
       pregunta: 'Quins mètodes de pagament accepten?',
       respuesta:
         'Pots donar per Bizum. Aquesta web no permet pagar amb targeta.',
-      sinBizum: 'Escriu-nos i t’expliquem com fer la teva aportació. Aquesta web no permet pagar amb targeta.',
+      sinBizum: 'Les donacions des del web estaran disponibles aviat. Mentrestant, escriu-nos a info@fundacionmasara.org.',
     },
   ],
 }

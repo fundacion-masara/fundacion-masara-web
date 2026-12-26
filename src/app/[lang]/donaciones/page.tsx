@@ -64,7 +64,7 @@ export default async function Donaciones(props: PageProps<'/[lang]/donaciones'>)
           </h1>
           <p className="lead mt-lg text-ink-2">{d.subtitulo}</p>
           <div className="mt-xl flex flex-wrap gap-sm">
-            <a href="#bizum" className="boton">
+            <a href="#donar" className="boton">
               {sitio.bizumConfirmado ? t.porBizum : t.comoDonar}
             </a>
           </div>
@@ -74,7 +74,7 @@ export default async function Donaciones(props: PageProps<'/[lang]/donaciones'>)
       {/* Bizum: el número grande y las notas al lado (la Fundación solo recibe donaciones por Bizum) */}
       <section className="w-full py-section-gap-s">
         <div className="container">
-          <div id="bizum" className="grid scroll-mt-24 items-center gap-2xl lg:grid-cols-2">
+          <div id="donar" className={`grid scroll-mt-24 items-center gap-2xl ${sitio.bizumConfirmado ? 'lg:grid-cols-2' : 'mx-auto max-w-[44rem]'}`}>
             <div className="etiqueta">
               <div className="flex items-start justify-between gap-md">
                 <div>
@@ -99,12 +99,11 @@ export default async function Donaciones(props: PageProps<'/[lang]/donaciones'>)
                   {t.escribe}{' '}
                   <a href={`mailto:${sitio.email}`} className={enlace}>
                     {sitio.email}
-                  </a>{' '}
-                  {t.confirma}
+                  </a>.
                 </p>
               )}
             </div>
-            <ul className="grid gap-lg">
+            {sitio.bizumConfirmado && <ul className="grid gap-lg">
               {[
                 { titulo: t.ventajas, texto: d.bizum.ventajas, color: 'nota--verde' },
                 { titulo: t.consejo, texto: d.bizum.consejo, color: 'nota--azul' },
@@ -116,7 +115,7 @@ export default async function Donaciones(props: PageProps<'/[lang]/donaciones'>)
                   </div>
                 </li>
               ))}
-            </ul>
+            </ul>}
           </div>
         </div>
       </section>

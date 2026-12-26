@@ -50,7 +50,7 @@ export const donaciones: typeof es.donaciones = {
     {
       pregunta: 'What payment methods do you accept?',
       respuesta: 'You can donate via Bizum, a mobile payment service for customers of Spanish banks. This website does not accept card payments.',
-      sinBizum: 'Write to us and we will explain how to make your contribution. This website does not accept card payments.',
+      sinBizum: 'Donations through this website will be available soon. In the meantime, write to us at info@fundacionmasara.org.',
     },
   ],
 }

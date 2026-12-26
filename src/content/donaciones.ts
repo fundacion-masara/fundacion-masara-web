@@ -54,7 +54,7 @@ export const donaciones = {
       pregunta: '¿Qué métodos de pago aceptan?',
       respuesta:
         'Puedes donar por Bizum. Esta web no permite pagar con tarjeta.',
-      sinBizum: 'Escríbenos y te explicamos cómo hacer tu aportación. Esta web no permite pagar con tarjeta.',
+      sinBizum: 'Las donaciones desde la web estarán disponibles pronto. Mientras tanto, escríbenos a info@fundacionmasara.org.',
     },
   ] as Pregunta[],
 }

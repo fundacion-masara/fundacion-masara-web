@@ -190,7 +190,7 @@ export default async function Inicio(props: PageProps<'/[lang]'>) {
               </p>
             )}
             <Link href="/donaciones" className="boton mt-lg">
-              {tc.donarAhora}
+              {sitio.bizumConfirmado ? tc.donarAhora : textos(lang).dona.comoDonar}
             </Link>
           </div>
         </div>
