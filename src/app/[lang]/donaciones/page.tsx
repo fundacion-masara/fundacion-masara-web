@@ -78,10 +78,10 @@ export default async function Donaciones(props: PageProps<'/[lang]/donaciones'>)
             <div className="etiqueta">
               <div className="flex items-start justify-between gap-md">
                 <div>
-                  <h2 className="text-3xl"><TituloVivo texto={sitio.bizumConfirmado ? d.bizum.titulo : t.sinBizumTitulo} /></h2>
+                  <h2 className={sitio.bizumConfirmado ? 'text-3xl' : 'text-2xl sm:text-3xl'}><TituloVivo texto={sitio.bizumConfirmado ? d.bizum.titulo : t.sinBizumTitulo} /></h2>
                   {sitio.bizumConfirmado && <p className="mt-sm text-ink-2">{d.bizum.texto}</p>}
                 </div>
-                <Image src="/img/marca/isotipo-rojo.png" alt="" width={480} height={457} className="isotipo h-auto w-16 shrink-0" />
+                <Image src="/img/marca/isotipo-rojo.png" alt="" width={480} height={457} className={`isotipo h-auto w-16 shrink-0 ${sitio.bizumConfirmado ? '' : 'max-sm:hidden'}`} />
               </div>
               {sitio.bizumConfirmado ? (
                 <div className="mt-lg">
