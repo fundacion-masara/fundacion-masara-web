@@ -41,6 +41,7 @@ export const donaciones: typeof es.donaciones = {
     {
       pregunta: 'Can I change my monthly donation?',
       respuesta: 'This website has no user accounts and does not manage monthly payments. Each Bizum donation is made from your banking app.',
+      sinBizum: 'This website has no user accounts and does not manage monthly payments.',
     },
     {
       pregunta: 'Will I get a receipt?',
@@ -49,6 +50,7 @@ export const donaciones: typeof es.donaciones = {
     {
       pregunta: 'What payment methods do you accept?',
       respuesta: 'You can donate via Bizum, a mobile payment service for customers of Spanish banks. This website does not accept card payments.',
+      sinBizum: 'Donations through this website will be available soon. In the meantime, write to us at info@fundacionmasara.org.',
     },
   ],
 }

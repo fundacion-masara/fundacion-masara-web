@@ -17,7 +17,7 @@ import { CalculadoraFiscal } from '@/components/calculadora-fiscal'
 export async function generateMetadata(props: PageProps<'/[lang]/donaciones'>): Promise<Metadata> {
   const lang = await idiomaDe(props.params)
   const t = textos(lang).dona
-  return { title: t.metaTitulo, description: `${elegir(lang, { es: donacionesEs, ca: donacionesCa, en: donacionesEn }).subtitulo} ${t.metaExtra}` }
+  return { title: t.metaTitulo, description: `${elegir(lang, { es: donacionesEs, ca: donacionesCa, en: donacionesEn }).subtitulo} ${sitio.bizumConfirmado ? t.metaExtra : t.metaExtraSinBizum}` }
 }
 
 // Resalta el porcentaje o el tramo que encabeza cada ventaja fiscal.
@@ -64,8 +64,8 @@ export default async function Donaciones(props: PageProps<'/[lang]/donaciones'>)
           </h1>
           <p className="lead mt-lg text-ink-2">{d.subtitulo}</p>
           <div className="mt-xl flex flex-wrap gap-sm">
-            <a href="#bizum" className="boton">
-              {t.porBizum}
+            <a href="#donar" className="boton">
+              {sitio.bizumConfirmado ? t.porBizum : t.comoDonar}
             </a>
           </div>
         </div>
@@ -74,12 +74,12 @@ export default async function Donaciones(props: PageProps<'/[lang]/donaciones'>)
       {/* Bizum: el número grande y las notas al lado (la Fundación solo recibe donaciones por Bizum) */}
       <section className="w-full py-section-gap-s">
         <div className="container">
-          <div id="bizum" className="grid scroll-mt-24 items-center gap-2xl lg:grid-cols-2">
+          <div id="donar" className={`grid scroll-mt-24 items-center gap-2xl ${sitio.bizumConfirmado ? 'lg:grid-cols-2' : 'mx-auto max-w-[44rem]'}`}>
             <div className="etiqueta">
               <div className="flex items-start justify-between gap-md">
                 <div>
-                  <h2 className="text-3xl"><TituloVivo texto={d.bizum.titulo} /></h2>
-                  <p className="mt-sm text-ink-2">{d.bizum.texto}</p>
+                  <h2 className="text-3xl"><TituloVivo texto={sitio.bizumConfirmado ? d.bizum.titulo : t.sinBizumTitulo} /></h2>
+                  {sitio.bizumConfirmado && <p className="mt-sm text-ink-2">{d.bizum.texto}</p>}
                 </div>
                 <Image src="/img/marca/isotipo-rojo.png" alt="" width={480} height={457} className="isotipo h-auto w-16 shrink-0" />
               </div>
@@ -99,12 +99,11 @@ export default async function Donaciones(props: PageProps<'/[lang]/donaciones'>)
                   {t.escribe}{' '}
                   <a href={`mailto:${sitio.email}`} className={enlace}>
                     {sitio.email}
-                  </a>{' '}
-                  {t.confirma}
+                  </a>.
                 </p>
               )}
             </div>
-            <ul className="grid gap-lg">
+            {sitio.bizumConfirmado && <ul className="grid gap-lg">
               {[
                 { titulo: t.ventajas, texto: d.bizum.ventajas, color: 'nota--verde' },
                 { titulo: t.consejo, texto: d.bizum.consejo, color: 'nota--azul' },
@@ -116,7 +115,7 @@ export default async function Donaciones(props: PageProps<'/[lang]/donaciones'>)
                   </div>
                 </li>
               ))}
-            </ul>
+            </ul>}
           </div>
         </div>
       </section>
@@ -162,7 +161,7 @@ export default async function Donaciones(props: PageProps<'/[lang]/donaciones'>)
                   <span className="pregunta-texto font-subtitulo text-title font-bold text-ink">{f.pregunta}</span>
                   <Cruz className="pregunta-cruz" />
                 </summary>
-                <p className="max-w-[60ch] pb-lg text-ink-2">{f.respuesta}</p>
+                <p className="max-w-[60ch] pb-lg text-ink-2">{(!sitio.bizumConfirmado && f.sinBizum) || f.respuesta}</p>
               </details>
             ))}
           </div>
