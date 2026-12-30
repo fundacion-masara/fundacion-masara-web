@@ -7,9 +7,9 @@ export const inicio: typeof es.inicio = {
     frase: 'To reduce inequality, foster independence and weave community.',
     texto:
       'Alongside women, children, young people and older adults facing inequality, we create opportunities for learning, independence and community participation.',
-    imagen: '/img/programas/escuela-oficios-taller.jpg',
+    imagen: '/img/inicio/hero-costura.webp',
     nota: 'A session at the Escuela de Oficios Creativos',
-    alt: 'An educator leads a session for a group of older people seated around a U-shaped table',
+    alt: 'A person draws on fabric beside a sewing machine',
   },
   quienes: {
     titulo: 'The art of transforming lives',
@@ -58,9 +58,9 @@ export const inicio: typeof es.inicio = {
     texto:
       'We are a leading organisation in social and educational innovation, driving inclusion, wellbeing and empowerment through artistic processes, creativity and emotional education.',
     ejes: [
-      { nombre: 'Art', texto: 'A tool for social transformation', foto: '/img/programas/crear-para-sanar.png', encuadre: '45% 60%', alt: 'A person writing in a notebook during a workshop' },
+      { nombre: 'Art', texto: 'A tool for social transformation', foto: '/img/inicio/arte-mural-la-ciba.webp', encuadre: '40% 50%', alt: 'Mural of women and community symbols on the facade of La CIBA' },
       { nombre: 'Awareness', texto: 'Individual and collective awareness', foto: '/img/programas/territorio-creativo.png', encuadre: '45% 50%', alt: 'A hand resting on another person’s shoulder in a gesture of support' },
-      { nombre: 'Regeneration', texto: 'Regenerative economy and conscious activism', foto: '/img/programas/masara-lab.png', encuadre: '20% 100%', alt: 'A group of older people sitting around a table, looking at a screen' },
+      { nombre: 'Regeneration', texto: 'Regenerative economy and conscious activism', foto: '/img/inicio/regeneracion-taller.webp', encuadre: '50% 45%', alt: 'A young man and an instructor work together on a piece of fabric' },
     ],
   },
   seParte: {

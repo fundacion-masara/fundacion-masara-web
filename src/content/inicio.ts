@@ -5,9 +5,9 @@ export const inicio = {
     frase: 'Para reducir desigualdades, fomentar autonomía y tejer comunidad.',
     texto:
       'Junto a mujeres, niñas, niños, jóvenes y personas mayores que afrontan desigualdades, impulsamos oportunidades de aprendizaje, autonomía y participación comunitaria.',
-    imagen: '/img/programas/escuela-oficios-taller.jpg',
+    imagen: '/img/inicio/hero-costura.webp',
     nota: 'Una sesión de la Escuela de Oficios Creativos',
-    alt: 'Una educadora da una sesión a un grupo de personas mayores sentadas alrededor de una mesa en forma de U',
+    alt: 'Una persona dibuja sobre tela junto a una máquina de coser',
   },
   quienes: {
     // Antes era una imagen con el texto escrito a mano; ahora es un título de verdad.
@@ -58,9 +58,9 @@ export const inicio = {
     texto:
       'Somos una entidad referente en innovación social y educativa que impulsa procesos de inclusión, bienestar y empoderamiento a través de procesos artísticos, creatividad y educación emocional.',
     ejes: [
-      { nombre: 'Arte', texto: 'Herramienta de transformación social', foto: '/img/programas/crear-para-sanar.png', encuadre: '45% 60%', alt: 'Una persona escribe en un cuaderno durante un taller' },
+      { nombre: 'Arte', texto: 'Herramienta de transformación social', foto: '/img/inicio/arte-mural-la-ciba.webp', encuadre: '40% 50%', alt: 'Mural de mujeres y símbolos comunitarios en la fachada de La CIBA' },
       { nombre: 'Conciencia', texto: 'Conciencia individual y colectiva', foto: '/img/programas/territorio-creativo.png', encuadre: '45% 50%', alt: 'Una mano apoyada en el hombro de otra persona, en gesto de apoyo' },
-      { nombre: 'Regeneración', texto: 'Economía regenerativa y activismo consciente', foto: '/img/programas/masara-lab.png', encuadre: '20% 100%', alt: 'Un grupo de personas mayores sentadas alrededor de una mesa mira una pantalla' },
+      { nombre: 'Regeneración', texto: 'Economía regenerativa y activismo consciente', foto: '/img/inicio/regeneracion-taller.webp', encuadre: '50% 45%', alt: 'Un joven y una formadora trabajan juntos en una prenda de tela' },
     ],
   },
   seParte: {
