@@ -8,9 +8,9 @@ export const inicio: typeof es.inicio = {
     frase: 'Per reduir desigualtats, fomentar l\'autonomia i teixir comunitat.',
     texto:
       'Al costat de dones, nenes, nens, joves i persones grans que afronten desigualtats, impulsem oportunitats d\'aprenentatge, autonomia i participació comunitària.',
-    imagen: '/img/programas/escuela-oficios-taller.jpg',
+    imagen: '/img/inicio/hero-costura.webp',
     nota: 'Una sessió de la Escuela de Oficios Creativos',
-    alt: 'Una educadora fa una sessió amb un grup de persones grans assegudes al voltant d\'una taula en forma de U',
+    alt: 'Una persona dibuixa sobre tela al costat d’una màquina de cosir',
   },
   quienes: {
     // Antes era una imagen con el texto escrito a mano; ahora es un título de verdad.
@@ -61,9 +61,9 @@ export const inicio: typeof es.inicio = {
     texto:
       'Som una entitat referent en innovació social i educativa que impulsa processos d\'inclusió, benestar i empoderament a través de processos artístics, creativitat i educació emocional.',
     ejes: [
-      { nombre: 'Art', texto: 'Eina de transformació social', foto: '/img/programas/crear-para-sanar.png', encuadre: '45% 60%', alt: 'Una persona escriu en un quadern durant un taller' },
+      { nombre: 'Art', texto: 'Eina de transformació social', foto: '/img/inicio/arte-mural-la-ciba.webp', encuadre: '40% 50%', alt: 'Mural de dones i símbols comunitaris a la façana de La CIBA' },
       { nombre: 'Consciència', texto: 'Consciència individual i col·lectiva', foto: '/img/programas/territorio-creativo.png', encuadre: '45% 50%', alt: 'Una mà recolzada a l’espatlla d’una altra persona, en gest de suport' },
-      { nombre: 'Regeneració', texto: 'Economia regenerativa i activisme conscient', foto: '/img/programas/masara-lab.png', encuadre: '20% 100%', alt: 'Un grup de persones grans assegudes al voltant d’una taula mira una pantalla' },
+      { nombre: 'Regeneració', texto: 'Economia regenerativa i activisme conscient', foto: '/img/inicio/regeneracion-taller.webp', encuadre: '50% 45%', alt: 'Un jove i una formadora treballen junts en una peça de roba' },
     ],
   },
   seParte: {
